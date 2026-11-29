@@ -48,7 +48,7 @@ Apple warns that some pop-up ads draw a fake close button. If you are not sure, 
 
 ## What stops the rest
 
-Undirect watches the tap. On a site where you switch it on, it removes an invisible layer before your tap lands, puts back a link that changed while you pressed, and lets a new tab open only where your press pointed. If a redirect rides your tap, the tab is sent back and that address is blocked in Safari, so the next try never loads. The list in its popup shows every address the page tried, blocked or not. It costs $1.99 once, with no subscription, for iPhone, iPad and Mac.
+Undirect watches the tap. On a site where you switch it on, it removes an invisible layer before your tap lands, puts back a link that changed while you pressed, and lets a new tab open only where your press pointed. If a redirect rides your tap, the tab is sent back and that address is blocked in Safari, so the next try never loads. The list in its popup shows every address the page tried, blocked or not. It costs $0.99 once, with no subscription, for iPhone, iPad and Mac.
 
 It pairs with a content blocker such as 1Blocker, AdGuard or Ghostery, which stops known ad and tracker addresses from loading. The two cover different things: 1Blocker's own listing says "not all ads can be blocked", and the ones that get through are the ones Undirect is built for.
 

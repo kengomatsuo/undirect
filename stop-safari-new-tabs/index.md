@@ -32,7 +32,7 @@ No setting above stops this one. Browsers allow a window opened in direct respon
 
 It takes a Safari extension that knows where your tap was aimed.
 
-Undirect lets a new tab open only where your press pointed, so a tab aimed at an ad is stopped even when your own tap set it off, while the links you open in a new tab and sign-in windows still work. It also removes the invisible layers that catch taps, sends back a redirect that rides one, and lists every address the page tried. It costs $1.99 once for iPhone, iPad and Mac.
+Undirect lets a new tab open only where your press pointed, so a tab aimed at an ad is stopped even when your own tap set it off, while the links you open in a new tab and sign-in windows still work. It also removes the invisible layers that catch taps, sends back a redirect that rides one, and lists every address the page tried. It costs $0.99 once for iPhone, iPad and Mac.
 
 Two free extensions handle tabs more bluntly: [Tab Blocker](https://apps.apple.com/us/app/tab-blocker/id6759275389) stops every new tab on a site you switch it on for, and [TabGuard](https://apps.apple.com/us/app/tabguard/id6756740309) blocks tabs a script opens on its own, while its Smart Mode lets through a tab opened by your click.
 

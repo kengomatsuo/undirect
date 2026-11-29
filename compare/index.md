@@ -14,7 +14,7 @@ Updated 21 November 2026 by Kenneth Fang, who makes Undirect
 | You decide per site | Allow or block each address, on one site or everywhere | Allowlist a site | Allowlists, blocklists, your own rules | Per website on Mac |
 | Works on iPhone, iPad and Mac | Yes | Yes, plus Vision Pro | iPhone and iPad; Mac through AdGuard Mini | Yes |
 | No account needed | Yes; no analytics, no server, source public | Yes | Yes; open source | Part of Safari |
-| Price | $1.99, paid once, every device | Free for one category; Premium $2.99 a month, $14.99 a year or $39.99 once | Free; Pro sold in the app | Free |
+| Price | $0.99, paid once, every device | Free for one category; Premium $2.99 a month, $14.99 a year or $39.99 once | Free; Pro sold in the app | Free |
 
 ## Two different jobs
 
@@ -32,7 +32,7 @@ AdGuard is free for Safari ad blocking, with Pro sold in the app, and its DNS fi
 
 ## Paid once, for every device
 
-Undirect costs $1.99 once. No subscription and no in-app purchase, and one purchase covers iPhone, iPad and Mac. It runs without an account, analytics or a server, and its [source code](https://github.com/kengomatsuo/undirect) is public. It is off on a site until you press its toolbar button there, so it only acts where you asked it to.
+Undirect costs $0.99 once. No subscription and no in-app purchase, and one purchase covers iPhone, iPad and Mac. It runs without an account, analytics or a server, and its [source code](https://github.com/kengomatsuo/undirect) is public. It is off on a site until you press its toolbar button there, so it only acts where you asked it to.
 
 [Download on the App Store](https://apps.apple.com/app/apple-store/id6810513194?pt=127609326&ct=llms&mt=8)
 

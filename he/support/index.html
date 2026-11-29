@@ -426,7 +426,15 @@ body { font-size: 16px; }
 .listed-on-label{margin:0 0 10px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.55}
 .directory-badges{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;align-items:center}
 .directory-badges img{height:22px!important;width:auto!important;max-width:none!important;display:block;filter:grayscale(1);opacity:.45;transition:opacity .2s,filter .2s}
-.directory-badges a:hover img,.directory-badges a:focus-visible img{filter:none;opacity:1}</style>
+.directory-badges a:hover img,.directory-badges a:focus-visible img{filter:none;opacity:1}
+.ring-inner { max-width: var(--prose, 680px); }
+.ring p { color: var(--muted); }
+.ring ul { list-style: none; padding: 0; margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius, 14px); }
+.ring li { display: grid; grid-template-columns: 9.5em 1fr; gap: 2px 16px; align-items: baseline; padding: 13px 18px; min-height: 52px; }
+.ring li + li { border-top: 1px solid var(--line); }
+.ring a { color: var(--link); font-weight: 600; text-underline-offset: 3px; }
+.ring span { color: var(--muted); font-size: 16px; line-height: 1.5; }
+@media (max-width: 560px) { .ring li { grid-template-columns: 1fr; padding: 12px 16px; } }</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","inLanguage":"he","mainEntity":[{"@type":"Question","name":"Undirect לא מופיע ב-Safari","acceptedAnswer":{"@type":"Answer","text":"פתחו את האפליקציה פעם אחת, ואז הפעילו את Undirect בהגדרות התוספים של Safari."}},{"@type":"Question","name":"איך מפעילים אותו באתר?","acceptedAnswer":{"@type":"Answer","text":"פתחו את האתר ב-Safari ולחצו על הכפתור של Undirect. עד אז ההגנה כבויה בכל מקום. לחצו שוב כדי לכבות אותה באותו אתר."}},{"@type":"Question","name":"אתר הפסיק לעבוד אחרי שהגדרתי כלל","acceptedAnswer":{"@type":"Answer","text":"לחצו על כפתור התוסף, מצאו את המארח ובחרו באפשרות ברירת המחדל. הכלל יוסר."}},{"@type":"Question","name":"אי אפשר לשנות כללים ב-iPhone או ב-iPad","acceptedAnswer":{"@type":"Answer","text":"ב-iPhone וב-iPad הרשימה באפליקציה היא לקריאה בלבד, כי iOS לא מאפשר לאפליקציה לשלוח שינויים לתוסף של עצמה. שנו כללים מכפתור התוסף ב-Safari."}},{"@type":"Question","name":"חלון שהייתי צריך נחסם","acceptedAnswer":{"@type":"Answer","text":"המארח שלו ברשימה. אפשרו אותו באותו אתר או בכל מקום."}},{"@type":"Question","name":"למה עדיין קופצים לי חלונות ב-Safari?","acceptedAnswer":{"@type":"Answer","text":"“חסימת חלונות קופצניים” של Safari עוצרת רק חלונות שדף פותח בלי נגיעה. רוב החלונות הקופצים של פרסומות מחכים לנגיעה שלכם, ולכן Safari מעביר אותם. Undirect בודק אם הלשונית היא מה שלחצתם עליו, ועוצר את אלה שלא."}},{"@type":"Question","name":"האם ה-iPhone שלי נפרץ או נדבק בווירוס?","acceptedAnswer":{"@type":"Answer","text":"כמעט תמיד לא. דף של “נמצא וירוס” או “ה-iPhone בסכנה” הוא פרסומת שהאתר שלח אתכם אליה. סגרו את הלשונית ואל תתקינו או תשלמו על שום דבר שהיא מבקשת. Undirect עוצר דפים כאלה כשנגיעה הפעילה אותם."}},{"@type":"Question","name":"האם הוא עוצר הפניות שקורות בלי שנגעתי בכלום?","acceptedAnswer":{"@type":"Answer","text":"כן, מגרסה 1.0.5. באתר שבו Undirect פועל, דף שמנסה לשלוח אתכם לאתר אחר בלי שום נגיעה (בטעינה, לפי טיימר או בזמן גלילה) נשאר במקומו, והכתובת מופיעה ברשימה של Undirect כדי שתוכלו לאפשר אותה אם תרצו."}},{"@type":"Question","name":"האם אני עדיין צריך חוסם פרסומות?","acceptedAnswer":{"@type":"Answer","text":"Undirect לא מסתיר פרסומות בדף. הוא עוצר את הלשוניות וההפניות שחוסמי פרסומות מפספסים. הרבה אנשים משתמשים בשניהם."}},{"@type":"Question","name":"זה מנוי?","acceptedAnswer":{"@type":"Answer","text":"לא. משלמים פעם אחת, וזה עובד ב-iPhone, ב-iPad וב-Mac שלכם."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Undirect","item":"https://undirect.matsuokengo.com/he/"},{"@type":"ListItem","position":2,"name":"תמיכה","item":"https://undirect.matsuokengo.com/he/support/"}]}]}</script>
 <script src="/site.js" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ca9784aea0cc4bf699f79f2ac42e5e31"}'></script>
@@ -525,6 +533,7 @@ body { font-size: 16px; }
 <li><a href="/he/privacy/">פרטיות</a></li>
 <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">תנאים</a></li>
 <li><a href="https://github.com/kengomatsuo/undirect" rel="noopener">קוד מקור</a></li>
+<li><a href="/he/what-is/">אזהרות מזויפות וכתובות</a></li>
 </ul>
 <p class="copyright">&copy; 2026 Kenneth Fang</p>
 

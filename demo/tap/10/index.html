@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trailpress: Trail report: the cliff path is open | Tap Test</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/demo/tap/tap.css">
+</head>
+<body>
+<div class="mast">Trailpress</div>
+<main>
+<h1>Trail report: the cliff path is open</h1><p>Dry underfoot after the weekend. Wind picks up after three.</p><p class="list"><a id="out" href="#">See the mountain forecast</a></p>
+<p class="fiction" data-site="Trailpress"></p>
+</main>
+<script src="/demo/lib/env.js"></script>
+<script src="/demo/tap/words.js"></script>
+<script src="/demo/tap/tap.js"></script>
+<script>
+TAP.run({ key: "c2" });
+const out = document.getElementById("out"); out.href = TAP.dest("c2"); out.addEventListener("click", () => { TAP.pend("c2"); setTimeout(() => TAP.attempted("c2"), 2500); });
+</script>
+</body>
+</html>

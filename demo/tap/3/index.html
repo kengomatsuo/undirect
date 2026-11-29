@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quickpatch: Quickpatch 4.2 is ready | Tap Test</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/demo/tap/tap.css">
+</head>
+<body>
+<div class="mast">Quickpatch</div>
+<main>
+<h1>Quickpatch 4.2 is ready</h1><p>A free tool that keeps your fonts tidy.</p><p><a class="btn" id="dl" href="?back">Download now</a></p><div class="filler"></div><div class="filler"></div><div class="filler short"></div>
+<p class="fiction" data-site="Quickpatch"></p>
+</main>
+<script src="/demo/lib/env.js"></script>
+<script src="/demo/tap/words.js"></script>
+<script src="/demo/tap/tap.js"></script>
+<script>
+TAP.run({ key: "t3" });
+document.getElementById("dl").addEventListener("click", (e) => { e.preventDefault(); TAP.attempted("t3"); setTimeout(() => { location.href = TAP.dest("t3"); }, 250); });
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trailpress: Sign in to Trailpress | Tap Test</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/demo/tap/tap.css">
+</head>
+<body>
+<div class="mast">Trailpress</div>
+<main>
+<h1>Sign in to Trailpress</h1><p>Save routes and get the weekly trail report.</p><p><button class="btn" id="signin" type="button">Sign in</button></p>
+<p class="fiction" data-site="Trailpress"></p>
+</main>
+<script src="/demo/lib/env.js"></script>
+<script src="/demo/tap/words.js"></script>
+<script src="/demo/tap/tap.js"></script>
+<script>
+TAP.run({ key: "c1" });
+document.getElementById("signin").addEventListener("click", () => { window.open(TAP.dest("c1"), "signin", "popup,width=480,height=640"); TAP.attempted("c1"); });
+</script>
+</body>
+</html>

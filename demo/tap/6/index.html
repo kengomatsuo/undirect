@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kickoff Live: Harbour City v Northgate | Tap Test</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/demo/tap/tap.css">
+</head>
+<body>
+<div class="mast">Kickoff Live</div>
+<main>
+<h1>Harbour City v Northgate</h1><div class="player"><span></span></div><p>Live from the North Stand.</p><div class="filler"></div><div class="filler"></div><div class="filler short"></div>
+<p class="fiction" data-site="Kickoff Live"></p>
+</main>
+<script src="/demo/lib/env.js"></script>
+<script src="/demo/tap/words.js"></script>
+<script src="/demo/tap/tap.js"></script>
+<script>
+TAP.run({ key: "t6" });
+let tapped = false; document.addEventListener("click", () => { tapped = true; TAP.pend("t6"); }, true); addEventListener("popstate", () => { if (tapped) TAP.attempted("t6"); });
+</script>
+</body>
+</html>

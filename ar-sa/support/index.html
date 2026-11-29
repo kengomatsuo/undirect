@@ -426,7 +426,15 @@ body { font-size: 16px; }
 .listed-on-label{margin:0 0 10px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.55}
 .directory-badges{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;align-items:center}
 .directory-badges img{height:22px!important;width:auto!important;max-width:none!important;display:block;filter:grayscale(1);opacity:.45;transition:opacity .2s,filter .2s}
-.directory-badges a:hover img,.directory-badges a:focus-visible img{filter:none;opacity:1}</style>
+.directory-badges a:hover img,.directory-badges a:focus-visible img{filter:none;opacity:1}
+.ring-inner { max-width: var(--prose, 680px); }
+.ring p { color: var(--muted); }
+.ring ul { list-style: none; padding: 0; margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius, 14px); }
+.ring li { display: grid; grid-template-columns: 9.5em 1fr; gap: 2px 16px; align-items: baseline; padding: 13px 18px; min-height: 52px; }
+.ring li + li { border-top: 1px solid var(--line); }
+.ring a { color: var(--link); font-weight: 600; text-underline-offset: 3px; }
+.ring span { color: var(--muted); font-size: 16px; line-height: 1.5; }
+@media (max-width: 560px) { .ring li { grid-template-columns: 1fr; padding: 12px 16px; } }</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","inLanguage":"ar-SA","mainEntity":[{"@type":"Question","name":"لا يظهر Undirect في Safari","acceptedAnswer":{"@type":"Answer","text":"افتح التطبيق مرة واحدة، ثم فعّل Undirect من إعدادات الامتدادات في Safari."}},{"@type":"Question","name":"كيف أفعّله لموقع ما؟","acceptedAnswer":{"@type":"Answer","text":"افتح الموقع في Safari واضغط زر Undirect. قبل ذلك تكون الحماية متوقفة في كل مكان. اضغطه مرة أخرى لإيقافها في ذلك الموقع."}},{"@type":"Question","name":"توقف موقع عن العمل بعد أن وضعت قاعدة","acceptedAnswer":{"@type":"Answer","text":"اضغط زر الامتداد، وابحث عن المضيف، واختر الخيار الافتراضي. تُزال القاعدة بذلك."}},{"@type":"Question","name":"لا أستطيع تغيير القواعد على iPhone أو iPad","acceptedAnswer":{"@type":"Answer","text":"القائمة في التطبيق للقراءة فقط هناك، لأن iOS لا يتيح للتطبيق إرسال تغييرات إلى امتداده. غيّر القواعد من زر الامتداد في Safari."}},{"@type":"Question","name":"حُظرت نافذة كنت أحتاجها","acceptedAnswer":{"@type":"Answer","text":"مضيفها موجود في القائمة. اسمح به في ذلك الموقع أو في كل مكان."}},{"@type":"Question","name":"لماذا ما زالت النوافذ المنبثقة تظهر لي في Safari؟","acceptedAnswer":{"@type":"Answer","text":"خيار «منع النوافذ المنبثقة» في Safari يوقف فقط النوافذ التي تفتحها الصفحة دون لمسة. معظم النوافذ الإعلانية تنتظر لمستك، فيسمح بها Safari. يتحقق Undirect مما إذا كانت علامة التبويب هي ما ضغطت عليه، ويوقف ما ليس كذلك."}},{"@type":"Question","name":"هل اختُرق جهاز iPhone أو أصابه فيروس؟","acceptedAnswer":{"@type":"Answer","text":"في الغالب لا. صفحة «تم العثور على فيروس» أو «جهاز iPhone في خطر» إعلان أرسلك إليه الموقع. أغلق علامة التبويب ولا تثبّت شيئًا مما تطلبه ولا تدفع مقابله. يوقف Undirect هذه الصفحات حين تطلقها لمسة."}},{"@type":"Question","name":"هل يوقف عمليات إعادة التوجيه التي تحدث دون أن ألمس شيئًا؟","acceptedAnswer":{"@type":"Answer","text":"نعم، منذ الإصدار 1.0.5. في موقع يعمل فيه Undirect، تبقى في مكانها الصفحة التي تحاول نقلك إلى موقع آخر دون أي لمسة (عند التحميل أو بمؤقت أو أثناء التمرير)، ويظهر العنوان في قائمة Undirect لتسمح به إن أردت."}},{"@type":"Question","name":"هل ما زلت أحتاج إلى مانع إعلانات؟","acceptedAnswer":{"@type":"Answer","text":"لا يخفي Undirect الإعلانات في الصفحة، بل يوقف علامات التبويب وعمليات إعادة التوجيه التي تفوت موانع الإعلانات. كثيرون يستخدمون الاثنين معًا."}},{"@type":"Question","name":"هل هو اشتراك؟","acceptedAnswer":{"@type":"Answer","text":"لا. تدفع مرة واحدة ويعمل على iPhone وiPad وMac."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Undirect","item":"https://undirect.matsuokengo.com/ar-sa/"},{"@type":"ListItem","position":2,"name":"الدعم","item":"https://undirect.matsuokengo.com/ar-sa/support/"}]}]}</script>
 <script src="/site.js" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ca9784aea0cc4bf699f79f2ac42e5e31"}'></script>
@@ -525,6 +533,7 @@ body { font-size: 16px; }
 <li><a href="/ar-sa/privacy/">الخصوصية</a></li>
 <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">الشروط</a></li>
 <li><a href="https://github.com/kengomatsuo/undirect" rel="noopener">الشيفرة المصدرية</a></li>
+<li><a href="/ar-sa/what-is/">التحذيرات المزيفة والعناوين</a></li>
 </ul>
 <p class="copyright">&copy; 2026 Kenneth Fang</p>
 

@@ -6,7 +6,7 @@
    "type": "skill-md",
    "description": "Answers questions about Undirect, a paid Safari extension for iPhone, iPad and Mac that stops pages redirecting, opening pop-under tabs or catching a tap through an invisible layer. Use when someone asks how to stop Safari redirects, pop-ups or tabs that open by themselves, or how to set up, use or troubleshoot Undirect.",
    "url": "/.well-known/agent-skills/undirect/SKILL.md",
-   "digest": "sha256:17f3453427b60d3d461d5b7c12a46c3cf265ca562f94cf7ed917b78cee94dba7"
+   "digest": "sha256:c38ab69e34bb5e5a0c25e89b8f145b5473147f234db1dbb3aa407b56391df9d0"
   }
  ]
 }

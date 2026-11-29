@@ -426,7 +426,15 @@ body { font-size: 16px; }
 .listed-on-label{margin:0 0 10px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.55}
 .directory-badges{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;align-items:center}
 .directory-badges img{height:22px!important;width:auto!important;max-width:none!important;display:block;filter:grayscale(1);opacity:.45;transition:opacity .2s,filter .2s}
-.directory-badges a:hover img,.directory-badges a:focus-visible img{filter:none;opacity:1}</style>
+.directory-badges a:hover img,.directory-badges a:focus-visible img{filter:none;opacity:1}
+.ring-inner { max-width: var(--prose, 680px); }
+.ring p { color: var(--muted); }
+.ring ul { list-style: none; padding: 0; margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius, 14px); }
+.ring li { display: grid; grid-template-columns: 9.5em 1fr; gap: 2px 16px; align-items: baseline; padding: 13px 18px; min-height: 52px; }
+.ring li + li { border-top: 1px solid var(--line); }
+.ring a { color: var(--link); font-weight: 600; text-underline-offset: 3px; }
+.ring span { color: var(--muted); font-size: 16px; line-height: 1.5; }
+@media (max-width: 560px) { .ring li { grid-template-columns: 1fr; padding: 12px 16px; } }</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"தனியுரிமை - Safari வழிமாற்றம் வேண்டாம் | Undirect","url":"https://undirect.matsuokengo.com/ta-in/privacy/","inLanguage":"ta-IN","isPartOf":{"@id":"https://undirect.matsuokengo.com/#site"},"dateModified":"2026-09-10"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Undirect","item":"https://undirect.matsuokengo.com/ta-in/"},{"@type":"ListItem","position":2,"name":"தனியுரிமை","item":"https://undirect.matsuokengo.com/ta-in/privacy/"}]}]}</script>
 <script src="/site.js" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ca9784aea0cc4bf699f79f2ac42e5e31"}'></script>

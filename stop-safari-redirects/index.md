@@ -31,7 +31,7 @@ Why the switch lets these through, and what each of Safari's other settings cove
 
 Undirect is a Safari extension for iPhone, iPad and Mac. It removes the invisible layer before your tap lands, puts a rewritten link back, and lets a new window open only when a site asks for one the way a sign-in does. Every address a page tried to send you to is listed, blocked or not, and you can allow or block each one for that site or everywhere.
 
-It is off until you press its toolbar button on a site, and it runs without an account, analytics or a server. It needs iOS 26.2 or later. It costs $1.99, paid once.
+It is off until you press its toolbar button on a site, and it runs without an account, analytics or a server. It needs iOS 26.2 or later. It costs $0.99, paid once.
 
 [Download on the App Store](https://apps.apple.com/app/apple-store/id6810513194?pt=127609326&ct=llms&mt=8)
 

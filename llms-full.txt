@@ -12,8 +12,8 @@ Key facts:
 - What it shows: every address a page tried to send you to, listed by site, whether it was stopped or not. Each can be allowed or blocked on that site alone or everywhere. An address with no rule follows a default you set, and the default ships as block.
 - How it blocks: an address blocked everywhere becomes a Safari content blocking rule, so the request never leaves the device.
 - It is off on every site until you press its toolbar button there, and pressing it again turns it off for that site.
-- Price: USD 1.99 in the US App Store when this file was built (2026-11-25), paid once. No subscription, no in-app purchases, no ads. One purchase covers iPhone, iPad and Mac.
-- Requirements: iOS and iPadOS 18 or later, macOS 15 or later. It works in Safari only.
+- Price: USD 0.99 in the US App Store when this file was built (2026-11-29), paid once. No subscription, no in-app purchases, no ads. One purchase covers iPhone, iPad and Mac.
+- Requirements: iOS and iPadOS 17 or later, macOS 15 or later. It works in Safari only.
 - Privacy: no account, no analytics, no server. The App Store privacy label says Data Not Collected. Nothing leaves the device unless you press Report, which opens a prefilled GitHub issue that you submit yourself.
 - The source code is public: https://github.com/kengomatsuo/undirect
 - The App Store listing and this site are in 50 languages. Pages other than English live under /<language code>/, for example https://undirect.matsuokengo.com/ja/ and https://undirect.matsuokengo.com/de-de/.
@@ -158,7 +158,7 @@ Why the switch lets these through, and what each of Safari's other settings cove
 
 Undirect is a Safari extension for iPhone, iPad and Mac. It removes the invisible layer before your tap lands, puts a rewritten link back, and lets a new window open only when a site asks for one the way a sign-in does. Every address a page tried to send you to is listed, blocked or not, and you can allow or block each one for that site or everywhere.
 
-It is off until you press its toolbar button on a site, and it runs without an account, analytics or a server. It needs iOS 26.2 or later. It costs $1.99, paid once.
+It is off until you press its toolbar button on a site, and it runs without an account, analytics or a server. It needs iOS 26.2 or later. It costs $0.99, paid once.
 
 [Download on the App Store](https://apps.apple.com/app/apple-store/id6810513194?pt=127609326&ct=llms&mt=8)
 
@@ -184,7 +184,7 @@ Updated 21 November 2026 by Kenneth Fang, who makes Undirect
 | You decide per site | Allow or block each address, on one site or everywhere | Allowlist a site | Allowlists, blocklists, your own rules | Per website on Mac |
 | Works on iPhone, iPad and Mac | Yes | Yes, plus Vision Pro | iPhone and iPad; Mac through AdGuard Mini | Yes |
 | No account needed | Yes; no analytics, no server, source public | Yes | Yes; open source | Part of Safari |
-| Price | $1.99, paid once, every device | Free for one category; Premium $2.99 a month, $14.99 a year or $39.99 once | Free; Pro sold in the app | Free |
+| Price | $0.99, paid once, every device | Free for one category; Premium $2.99 a month, $14.99 a year or $39.99 once | Free; Pro sold in the app | Free |
 
 ### Two different jobs
 
@@ -202,7 +202,7 @@ AdGuard is free for Safari ad blocking, with Pro sold in the app, and its DNS fi
 
 ### Paid once, for every device
 
-Undirect costs $1.99 once. No subscription and no in-app purchase, and one purchase covers iPhone, iPad and Mac. It runs without an account, analytics or a server, and its [source code](https://github.com/kengomatsuo/undirect) is public. It is off on a site until you press its toolbar button there, so it only acts where you asked it to.
+Undirect costs $0.99 once. No subscription and no in-app purchase, and one purchase covers iPhone, iPad and Mac. It runs without an account, analytics or a server, and its [source code](https://github.com/kengomatsuo/undirect) is public. It is off on a site until you press its toolbar button there, so it only acts where you asked it to.
 
 [Download on the App Store](https://apps.apple.com/app/apple-store/id6810513194?pt=127609326&ct=llms&mt=8)
 
@@ -356,7 +356,7 @@ Apple warns that some pop-up ads draw a fake close button. If you are not sure, 
 
 ### What stops the rest
 
-Undirect watches the tap. On a site where you switch it on, it removes an invisible layer before your tap lands, puts back a link that changed while you pressed, and lets a new tab open only where your press pointed. If a redirect rides your tap, the tab is sent back and that address is blocked in Safari, so the next try never loads. The list in its popup shows every address the page tried, blocked or not. It costs $1.99 once, with no subscription, for iPhone, iPad and Mac.
+Undirect watches the tap. On a site where you switch it on, it removes an invisible layer before your tap lands, puts back a link that changed while you pressed, and lets a new tab open only where your press pointed. If a redirect rides your tap, the tab is sent back and that address is blocked in Safari, so the next try never loads. The list in its popup shows every address the page tried, blocked or not. It costs $0.99 once, with no subscription, for iPhone, iPad and Mac.
 
 It pairs with a content blocker such as 1Blocker, AdGuard or Ghostery, which stops known ad and tracker addresses from loading. The two cover different things: 1Blocker's own listing says "not all ads can be blocked", and the ones that get through are the ones Undirect is built for.
 
@@ -402,7 +402,7 @@ No setting above stops this one. Browsers allow a window opened in direct respon
 
 It takes a Safari extension that knows where your tap was aimed.
 
-Undirect lets a new tab open only where your press pointed, so a tab aimed at an ad is stopped even when your own tap set it off, while the links you open in a new tab and sign-in windows still work. It also removes the invisible layers that catch taps, sends back a redirect that rides one, and lists every address the page tried. It costs $1.99 once for iPhone, iPad and Mac.
+Undirect lets a new tab open only where your press pointed, so a tab aimed at an ad is stopped even when your own tap set it off, while the links you open in a new tab and sign-in windows still work. It also removes the invisible layers that catch taps, sends back a redirect that rides one, and lists every address the page tried. It costs $0.99 once for iPhone, iPad and Mac.
 
 Two free extensions handle tabs more bluntly: [Tab Blocker](https://apps.apple.com/us/app/tab-blocker/id6759275389) stops every new tab on a site you switch it on for, and [TabGuard](https://apps.apple.com/us/app/tabguard/id6756740309) blocks tabs a script opens on its own, while its Smart Mode lets through a tab opened by your click.
 
@@ -422,7 +422,7 @@ Updated 21 November 2026 by Kenneth Fang, who makes Undirect
 
 | Option | Best for | Price | How it works | Runs on |
 |---|---|---|---|---|
-| Undirect (ours) | Taps that land on ad pages, links that change under your finger, tabs you did not open | $1.99 once, one purchase for iPhone, iPad and Mac | Watches each tap and lets the page go only where you pressed | iPhone, iPad, Mac |
+| Undirect (ours) | Taps that land on ad pages, links that change under your finger, tabs you did not open | $0.99 once, one purchase for iPhone, iPad and Mac | Watches each tap and lets the page go only where you pressed | iPhone, iPad, Mac |
 | 1Blocker | Ads, trackers and cookie notices | Free for one category; Premium $2.99 a month, $14.99 a year or $39.99 once | Filter lists of known ad and tracker addresses | iPhone, iPad, Mac, Vision Pro |
 | AdGuard | Ads, including YouTube, and filtering beyond Safari | Free; Pro sold in the app | Filter lists, plus DNS filtering for other apps | iPhone, iPad; Mac through AdGuard Mini |
 | Ghostery | Seeing who tracks you on each site | Free; optional contributions | Filter lists and tracker reports | iPhone, iPad, Mac |
@@ -444,7 +444,7 @@ We make Undirect, a Safari extension for iPhone, iPad and Mac built for the ad p
 
 If a redirect rides your tap, the tab is sent back and that address is blocked in Safari, so the next attempt never loads. The popup lists every address the page tried, blocked or not, and you can allow or block each one on that site or everywhere.
 
-It costs $1.99 once: no subscription, no in-app purchase, and one purchase covers iPhone, iPad and Mac. It runs without an account, analytics or a server, and the [source code](https://github.com/kengomatsuo/undirect) is public. It runs on iOS 26.2 and macOS 15 or later, and it works beside whatever content blocker you already use.
+It costs $0.99 once: no subscription, no in-app purchase, and one purchase covers iPhone, iPad and Mac. It runs without an account, analytics or a server, and the [source code](https://github.com/kengomatsuo/undirect) is public. It runs on iOS 26.2 and macOS 15 or later, and it works beside whatever content blocker you already use.
 
 [Download on the App Store](https://apps.apple.com/app/apple-store/id6810513194?pt=127609326&ct=llms&mt=8)
 
@@ -452,7 +452,7 @@ You can [try it on the demo sites](https://undirect.matsuokengo.com/demo/), made
 
 ### Why pay when blockers are free
 
-The free tools here are good at what they target. Content blockers stop addresses that are on a list, and Safari stops windows a page opens with no tap. The pop networks we studied wait for a real press and spend it on their own tab, which is the one case neither of those checks ( [MDN: a window opened in response to user input is allowed](https://developer.mozilla.org/en-US/docs/Web/API/Window/open)). Undirect is built for that case, it costs $1.99 once for every device you own, and you never pay again.
+The free tools here are good at what they target. Content blockers stop addresses that are on a list, and Safari stops windows a page opens with no tap. The pop networks we studied wait for a real press and spend it on their own tab, which is the one case neither of those checks ( [MDN: a window opened in response to user input is allowed](https://developer.mozilla.org/en-US/docs/Web/API/Window/open)). Undirect is built for that case, it costs $0.99 once for every device you own, and you never pay again.
 
 ### 1Blocker
 
@@ -494,7 +494,7 @@ RedirectWeb comes up in searches for a Safari redirect blocker. Its listing desc
 
 ### Stop the ad pages that ride your taps
 
-Undirect costs $1.99 once for iPhone, iPad and Mac, and runs beside the blocker you already have.
+Undirect costs $0.99 once for iPhone, iPad and Mac, and runs beside the blocker you already have.
 
 [Download on the App Store](https://apps.apple.com/app/apple-store/id6810513194?pt=127609326&ct=llms&mt=8)
 
