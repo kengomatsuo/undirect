@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fake close button: iPhone check</title>
+<style>
+body{font:17px/1.5 -apple-system,system-ui,sans-serif;margin:0;padding:20px 16px 120px;color:#1c1c1e;background:#fff}
+h1{font-size:20px;margin:0 0 8px}p{margin:8px 0}
+#real{position:fixed;left:50%;top:45%;translate:-50% -50%;width:88px;height:88px;border-radius:50%;border:0;background:#1c1c1e;color:#fff;font-size:44px;z-index:10}
+#out{position:fixed;left:16px;right:16px;bottom:24px;padding:12px 16px;border-radius:12px;background:#f2f2f7;font-weight:600;z-index:5}
+.ad{position:fixed;left:12px;right:12px;top:30%;padding:24px 72px 24px 16px;background:#fff7d6;border:1px solid #e8c95a;border-radius:12px}
+.x{position:absolute;top:8px;right:8px;width:56px;height:56px;display:grid;place-items:center;font-size:36px}
+a{color:#0a58ca}li{margin:10px 0}
+</style>
+<h1>Fake close button: iPhone check</h1>
+<p>Safari on the iPhone, Block Pop-ups left ON. Run each page once and note whether a new tab opened.</p>
+<ol start="0">
+<li><a href="0-no-gesture.html">Control: window.open with no tap</a> (should NOT open)</li>
+<li><a href="1-type1.html">Type 1: the × opens the ad</a></li>
+<li><a href="2-type2.html">Type 2: transparent form</a></li>
+<li><a href="3-type2-veil.html">Type 2 variant: empty div at opacity 0.01</a></li>
+<li><a href="4-type3.html">Type 3: capture listener and a made-up link</a></li>
+<li><a href="5-type3-iframe.html">Type 3 variant: open() from a fresh iframe</a></li>
+</ol>
+<p>The scripts on these pages are the code blocks of the article, with the destination changed to <code>landed.html</code>.</p>
+</html>

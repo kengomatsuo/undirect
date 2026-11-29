@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Type 3 variant: open() from a fresh iframe</title>
+<style>
+body{font:17px/1.5 -apple-system,system-ui,sans-serif;margin:0;padding:20px 16px 120px;color:#1c1c1e;background:#fff}
+h1{font-size:20px;margin:0 0 8px}p{margin:8px 0}
+#real{position:fixed;left:50%;top:45%;translate:-50% -50%;width:88px;height:88px;border-radius:50%;border:0;background:#1c1c1e;color:#fff;font-size:44px;z-index:10}
+#out{position:fixed;left:16px;right:16px;bottom:24px;padding:12px 16px;border-radius:12px;background:#f2f2f7;font-weight:600;z-index:5}
+.ad{position:fixed;left:12px;right:12px;top:30%;padding:24px 72px 24px 16px;background:#fff7d6;border:1px solid #e8c95a;border-radius:12px}
+.x{position:absolute;top:8px;right:8px;width:56px;height:56px;display:grid;place-items:center;font-size:36px}
+a{color:#0a58ca}li{margin:10px 0}
+</style>
+<h1>Type 3, iframe</h1><p>Tap the black × once. Expected: a new tab opens and the counter is 1 when you come back.</p><p><a href="./">Back to the list</a></p>
+<button id="real" type="button" aria-label="close">×</button>
+<div id="out">Real × handler ran: 0 times</div>
+<script>
+  let n = 0;
+  document.getElementById("real").addEventListener("click", () => {
+    n += 1;
+    document.getElementById("out").textContent = "Real × handler ran: " + n + " time" + (n === 1 ? "" : "s");
+  });
+</script>
+<script>
+document.addEventListener("click", (e) => {
+  if (!e.isTrusted) return;
+  const frame = document.createElement("iframe");
+  frame.style.display = "none";
+  document.body.append(frame);
+  frame.contentWindow.open("landed.html?from=iframe", "_blank");
+}, true);
+</script>
+</html>
