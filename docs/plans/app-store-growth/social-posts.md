@@ -496,3 +496,20 @@ Thumbnails (owner: the channel's designed A/B thumbnails, not film frames): `und
 
 - The Nov 26 20:15 Instagram "sale is tomorrow" job and the 20:27 X/Threads buy-link job only fired at 2026-11-27 21:45 WIB, a day late. The "tomorrow" Instagram post was dropped, since the sale had started.
 - 2026-11-27 21:45 WIB: Chrome ("Browser 1", macOS) is signed out of instagram.com, Meta Business Suite and x.com. The sale-day Instagram post (21:47) and the buy-link replies wait on the owner signing @monholtco back in.
+
+## Black Friday final days (2026-11-29, session asg-bf-final)
+
+Why nothing posted Nov 28-29: Chrome was signed out of Instagram, Business Suite and X on Nov 27 21:45 WIB, so the sale-day Instagram post and the buy-link replies never went out; the pre-scheduled films ran out after Nov 28 23:47 WIB; and no session was left making or scheduling new posts. Chrome was signed in again by Nov 29.
+
+Cards: `make_sale.py <dir> "BLACK FRIDAY · FINAL DAYS"` and `"BLACK FRIDAY · LAST DAY"` (4:5 and 9:16 per app).
+
+| WIB | Platform | What | Read back |
+|---|---|---|---|
+| Nov 29 11:3x | Instagram + Facebook feed (Business Suite) | final-days cards, Undirect then Cutling; IG "Link in bio", FB "Search either name" (Facebook refused App Store links: Page out of link posts until Dec 1) | IG https://www.instagram.com/p/DgT9XsyHT12/ , FB https://www.facebook.com/122112364773530914/posts/122114173851530914 (Graph API read) |
+| Nov 29 11:4x | Instagram + Facebook Story | final-days 9:16 cards; IG link stickers ct=ig-story-bf-final, FB swipe-up ct=fb-story-bf-final | "Your story has been published" |
+| Nov 29 11:5x | Threads | final-days cards + reply 2/2 with App Store links ct=th-bf-final | https://www.threads.com/@monholtco/post/DgT-4ETGCzJ (API read) |
+| Nov 29 11:5x | TikTok photo post | final-days 9:16 cards, "Black Friday: last days" | TikTok Studio Posts list, Public |
+| Nov 29 20:45 | X (scheduled) | final-days cards + App Store links in the post | X Scheduled list |
+| Nov 30 20:36 | Instagram + Facebook feed (scheduled) | last-day cards | Business Suite Planner, Mon 30 20:36 |
+| Nov 30 20:38 | Instagram + Facebook Story (scheduled) | last-day 9:16 cards, link stickers ct=*-story-bf-lastday | "Your story has been successfully scheduled" |
+| Nov 30 20:45 | X (scheduled) | last-day cards + App Store links | X Scheduled list |

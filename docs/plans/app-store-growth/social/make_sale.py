@@ -1,8 +1,9 @@
 """Black Friday 2026 sale cards for Instagram (1080x1350) and TikTok (1080x1920), one per app,
 on each app's listing wallpaper (Support/AppStore/listing-design, direction B).
-Run: python3 make_sale.py <empty work dir>; the PNGs land in that dir."""
+Run: python3 make_sale.py <empty work dir> [chip text, e.g. "BLACK FRIDAY · LAST DAY"]; the PNGs land in that dir."""
 import pathlib, shutil, subprocess, sys
 S = pathlib.Path(sys.argv[1]); S.mkdir(parents=True, exist_ok=True)
+CHIP = sys.argv[2] if len(sys.argv) > 2 else "BLACK FRIDAY"
 H = pathlib.Path.home() / "Repositories"
 for src, dst in ((H/"Cutling/fastlane/screenshots_mac/raw/en-US/01_Picker.png", "c-picker.png"),
                  (H/"Cutling/fastlane/listing-icon.png", "c-icon.png"),
@@ -54,7 +55,7 @@ html,body{{width:540px;height:{h}px;overflow:hidden;background:#000}}
 .grain{{position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}}
 </style></head><body><div class="f">{wall(a["c"])}
 <div class="copy"><div class="app"><img src="{a["icon"]}">{a["name"]}</div>
-<div class="chip">BLACK FRIDAY</div>
+<div class="chip">{CHIP}</div>
 <div class="price"><span class="now">{a["now"]}</span><span class="was">{a["was"]}</span></div>
 <div class="off">{a["off"]}, Nov 27 to 30</div>
 <div class="s">{a["line"]}.<br>One purchase for iPhone, iPad and Mac.</div></div>
