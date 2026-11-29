@@ -530,3 +530,14 @@ Films again every day on YouTube Shorts, TikTok and Instagram + Facebook Reels, 
 | 2026-12-03 19:13 | YouTube Short @matsuokengo | Undirect "× means close", id (new cut) | Pencet × buat nutup pop-up, yang kebuka malah kasino di tab baru | scheduled, https://youtu.be/ksfs6fASQXI (publishAt 2026-12-03T12:13Z read back) |
 | 2026-12-04 19:33 | YouTube Short @matsuokengo | Undirect "Next chapter", ja (new cut) | 深夜0時47分、「次の話」を押したら偽のウイルス警告が開いた | scheduled, https://youtu.be/9XEQuPuHBLU (publishAt 2026-12-04T12:33Z read back) |
 | 2026-12-05 19:37 | YouTube Short @matsuokengo | Undirect "× means close", ja (new cut) | レシピを見たいだけなのに、×を押すたびにカジノが開く | scheduled, https://youtu.be/khkbMzUicIM (publishAt 2026-12-05T12:37Z read back) |
+| 2026-12-02 10:13 | Instagram Reel + Facebook Reel (Business Suite, customised per platform) | Undirect "Next chapter", ja (new cut) | IG 深夜0時47分。Web小説の「次の話」を押したら… / FB 夜中にWeb小説の「次の話」を押したら… | scheduled, Planner Wed 2 10:13 both; captions from films-daily/u-next-ja.json |
+| 2026-12-02 19:25 | TikTok @monholt | Undirect "Next chapter", ja (new cut) | 「次の話」を押しただけなのに、偽のウイルス警告。 | scheduled, Studio "2 Dec, 7:25 pm (GMT+7)", Your brand |
+| 2026-12-03 12:17 | Instagram Reel + Facebook Reel (Business Suite, customised) | Undirect "Next chapter", id (new cut) | IG Jam 00.47, pencet bab selanjutnya di novel web. / FB Pernah baca novel di web… | scheduled, Planner Thu 3 12:17 both |
+| 2026-12-03 19:05 | TikTok @monholt | Undirect "Next chapter", id (new cut) | Pencet bab selanjutnya, yang muncul peringatan virus. | scheduled, Studio "3 Dec, 7:05 pm (GMT+7)" |
+| 2026-12-04 10:19 | Instagram Reel + Facebook Reel (Business Suite, customised) | Undirect "× means close", ja (new cut) | IG レシピの上に出たポップアップ。 / FB レシピを見ながら料理をしていると… | scheduled, Planner Fri 4 10:19 both |
+| 2026-12-04 19:35 | TikTok @monholt | Undirect "× means close", ja (new cut) | レシピを見ながらスープを作っていたら、メルマガ登録のポップアップ。 | scheduled, Studio "4 Dec, 7:35 pm (GMT+7)" |
+| 2026-12-05 12:11 | Instagram Reel + Facebook Reel (Business Suite, customised) | Undirect "× means close", id (new cut) | IG Jam 18.40, lagi masak sup. / FB Lagi masak sambil buka resep di HP… | scheduled, Planner Sat 5 12:11 both |
+| 2026-12-05 19:10 | TikTok @monholt | Undirect "× means close", id (new cut) | Pop-up nutupin resep. Pencet ×, nggak ketutup, | scheduled, Studio "5 Dec, 7:10 pm (GMT+7)" |
+| 2026-12-06 06:50 | TikTok @monholt | Undirect "× means close", en (re-post of Nov 28) | The × opened a casino 🎰 then another, then another. | scheduled, Studio "6 Dec, 6:50 am (GMT+7)" |
+
+From Dec 6 on, YouTube Shorts and Instagram/Facebook Reels are scheduled by Monholt HQ (monholt repo hq/src/worker/films, table film_plan, Posts ▸ Films in hq.monholt.com), which keeps each lane eight days deep on its own; its posts are listed there, not here. TikTok films go to the owner's TikTok inbox from HQ until TikTok's Content Posting audit passes.
