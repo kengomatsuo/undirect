@@ -58,7 +58,7 @@ IDEAS = [
 
 ALERT = ("GitHub suspended the kengomatsuo account on Nov 29 (checked 21:25 WIB). undirect.matsuokengo.com and cutling.matsuokengo.com return 404, "
          "including the App Store support and privacy pages, the free Mac download and the new /parents guide, and nothing can be pushed. "
-         "Pieces that link those pages are marked blocked. The appeal is yours at support.github.com; moving both sites to Cloudflare Pages is its own job.")
+         "Pieces that link those pages are marked blocked until both sites are back; another session is moving them to Cloudflare Pages.")
 
 pics = {
     19: [("The guide, as printed (A4)", img(P / "esafety-guide-preview.png", 1200))],
