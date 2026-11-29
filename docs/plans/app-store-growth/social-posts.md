@@ -541,3 +541,9 @@ Films again every day on YouTube Shorts, TikTok and Instagram + Facebook Reels, 
 | 2026-12-06 06:50 | TikTok @monholt | Undirect "× means close", en (re-post of Nov 28) | The × opened a casino 🎰 then another, then another. | scheduled, Studio "6 Dec, 6:50 am (GMT+7)" |
 
 From Dec 6 on, YouTube Shorts and Instagram/Facebook Reels are scheduled by Monholt HQ (monholt repo hq/src/worker/films, table film_plan, Posts ▸ Films in hq.monholt.com), which keeps each lane eight days deep on its own; its posts are listed there, not here. TikTok films go to the owner's TikTok inbox from HQ until TikTok's Content Posting audit passes.
+
+### Repeats swapped out (2026-11-29 evening, ASG283 finding: platforms show less of a video already posted)
+
+- YouTube: unscheduled (left private) the repeats 5gUSRktr6LE (Nov 30 bank id), N97GRAByZSA (Dec 1 redirect id), _RsmZv-FRuQ (Dec 5 Next chapter en), IPH44RLdrQI (Dec 6 redirect en), Xg2kw0v0SoQ and yKUX9fzglO8 (Dec 7 bank id). New: https://youtu.be/IxnQJ60jYU0 tap-get id (Nov 30 19:07 WIB), https://youtu.be/obC1IoNlzzA type-once id (Dec 1 18:53), https://youtu.be/jDfsq8YBJ-w tap-get ja (Dec 6 19:43); publishAt read back. Dec 7 on: empty until new cuts land (HQ no longer reposts).
+- Facebook and Instagram: Nov 30 bank ja, Dec 1 redirect id, and HQ's Dec 6/7 repeats moved to Drafts in Business Suite. HQ now posts tap-get ja (Nov 30 10:17), tap-get id (Dec 1 12:13), type-once ja (Dec 6), type-once id (Dec 7); Facebook ones read back scheduled (1632565078091194, 1535460045305317); Instagram ones publish from HQ at their minute.
+- TikTok: Nov 30 (bank ja), Dec 1 (redirect en) and Dec 6 (× means close en) are repeats and stay: TikTok Studio on the web refuses edit and delete on posts disclosed as brand content, and the TikTok app is not on the iPhone. Dec 7 from HQ: type-once ja (inbox).
