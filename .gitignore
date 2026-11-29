@@ -42,3 +42,14 @@ tests/fx.js
 
 # local secrets for the repo store
 .env
+
+# Rendered store screenshots: Support/AppStore/render_screenshots.py rebuilds them; they live on disk only
+Support/AppStore/[a-z][a-z]/
+Support/AppStore/[a-z][a-z]-*/
+Support/AppStore/[a-z][a-z][a-z]/
+Support/AppStore/[a-z][a-z][a-z]-*/
+Support/AppStore/iphone/
+Support/AppStore/ipad/
+Support/AppStore/mac/
+Support/AppStore/duo/
+__pycache__/
