@@ -86,7 +86,7 @@
  "calm_facts_kind": "Odkiaľ",
  "calm_facts_trick": "Ako",
  "calm_facts_next": "Potom pokračoval na",
- "calm_facts_note": "Náš testovací prehliadač je WebKit, jadro Safari, nastavený ako iPhone a spúšťaný každý deň na serveri. Navštevuje stále tie isté bežné weby, ťuká na ne a zapisuje, kam ktoré ťuknutie tab pošle. Uvádzame trik a adresu, nikdy web: reklama zvyčajne nie je dielom samotného webu a ten istý web môže byť na druhý deň čistý. Každý deň nájdete v <log>dennom zázname</log>.",
+ "calm_facts_note": "Náš testovací prehliadač je Chrome, nastavený ako iPhone a spúšťaný každý deň na serveri. Navštevuje stále tie isté bežné weby, ťuká na ne a zapisuje, kam ktoré ťuknutie tab pošle. Uvádzame trik a adresu, nikdy web: reklama zvyčajne nie je dielom samotného webu a ten istý web môže byť na druhý deň čistý. Každý deň nájdete v <log>dennom zázname</log>.",
  "calm_stop_h": "Ako tomu nabudúce zabrániť",
  "calm_stop_enough": "Pred touto stránkou vás ochránilo už zatvorenie tabu. To, čo nasleduje, sa hodí, keď sa takéto stránky na weboch, ktoré čítate, stále vracajú.",
  "calm_stop_safari": "Začnite dvoma bezplatnými nastaveniami v Safari. Otvorte Nastavenia, klepnite na Apky, klepnite na Safari a potom zapnite Blokovať pop-upy a Upozorniť na falošné stránky. Blokovať pop-upy zastaví okno, ktoré stránka otvorí bez ťuknutia. Upozorniť na falošné stránky ukáže vlastné varovanie Safari skôr, než sa otvorí stránka známa ako falošná, aj keď nové adresy pribúdajú každý deň.",

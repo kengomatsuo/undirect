@@ -86,7 +86,7 @@
  "calm_facts_kind": "Skąd",
  "calm_facts_trick": "Jak",
  "calm_facts_next": "Potem przeszła na",
- "calm_facts_note": "Nasza testowa przeglądarka to WebKit, silnik Safari, ustawiony jak iPhone i uruchamiany codziennie na serwerze. Odwiedza te same zwykłe strony, stuka w nie i zapisuje, dokąd każde stuknięcie przenosi kartę. Podajemy sztuczkę i adres, ale nigdy nie podajemy strony: reklama zwykle nie jest dziełem samej strony, a ta sama strona następnego dnia może być czysta. Każdy dzień jest w <log>dzienniku</log>.",
+ "calm_facts_note": "Nasza testowa przeglądarka to Chrome, ustawiony jak iPhone i uruchamiany codziennie na serwerze. Odwiedza te same zwykłe strony, stuka w nie i zapisuje, dokąd każde stuknięcie przenosi kartę. Podajemy sztuczkę i adres, ale nigdy nie podajemy strony: reklama zwykle nie jest dziełem samej strony, a ta sama strona następnego dnia może być czysta. Każdy dzień jest w <log>dzienniku</log>.",
  "calm_stop_h": "Jak zatrzymać to następnym razem",
  "calm_stop_enough": "Zamknięcie karty wystarczyło, żeby być bezpiecznym przed tą stroną. Dalej piszemy o tym, co zrobić, gdy takie strony wracają na witrynach, które czytasz.",
  "calm_stop_safari": "Zacznij od dwóch bezpłatnych ustawień w Safari. Otwórz Ustawienia, stuknij Aplikacje, stuknij Safari, a następnie włącz Blokuj okna wyskakujące i Alerty o fałszywych witrynach. Blokuj okna wyskakujące zatrzymuje okno, które strona otwiera bez stuknięcia. Alerty o fałszywych witrynach pokazują własne ostrzeżenie Safari, zanim otworzy się strona znana jako fałszywa, choć nowe adresy pojawiają się codziennie.",

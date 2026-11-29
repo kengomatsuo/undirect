@@ -160,7 +160,7 @@
  "log_older": "Older days",
  "log_newer": "Newer days",
  "log_how_h": "How it is made",
- "log_how_1": "A job on a cloud server runs once a day, at {run_time} UTC. It uses WebKit, the browser engine inside Safari, with an iPhone's screen size, and it tells each site it is an iPhone. It runs without a screen, so it is not a real iPhone and it is not Safari.",
+ "log_how_1": "A job on a cloud server runs once a day, at {run_time} UTC. It uses Chrome with an iPhone's screen size, and it tells each site it is an iPhone. It runs without a screen, so it is not a real iPhone and it is not Safari.",
  "log_how_2": "On each site it waits for the ads to load, then taps, scrolls and presses Back in the same order every day. Each time the tab, or a new tab, goes to an address the tap did not point to, it writes down the address, the trick and the address the tab went to next.",
  "log_how_3": "It runs with no blocker of any kind, Undirect included, so the log shows what the pages do when nothing stops them.",
  "log_how_4": "The list holds {site_count} sites and stays the same from day to day, so one day can be compared with the next. When a site on it is replaced, that day's rows say so.",

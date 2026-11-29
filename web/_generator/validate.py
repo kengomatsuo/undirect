@@ -125,6 +125,9 @@ for rel, pg in pages.items():
         if re.match(r"(https?:|mailto:|tel:|#|data:)", href):
             continue
         path = urldefrag(urlparse(href).path)[0]
+        # Served live by the site Worker from the tap-log Worker (web-host/src/index.ts), not built.
+        if path in ("/log/feed.xml", "/log/log.json"):
+            continue
         if not resolve(path).exists():
             err(f"{rel}: broken {href}")
 

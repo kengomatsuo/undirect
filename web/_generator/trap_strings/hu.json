@@ -86,7 +86,7 @@
  "calm_facts_kind": "Honnan",
  "calm_facts_trick": "Hogyan",
  "calm_facts_next": "Utána ide ment",
- "calm_facts_note": "A tesztböngészőnk a WebKit, a Safari motorja, iPhone-ként beállítva, és minden nap egy szerveren fut. Ugyanazokat a hétköznapi oldalakat látogatja meg, koppint rájuk, és feljegyzi, hová küldi a lapot egy-egy koppintás. A trükköt és a címet megnevezzük, a webhelyet soha: a hirdetés általában nem a webhely saját munkája, és ugyanaz a webhely másnap már tiszta lehet. Minden nap szerepel a <log>napi naplóban</log>.",
+ "calm_facts_note": "A tesztböngészőnk a Chrome, iPhone-ként beállítva, és minden nap egy szerveren fut. Ugyanazokat a hétköznapi oldalakat látogatja meg, koppint rájuk, és feljegyzi, hová küldi a lapot egy-egy koppintás. A trükköt és a címet megnevezzük, a webhelyet soha: a hirdetés általában nem a webhely saját munkája, és ugyanaz a webhely másnap már tiszta lehet. Minden nap szerepel a <log>napi naplóban</log>.",
  "calm_stop_h": "Hogyan akadályozhatja meg legközelebb",
  "calm_stop_enough": "A lap bezárása elég volt ahhoz, hogy biztonságban legyen ettől az oldaltól. Ami következik, arra az esetre szól, ha az Ön által olvasott oldalakon újra és újra felbukkannak ilyen oldalak.",
  "calm_stop_safari": "Kezdje a Safari két ingyenes beállításával. Nyissa meg a Beállításokat, koppintson az Alkalmazások menüpontra, koppintson a Safari elemre, majd kapcsolja be a Felugrók blokkolása és a Figyelmeztetés csaló webhelyre funkciót. A Felugrók blokkolása megállítja azt az ablakot, amelyet egy oldal koppintás nélkül nyit meg. A Figyelmeztetés csaló webhelyre a Safari saját figyelmeztetését mutatja, mielőtt egy ismerten hamis oldal megnyílna, bár minden nap új címek jelennek meg.",

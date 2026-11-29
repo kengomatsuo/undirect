@@ -86,7 +86,7 @@
  "calm_facts_kind": "Bị đưa từ",
  "calm_facts_trick": "Cách thức",
  "calm_facts_next": "Rồi tới",
- "calm_facts_note": "Trình duyệt thử nghiệm của chúng tôi là WebKit, bộ máy bên trong Safari, được thiết lập như một chiếc iPhone và chạy trên máy chủ mỗi ngày. Nó vào cùng những trang web bình thường, chạm vào đó và ghi lại mỗi cú chạm đưa tab tới đâu. Chúng tôi nêu tên mánh và địa chỉ, nhưng không bao giờ nêu tên trang web: quảng cáo thường không phải do trang web tự làm, và cùng một trang có thể sạch sẽ vào ngày hôm sau. Mỗi ngày đều có trong <log>nhật ký hằng ngày</log>.",
+ "calm_facts_note": "Trình duyệt thử nghiệm của chúng tôi là Chrome, được thiết lập như một chiếc iPhone và chạy trên máy chủ mỗi ngày. Nó vào cùng những trang web bình thường, chạm vào đó và ghi lại mỗi cú chạm đưa tab tới đâu. Chúng tôi nêu tên mánh và địa chỉ, nhưng không bao giờ nêu tên trang web: quảng cáo thường không phải do trang web tự làm, và cùng một trang có thể sạch sẽ vào ngày hôm sau. Mỗi ngày đều có trong <log>nhật ký hằng ngày</log>.",
  "calm_stop_h": "Cách ngăn chuyện này lần sau",
  "calm_stop_enough": "Đóng tab là đủ để an toàn trước trang này. Phần tiếp theo dành cho khi những trang như vậy cứ quay lại trên các trang web bạn hay đọc.",
  "calm_stop_safari": "Hãy bắt đầu với hai cài đặt miễn phí trong Safari. Mở Cài đặt, chạm vào Ứng dụng, chạm vào Safari, sau đó bật Chặn cửa sổ bật lên và Cảnh báo trang web lừa đảo. Chặn cửa sổ bật lên ngăn những cửa sổ mà trang tự mở khi không có cú chạm. Cảnh báo trang web lừa đảo hiện cảnh báo riêng của Safari trước khi một trang đã được biết là giả kịp mở ra, dù mỗi ngày đều có địa chỉ mới xuất hiện.",

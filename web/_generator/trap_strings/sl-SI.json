@@ -86,7 +86,7 @@
  "calm_facts_kind": "Od kod",
  "calm_facts_trick": "Kako",
  "calm_facts_next": "Nato šel na",
- "calm_facts_note": "Naš preskusni brskalnik je WebKit, pogon v Safariju, nastavljen kot iPhone in vsak dan zagnan na strežniku. Obiskuje iste običajne strani, se jih dotika in zapisuje, kam posamezen dotik pošlje zavihek. Navedemo trik in naslov, nikoli pa strani: oglas navadno ni delo strani same, ista stran pa je lahko naslednji dan čista. Vsak dan je v <log>dnevniku</log>.",
+ "calm_facts_note": "Naš preskusni brskalnik je Chrome, nastavljen kot iPhone in vsak dan zagnan na strežniku. Obiskuje iste običajne strani, se jih dotika in zapisuje, kam posamezen dotik pošlje zavihek. Navedemo trik in naslov, nikoli pa strani: oglas navadno ni delo strani same, ista stran pa je lahko naslednji dan čista. Vsak dan je v <log>dnevniku</log>.",
  "calm_stop_h": "Kako to naslednjič ustaviti",
  "calm_stop_enough": "Zaprtje zavihka je bilo dovolj, da ste varni pred to stranjo. Kar sledi, je za primer, ko se take strani vedno znova vračajo na straneh, ki jih berete.",
  "calm_stop_safari": "Začnite z dvema brezplačnima nastavitvama v Safariju. Odprite Nastavitve, tapnite Aplikacije, tapnite Safari in nato vklopite Blokiraj pojavna okna in Opozorilo o goljufivem spletnem mestu. Blokiraj pojavna okna ustavi okno, ki ga stran odpre brez dotika. Opozorilo o goljufivem spletnem mestu pokaže Safarijevo lastno opozorilo, preden se odpre stran, za katero je znano, da je lažna, čeprav se novi naslovi pojavljajo vsak dan.",

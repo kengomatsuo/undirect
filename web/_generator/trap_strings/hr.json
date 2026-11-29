@@ -86,7 +86,7 @@
  "calm_facts_kind": "Odakle",
  "calm_facts_trick": "Kako",
  "calm_facts_next": "Zatim otišao na",
- "calm_facts_note": "Naš testni preglednik je WebKit, pogon unutar Safarija, postavljen kao iPhone i pokrenut svaki dan na poslužitelju. Posjećuje iste obične stranice, dodiruje ih i bilježi kamo svaki dodir šalje karticu. Navodimo trik i adresu, a nikad stranicu: oglas obično nije djelo same stranice, a ista stranica sutradan može biti čista. Svaki dan je u <log>dnevnom zapisu</log>.",
+ "calm_facts_note": "Naš testni preglednik je Chrome, postavljen kao iPhone i pokrenut svaki dan na poslužitelju. Posjećuje iste obične stranice, dodiruje ih i bilježi kamo svaki dodir šalje karticu. Navodimo trik i adresu, a nikad stranicu: oglas obično nije djelo same stranice, a ista stranica sutradan može biti čista. Svaki dan je u <log>dnevnom zapisu</log>.",
  "calm_stop_h": "Kako to zaustaviti sljedeći put",
  "calm_stop_enough": "Zatvaranje kartice bilo je dovoljno da budete sigurni od ove stranice. Ono što slijedi korisno je kad se takve stranice stalno vraćaju na stranicama koje čitate.",
  "calm_stop_safari": "Počnite s dvije besplatne postavke u Safariju. Otvorite Postavke, dodirnite Aplikacije, dodirnite Safari, a zatim uključite Blokiraj skočne prozore i Upozori na prevarantske web stranice. Blokiraj skočne prozore zaustavlja prozor koji stranica otvori bez dodira. Upozori na prevarantske web stranice prikazuje Safarijevo vlastito upozorenje prije nego što se otvori stranica za koju se zna da je lažna, iako se nove adrese pojavljuju svaki dan.",

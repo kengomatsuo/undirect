@@ -86,7 +86,7 @@
  "calm_facts_kind": "Partito da",
  "calm_facts_trick": "Come",
  "calm_facts_next": "Poi è passato a",
- "calm_facts_note": "Il nostro browser di prova è WebKit, il motore che c’è dentro Safari, configurato come un iPhone e avviato ogni giorno su un server. Visita gli stessi siti comuni, li tocca e annota dove ogni tocco manda il pannello. Diamo il nome del trucco e dell’indirizzo, mai del sito: la pubblicità di solito non è opera del sito, e lo stesso sito il giorno dopo può essere pulito. Ogni giorno è nel <log>registro giornaliero</log>.",
+ "calm_facts_note": "Il nostro browser di prova è Chrome, configurato come un iPhone e avviato ogni giorno su un server. Visita gli stessi siti comuni, li tocca e annota dove ogni tocco manda il pannello. Diamo il nome del trucco e dell’indirizzo, mai del sito: la pubblicità di solito non è opera del sito, e lo stesso sito il giorno dopo può essere pulito. Ogni giorno è nel <log>registro giornaliero</log>.",
  "calm_stop_h": "Come evitarlo la prossima volta",
  "calm_stop_enough": "Chiudere il pannello bastava per essere al sicuro da questa pagina. Quello che segue serve quando pagine come questa tornano di continuo sui siti che leggi.",
  "calm_stop_safari": "Comincia da due impostazioni gratuite di Safari. Apri Impostazioni, tocca App, tocca Safari, quindi attiva Blocco finestre a comparsa e Avvisi siti web fraudolenti. Blocco finestre a comparsa ferma una finestra che una pagina apre senza un tocco. Avvisi siti web fraudolenti mostra l’avviso di Safari prima che si apra una pagina nota per essere falsa, anche se ogni giorno compaiono nuovi indirizzi.",

@@ -86,7 +86,7 @@
  "calm_facts_kind": "Sent from",
  "calm_facts_trick": "How",
  "calm_facts_next": "Then went to",
- "calm_facts_note": "Our test browser is WebKit, the engine inside Safari, set up as an iPhone and run on a server every day. It visits the same ordinary sites, taps them and writes down where each tap sends the tab. We name the trick and the address, never the site: the ad is usually not the site's own work, and the same site can be clean the next day. Every day is in the <log>daily log</log>.",
+ "calm_facts_note": "Our test browser is Chrome, set up as an iPhone and run on a server every day. It visits the same ordinary sites, taps them and writes down where each tap sends the tab. We name the trick and the address, never the site: the ad is usually not the site's own work, and the same site can be clean the next day. Every day is in the <log>daily log</log>.",
  "calm_stop_h": "How to stop it next time",
  "calm_stop_enough": "Closing the tab was enough to be safe from this page. What follows is for when pages like this keep coming back on sites you read.",
  "calm_stop_safari": "Start with two free settings in Safari. Open Settings, tap Apps, tap Safari, then turn on Block Pop-ups and Fraudulent Website Warning. Block Pop-ups stops a window that a page opens without a tap. Fraudulent Website Warning shows Safari's own warning before a page known to be fake can open, though new addresses appear every day.",

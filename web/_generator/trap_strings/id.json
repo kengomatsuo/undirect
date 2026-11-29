@@ -86,7 +86,7 @@
  "calm_facts_kind": "Dikirim dari",
  "calm_facts_trick": "Caranya",
  "calm_facts_next": "Lalu ke",
- "calm_facts_note": "Browser uji kami adalah WebKit, mesin di dalam Safari, yang disetel sebagai iPhone dan dijalankan di server setiap hari. Browser itu mengunjungi situs-situs biasa yang sama, mengetuknya, dan mencatat ke mana setiap ketukan mengirim tab. Kami menyebut triknya dan alamatnya, tetapi tidak pernah menyebut situsnya: iklan biasanya bukan buatan situs itu sendiri, dan situs yang sama bisa bersih keesokan harinya. Setiap hari tercatat di <log>log harian</log>.",
+ "calm_facts_note": "Browser uji kami adalah Chrome, yang disetel sebagai iPhone dan dijalankan di server setiap hari. Browser itu mengunjungi situs-situs biasa yang sama, mengetuknya, dan mencatat ke mana setiap ketukan mengirim tab. Kami menyebut triknya dan alamatnya, tetapi tidak pernah menyebut situsnya: iklan biasanya bukan buatan situs itu sendiri, dan situs yang sama bisa bersih keesokan harinya. Setiap hari tercatat di <log>log harian</log>.",
  "calm_stop_h": "Cara mencegahnya lain kali",
  "calm_stop_enough": "Menutup tab sudah cukup untuk aman dari halaman ini. Bagian berikut berguna jika halaman seperti ini terus muncul lagi di situs yang sering Anda baca.",
  "calm_stop_safari": "Mulailah dengan dua pengaturan gratis di Safari. Buka Pengaturan, ketuk App, ketuk Safari, lalu nyalakan Blokir Pop-up dan Peringatan Situs Web Palsu. Blokir Pop-up menghentikan jendela yang dibuka halaman tanpa ketukan. Peringatan Situs Web Palsu menampilkan peringatan Safari sendiri sebelum halaman yang dikenal palsu sempat terbuka, meskipun alamat baru muncul setiap hari.",

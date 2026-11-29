@@ -86,7 +86,7 @@
  "calm_facts_kind": "Sendt fra",
  "calm_facts_trick": "Hvordan",
  "calm_facts_next": "Gik derefter til",
- "calm_facts_note": "Vores testbrowser er WebKit, motoren i Safari, sat op som en iPhone og kørt på en server hver dag. Den besøger de samme almindelige websteder, trykker på dem og skriver ned, hvor hvert tryk sender fanen hen. Vi nævner tricket og adressen, aldrig webstedet: Reklamen er som regel ikke webstedets eget værk, og det samme websted kan være rent dagen efter. Hver dag står i den <log>daglige log</log>.",
+ "calm_facts_note": "Vores testbrowser er Chrome, sat op som en iPhone og kørt på en server hver dag. Den besøger de samme almindelige websteder, trykker på dem og skriver ned, hvor hvert tryk sender fanen hen. Vi nævner tricket og adressen, aldrig webstedet: Reklamen er som regel ikke webstedets eget værk, og det samme websted kan være rent dagen efter. Hver dag står i den <log>daglige log</log>.",
  "calm_stop_h": "Sådan stopper du det næste gang",
  "calm_stop_enough": "Det var nok at lukke fanen for at være sikker mod denne side. Det følgende er til, når sider som denne bliver ved med at dukke op på websteder, du læser.",
  "calm_stop_safari": "Start med to gratis indstillinger i Safari. Åbn Indstillinger, tryk på Apps, tryk på Safari, og slå derefter Bloker ekstra vinduer og Advarsel om bedrag til. Bloker ekstra vinduer stopper et vindue, som en side åbner uden et tryk. Advarsel om bedrag viser Safaris egen advarsel, før en side, der er kendt som falsk, kan åbne, men der dukker nye adresser op hver dag.",

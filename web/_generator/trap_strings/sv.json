@@ -86,7 +86,7 @@
  "calm_facts_kind": "Skickad från",
  "calm_facts_trick": "Hur",
  "calm_facts_next": "Gick sedan till",
- "calm_facts_note": "Vår testwebbläsare är WebKit, motorn i Safari, inställd som en iPhone och körd på en server varje dag. Den besöker samma vanliga webbplatser, trycker på dem och skriver ner vart varje tryck skickar fliken. Vi namnger tricket och adressen, aldrig webbplatsen: annonsen är oftast inte webbplatsens eget verk, och samma webbplats kan vara ren nästa dag. Varje dag finns i den <log>dagliga loggen</log>.",
+ "calm_facts_note": "Vår testwebbläsare är Chrome, inställd som en iPhone och körd på en server varje dag. Den besöker samma vanliga webbplatser, trycker på dem och skriver ner vart varje tryck skickar fliken. Vi namnger tricket och adressen, aldrig webbplatsen: annonsen är oftast inte webbplatsens eget verk, och samma webbplats kan vara ren nästa dag. Varje dag finns i den <log>dagliga loggen</log>.",
  "calm_stop_h": "Så stoppar du det nästa gång",
  "calm_stop_enough": "Det räckte att stänga fliken för att vara säker från den här sidan. Det som följer är för när sådana här sidor fortsätter att dyka upp på webbplatser du läser.",
  "calm_stop_safari": "Börja med två kostnadsfria inställningar i Safari. Öppna Inställningar, tryck på Appar, tryck på Safari och slå sedan på Blockera popupfönster och Varna för bedräglig webbplats. Blockera popupfönster stoppar ett fönster som en sida öppnar utan tryck. Varna för bedräglig webbplats visar Safaris egen varning innan en sida som är känd som falsk kan öppnas, men nya adresser dyker upp varje dag.",

@@ -86,7 +86,7 @@
  "calm_facts_kind": "Geschickt von",
  "calm_facts_trick": "Wie",
  "calm_facts_next": "Danach weiter zu",
- "calm_facts_note": "Unser Testbrowser ist WebKit, die Engine in Safari, eingerichtet wie ein iPhone und jeden Tag auf einem Server ausgeführt. Er besucht dieselben gewöhnlichen Websites, tippt sie an und notiert, wohin jedes Tippen den Tab schickt. Wir nennen den Trick und die Adresse, nie die Website: Die Werbung ist meist nicht das Werk der Website selbst, und dieselbe Website kann am nächsten Tag sauber sein. Jeder Tag steht im <log>täglichen Protokoll</log>.",
+ "calm_facts_note": "Unser Testbrowser ist Chrome, eingerichtet wie ein iPhone und jeden Tag auf einem Server ausgeführt. Er besucht dieselben gewöhnlichen Websites, tippt sie an und notiert, wohin jedes Tippen den Tab schickt. Wir nennen den Trick und die Adresse, nie die Website: Die Werbung ist meist nicht das Werk der Website selbst, und dieselbe Website kann am nächsten Tag sauber sein. Jeder Tag steht im <log>täglichen Protokoll</log>.",
  "calm_stop_h": "So verhindern Sie es beim nächsten Mal",
  "calm_stop_enough": "Das Schließen des Tabs hat gereicht, um vor dieser Seite sicher zu sein. Was jetzt folgt, ist für den Fall, dass solche Seiten auf Websites, die Sie lesen, immer wiederkommen.",
  "calm_stop_safari": "Beginnen Sie mit zwei kostenlosen Einstellungen in Safari. Öffnen Sie „Einstellungen“, tippen Sie auf „Apps“ und dann auf „Safari“, und aktivieren Sie „Pop-ups blockieren“ und „Betrugswarnung“. „Pop-ups blockieren“ stoppt ein Fenster, das eine Seite ohne Tippen öffnet. „Betrugswarnung“ zeigt eine Warnung von Safari selbst, bevor sich eine als gefälscht bekannte Seite öffnen kann, doch jeden Tag tauchen neue Adressen auf.",

@@ -86,7 +86,7 @@
  "calm_facts_kind": "Envoyé depuis",
  "calm_facts_trick": "Comment",
  "calm_facts_next": "Puis envoyé vers",
- "calm_facts_note": "Notre navigateur de test est WebKit, le moteur de Safari, configuré comme un iPhone et lancé chaque jour sur un serveur. Il visite les mêmes sites ordinaires, appuie dessus et note où chaque appui envoie l’onglet. Nous nommons le procédé et l’adresse, jamais le site : la publicité n’est généralement pas l’œuvre du site, et le même site peut être sain le lendemain. Chaque jour figure dans le <log>journal quotidien</log>.",
+ "calm_facts_note": "Notre navigateur de test est Chrome, configuré comme un iPhone et lancé chaque jour sur un serveur. Il visite les mêmes sites ordinaires, appuie dessus et note où chaque appui envoie l’onglet. Nous nommons le procédé et l’adresse, jamais le site : la publicité n’est généralement pas l’œuvre du site, et le même site peut être sain le lendemain. Chaque jour figure dans le <log>journal quotidien</log>.",
  "calm_stop_h": "Comment l’éviter la prochaine fois",
  "calm_stop_enough": "Fermer l’onglet suffisait pour être à l’abri de cette page. La suite vous sera utile si des pages de ce genre reviennent sans cesse sur les sites que vous lisez.",
  "calm_stop_safari": "Commencez par deux réglages gratuits de Safari. Ouvrez Réglages, touchez Apps, touchez Safari, puis activez Bloquer les pop-up et Alerte si site web frauduleux. Bloquer les pop-up arrête une fenêtre qu’une page ouvre sans appui. Alerte si site web frauduleux affiche l’avertissement de Safari avant qu’une page connue comme frauduleuse ne s’ouvre, même si de nouvelles adresses apparaissent chaque jour.",

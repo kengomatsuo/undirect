@@ -86,7 +86,7 @@
  "calm_facts_kind": "Dihantar dari",
  "calm_facts_trick": "Caranya",
  "calm_facts_next": "Kemudian ke",
- "calm_facts_note": "Pelayar ujian kami ialah WebKit, enjin di dalam Safari, yang disediakan sebagai iPhone dan dijalankan pada pelayan setiap hari. Ia melawat laman biasa yang sama, mengetiknya dan mencatat ke mana setiap ketikan menghantar tab. Kami menamakan helah dan alamatnya, tetapi tidak pernah menamakan lamannya: iklan biasanya bukan hasil kerja laman itu sendiri, dan laman yang sama boleh bersih pada keesokan harinya. Setiap hari tercatat dalam <log>log harian</log>.",
+ "calm_facts_note": "Pelayar ujian kami ialah Chrome, yang disediakan sebagai iPhone dan dijalankan pada pelayan setiap hari. Ia melawat laman biasa yang sama, mengetiknya dan mencatat ke mana setiap ketikan menghantar tab. Kami menamakan helah dan alamatnya, tetapi tidak pernah menamakan lamannya: iklan biasanya bukan hasil kerja laman itu sendiri, dan laman yang sama boleh bersih pada keesokan harinya. Setiap hari tercatat dalam <log>log harian</log>.",
  "calm_stop_h": "Cara menghalangnya lain kali",
  "calm_stop_enough": "Menutup tab sudah cukup untuk selamat daripada halaman ini. Bahagian seterusnya adalah untuk apabila halaman seperti ini terus muncul semula pada laman yang anda baca.",
  "calm_stop_safari": "Mulakan dengan dua seting percuma dalam Safari. Buka Seting, ketik App, ketik Safari, kemudian aktifkan Sekat Tetingkap Timbul dan Amaran Tapak Web Penipuan. Sekat Tetingkap Timbul menghalang tetingkap yang dibuka oleh halaman tanpa ketikan. Amaran Tapak Web Penipuan menunjukkan amaran Safari sendiri sebelum halaman yang diketahui palsu dapat dibuka, walaupun alamat baharu muncul setiap hari.",

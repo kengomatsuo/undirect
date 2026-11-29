@@ -61,12 +61,21 @@ def load_strings(code):
 EN = json.loads((STRINGS / "en-only.json").read_text(encoding="utf-8")) if (STRINGS / "en-only.json").exists() else {}
 
 
+LIVE_LOG = "https://tap-log.kennethfang1000.workers.dev/log/log.json"
+
+
 def days():
-    """Every logged day, oldest first."""
-    out = []
-    for f in sorted(LOG_DIR.glob("*.json")):
-        out.append(json.loads(f.read_text(encoding="utf-8")))
-    return out
+    """Every logged day, oldest first: the tap-log Worker's D1 copy, or the files in log/ when it
+    cannot be reached (an offline build)."""
+    import urllib.request
+    try:
+        # Cloudflare refuses Python's default user agent with a 403.
+        req = urllib.request.Request(LIVE_LOG, headers={"User-Agent": "undirect-site-build"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return sorted(json.load(r), key=lambda d: d["date"])
+    except Exception as e:
+        print(f"WARNING: live tap log not read ({e}); using {LOG_DIR}")
+        return [json.loads(f.read_text(encoding="utf-8")) for f in sorted(LOG_DIR.glob("*.json"))]
 
 
 def slugify(text):
@@ -357,128 +366,20 @@ CALM_CSS = ("<style>.page-head .calm{color:var(--ink);font-size:19px;margin-top:
 RUN_TIME = "02:23"   # the Tap log workflow's cron, in UTC
 
 
-def log_calendar(all_days, today=None):
-    """Every date from the first logged day to the last, with None for a day the job did not finish,
-    so a missed day is shown as not run and never as a quiet day."""
-    if not all_days:
-        return []
-    by = {d["date"]: d for d in all_days}
-    first = datetime.date.fromisoformat(all_days[0]["date"])
-    last = datetime.date.fromisoformat(all_days[-1]["date"])
-    out, d = [], first
-    while d <= last:
-        out.append((d.isoformat(), by.get(d.isoformat())))
-        d += datetime.timedelta(days=1)
-    return out
-
-
-def first_seen_dates(all_days):
-    seen = {}
-    for d in all_days:
-        for r in d["rows"]:
-            if r.get("host"):
-                seen.setdefault(r["host"], d["date"])
-    return seen
-
-
 def log_body(all_days, t, calm_href):
-    """calm_href(host or words) gives the calm page's address, or None."""
+    """The log's page around its rows. The rows, the 30-day summary, the feed and log.json are
+    rendered by probe/worker.ts and put into #log-days by web-host on every request."""
     E = lambda key, **kw: render(t[key], "en-GB", {"limits": "#limits", "feed": "/log/feed.xml"}, **kw)
-    cal = log_calendar(all_days)
-    firsts = first_seen_dates(all_days)
-    recent = [d for _, d in cal[-30:] if d]
-    hosts30 = {r["host"] for d in recent for r in d["rows"] if r.get("host")}
-    out = [f'<div class="page page-wide"><div class="page-head"><h1>{esc(t["log_h1"])}</h1><p>{esc(t["log_sub"])}</p></div><div class="prose">',
-           f'<section><p>{E("log_intro")}</p><p>{E("log_intro_limits")}</p>' + (f'<p>{E("log_summary", count=len(hosts30))}</p>' if recent else "") + "</section>",
-           "<section>"]
-    changed = mark_list_changes(all_days, t)
-    for date, day in reversed(cal):
-        out.append(f'<h2 id="{date}" class="log-day"><time datetime="{date}">{date}</time></h2>')
-        if date in changed:
-            out.append(f'<p class="note">{E("log_row_changed")}</p>')
-        if day is None:
-            out.append(f'<p>{E("log_row_notrun")}</p>')
-            continue
-        if not day["rows"]:
-            out.append(f'<p>{E("log_row_empty", sites=day["loaded"], taps=day.get("taps", 0))}</p>')
-        else:
-            trs = []
-            for r in day["rows"]:
-                host = r.get("host")
-                if host:
-                    href = calm_href(r.get("words")) or calm_href(host)
-                    cell = f'<bdi dir="ltr"><code>{esc(host)}</code></bdi>'
-                    cell = f'<a href="{href}">{cell}</a>' if href else cell
-                    if firsts.get(host) == date:
-                        cell += f' <span class="new">{esc(t["log_new"])}</span>'
-                else:
-                    cell = esc(t["log_sister"])
-                nxt = " ".join(f'<bdi dir="ltr"><code>{esc(n)}</code></bdi>' for n in r.get("next", [])) or esc(t["log_next_unknown"])
-                trs.append(f'<tr><td data-l="{esc(t["log_col_trick"])}">{esc(TRICK_LABEL(t, r["trick"]))}</td>'
-                           f'<td data-l="{esc(t["log_col_host"])}">{cell}</td><td data-l="{esc(t["log_col_next"])}">{nxt}</td>'
-                           f'<td data-l="{esc(t["log_col_kind"])}">{esc(KIND_LABEL(t, r["kind"]))}</td><td data-l="{esc(t["log_col_taps"])}">{r.get("taps", 1)}</td></tr>')
-            out.append(f'<div class="table-wrap"><table class="compare log"><thead><tr><th scope="col">{esc(t["log_col_trick"])}</th>'
-                       f'<th scope="col">{esc(t["log_col_host"])}</th><th scope="col">{esc(t["log_col_next"])}</th>'
-                       f'<th scope="col">{esc(t["log_col_kind"])}</th><th scope="col">{esc(t["log_col_taps"])}</th></tr></thead><tbody>{"".join(trs)}</tbody></table></div>')
-        out.append("")
-    out.append("</section>")
     sites = all_days[-1]["sites"] if all_days else 0
+    out = [f'<div class="page page-wide"><div class="page-head"><h1>{esc(t["log_h1"])}</h1><p>{esc(t["log_sub"])}</p></div><div class="prose">',
+           f'<section><p>{E("log_intro")}</p><p>{E("log_intro_limits")}</p></section>',
+           '<section id="log-days"></section>']
     out.append(f'<section><h2>{esc(t["log_how_h"])}</h2>' + "".join(f"<p>{E(f'log_how_{i}', run_time=RUN_TIME, site_count=sites)}</p>" for i in range(1, 5)) + "</section>")
     out.append(f'<section><h2>{esc(t["log_names_h"])}</h2><p>{E("log_names_1")}</p><p>{E("log_names_2")}</p></section>')
     out.append(f'<section id="limits"><h2>{esc(t["log_limits_h"])}</h2><ul>' + "".join(f"<li>{E(f'log_limits_{i}')}</li>" for i in range(1, 6)) + "</ul></section>")
     out.append(f'<section><h2>{esc(t["log_who_h"])}</h2><p>{E("log_who")}</p></section>')
     out.append("</div></div>")
     return "\n".join(out)
-
-
-def mark_list_changes(all_days, t):
-    """Adds the list-changed line to a day whose site list differs from the day before."""
-    return {d["date"] for prev, d in zip(all_days, all_days[1:]) if prev.get("list") and d.get("list") and prev["list"] != d["list"]}
-
-
-def TRICK_LABEL(t, trick):
-    return t.get(f"trick_{trick}", trick)
-
-
-def KIND_LABEL(t, kind):
-    return t.get(KINDS.get(kind, ""), kind or "")
-
-
-def feed(all_days, t, tc, base):
-    """RSS: one item per day, newest first. t holds the log's words, tc the shared labels."""
-    items = []
-    for date, day in reversed(log_calendar(all_days)[-60:]):
-        if day is None:
-            title, lines = plain(t["log_feed_item_title_notrun"], date=date), [t["log_row_notrun"]]
-        elif not day["rows"]:
-            title = plain(t["log_feed_item_title_empty"], date=date)
-            lines = [_plural(t["log_row_empty"], "en-GB", {"sites": day["loaded"], "taps": day.get("taps", 0)}).replace("{sites}", str(day["loaded"]))]
-        else:
-            title = _plural(t["log_feed_item_title"], "en-GB", {"count": len(day["rows"])}).replace("{date}", date)
-            lines = [plain(t["log_feed_row" if r.get("next") else "log_feed_row_no_next"], kind=KIND_LABEL(tc, r["kind"]),
-                           trick=TRICK_LABEL(tc, r["trick"]), host=r.get("host") or t["log_sister"], next_host=", ".join(r.get("next", [])))
-                     for r in day["rows"]]
-        pub = datetime.datetime.fromisoformat(date).replace(hour=3, tzinfo=datetime.timezone.utc)
-        desc = "<ul>" + "".join(f"<li>{esc(l)}</li>" for l in lines) + "</ul>"
-        items.append(f"""<item>
-<title>{esc(title)}</title>
-<link>{base}/log/#{date}</link>
-<guid isPermaLink="false">undirect-tap-log-{date}</guid>
-<pubDate>{pub.strftime('%a, %d %b %Y %H:%M:%S +0000')}</pubDate>
-<description>{esc(desc)}</description>
-</item>""")
-    return f"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-<channel>
-<title>{esc(t['log_feed_title'])}</title>
-<link>{base}/log/</link>
-<atom:link href="{base}/log/feed.xml" rel="self" type="application/rss+xml"/>
-<description>{esc(t['log_feed_description'])}</description>
-<language>en</language>
-{chr(10).join(items)}
-</channel>
-</rss>
-"""
 
 
 LOG_CSS = ("<style>.log-day{margin-top:28px;font-size:20px}.new{font-size:12px;font-weight:700;padding:2px 6px;border-radius:6px;"

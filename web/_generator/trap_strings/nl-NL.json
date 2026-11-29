@@ -86,7 +86,7 @@
  "calm_facts_kind": "Gestuurd vanaf",
  "calm_facts_trick": "Hoe",
  "calm_facts_next": "Ging daarna naar",
- "calm_facts_note": "Onze testbrowser is WebKit, de engine in Safari, ingesteld als iPhone en elke dag uitgevoerd op een server. Hij bezoekt steeds dezelfde gewone sites, tikt erop en noteert waar elke tik het tabblad naartoe stuurt. We noemen de truc en het adres, nooit de site: de advertentie is meestal niet het werk van de site zelf, en dezelfde site kan de volgende dag schoon zijn. Elke dag staat in het <log>dagelijkse logboek</log>.",
+ "calm_facts_note": "Onze testbrowser is Chrome, ingesteld als iPhone en elke dag uitgevoerd op een server. Hij bezoekt steeds dezelfde gewone sites, tikt erop en noteert waar elke tik het tabblad naartoe stuurt. We noemen de truc en het adres, nooit de site: de advertentie is meestal niet het werk van de site zelf, en dezelfde site kan de volgende dag schoon zijn. Elke dag staat in het <log>dagelijkse logboek</log>.",
  "calm_stop_h": "Hoe je het de volgende keer voorkomt",
  "calm_stop_enough": "Het tabblad sluiten was genoeg om veilig te zijn voor deze pagina. Wat hierna komt, is voor als zulke pagina's steeds terugkomen op sites die je leest.",
  "calm_stop_safari": "Begin met twee gratis instellingen in Safari. Open Instellingen, tik op Apps, tik op Safari en zet Blokkeer pop-ups en Meld frauduleuze websites aan. Blokkeer pop-ups houdt een venster tegen dat een pagina zonder tik opent. Meld frauduleuze websites toont een waarschuwing van Safari zelf voordat een pagina die als nep bekendstaat kan opengaan, al verschijnen er elke dag nieuwe adressen.",

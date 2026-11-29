@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tap-log",
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-29",
+  // @cloudflare/playwright needs Node's APIs.
+  "compatibility_flags": ["nodejs_compat"],
+  // Reached only through the site Worker's service binding and its own cron.
+  "workers_dev": true,
+  "preview_urls": false,
+  // Browser Run: the probe drives Chrome with an iPhone's screen and user agent.
+  "browser": { "binding": "BROWSER" },
+  "d1_databases": [{ "binding": "DB", "database_name": "tap-log", "database_id": "5f92e7c4-798b-4181-98c5-5359de3e3cb6" }],
+  // 02:23 UTC every day, the time /log/ names.
+  "triggers": { "crons": ["23 2 * * *"] },
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": true } }
+}

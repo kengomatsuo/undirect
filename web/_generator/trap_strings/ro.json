@@ -86,7 +86,7 @@
  "calm_facts_kind": "Trimis de pe",
  "calm_facts_trick": "Cum",
  "calm_facts_next": "Apoi a mers la",
- "calm_facts_note": "Browserul nostru de test este WebKit, motorul din Safari, configurat ca un iPhone și pornit în fiecare zi pe un server. Vizitează aceleași site-uri obișnuite, le atinge și notează unde trimite fila fiecare atingere. Numim trucul și adresa, niciodată site-ul: reclama de obicei nu e opera site-ului, iar același site poate fi curat a doua zi. Fiecare zi apare în <log>jurnalul zilnic</log>.",
+ "calm_facts_note": "Browserul nostru de test este Chrome, configurat ca un iPhone și pornit în fiecare zi pe un server. Vizitează aceleași site-uri obișnuite, le atinge și notează unde trimite fila fiecare atingere. Numim trucul și adresa, niciodată site-ul: reclama de obicei nu e opera site-ului, iar același site poate fi curat a doua zi. Fiecare zi apare în <log>jurnalul zilnic</log>.",
  "calm_stop_h": "Cum o oprești data viitoare",
  "calm_stop_enough": "Închiderea filei a fost de ajuns ca să fii în siguranță față de această pagină. Ce urmează e pentru cazul în care pagini ca aceasta tot revin pe site-urile pe care le citești.",
  "calm_stop_safari": "Începe cu două configurări gratuite din Safari. Deschide Configurări, atinge Aplicații, atinge Safari, apoi activează Blocare pop-upuri și Avertizare de site fraudulos. Blocare pop-upuri oprește o fereastră pe care o pagină o deschide fără o atingere. Avertizare de site fraudulos afișează avertizarea proprie a Safari înainte să se deschidă o pagină cunoscută ca falsă, deși în fiecare zi apar adrese noi.",

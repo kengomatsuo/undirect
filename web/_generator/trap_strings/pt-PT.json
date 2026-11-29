@@ -86,7 +86,7 @@
  "calm_facts_kind": "Enviado a partir de",
  "calm_facts_trick": "Como",
  "calm_facts_next": "Depois foi para",
- "calm_facts_note": "O nosso navegador de teste é o WebKit, o motor que está dentro do Safari, configurado como um iPhone e posto a correr todos os dias num servidor. Visita os mesmos sites comuns, toca neles e regista para onde cada toque envia o separador. Dizemos qual é o truque e o endereço, nunca o site: o anúncio normalmente não é obra do site, e o mesmo site pode estar limpo no dia seguinte. Todos os dias estão no <log>registo diário</log>.",
+ "calm_facts_note": "O nosso navegador de teste é o Chrome, configurado como um iPhone e posto a correr todos os dias num servidor. Visita os mesmos sites comuns, toca neles e regista para onde cada toque envia o separador. Dizemos qual é o truque e o endereço, nunca o site: o anúncio normalmente não é obra do site, e o mesmo site pode estar limpo no dia seguinte. Todos os dias estão no <log>registo diário</log>.",
  "calm_stop_h": "Como o evitar da próxima vez",
  "calm_stop_enough": "Fechar o separador bastou para ficar a salvo desta página. O que se segue é para quando páginas como esta voltam sempre nos sites que lê.",
  "calm_stop_safari": "Comece por duas definições gratuitas do Safari. Abra as Definições, toque em Aplicações, toque em Safari e, depois, ative Bloquear pop-ups e Avisar em sites fraudulentos. Bloquear pop-ups trava uma janela que uma página abre sem um toque. Avisar em sites fraudulentos mostra o aviso do próprio Safari antes de abrir uma página que se sabe ser falsa, embora apareçam endereços novos todos os dias.",

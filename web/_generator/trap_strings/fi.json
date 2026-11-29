@@ -86,7 +86,7 @@
  "calm_facts_kind": "Lähetetty sivustolta",
  "calm_facts_trick": "Miten",
  "calm_facts_next": "Jatkoi sitten osoitteeseen",
- "calm_facts_note": "Testiselaimemme on WebKit, Safarin sisällä toimiva moottori. Se on asetettu toimimaan kuin iPhone, ja sitä ajetaan palvelimella joka päivä. Se käy samoilla tavallisilla sivustoilla, napauttaa niitä ja kirjaa ylös, minne kukin napautus lähettää välilehden. Kerromme tempun ja osoitteen, emme koskaan sivustoa: mainos ei yleensä ole sivuston omaa työtä, ja sama sivusto voi olla puhdas seuraavana päivänä. Jokainen päivä on <log>päivittäisessä lokissa</log>.",
+ "calm_facts_note": "Testiselaimemme on Chrome. Se on asetettu toimimaan kuin iPhone, ja sitä ajetaan palvelimella joka päivä. Se käy samoilla tavallisilla sivustoilla, napauttaa niitä ja kirjaa ylös, minne kukin napautus lähettää välilehden. Kerromme tempun ja osoitteen, emme koskaan sivustoa: mainos ei yleensä ole sivuston omaa työtä, ja sama sivusto voi olla puhdas seuraavana päivänä. Jokainen päivä on <log>päivittäisessä lokissa</log>.",
  "calm_stop_h": "Miten sen voi estää ensi kerralla",
  "calm_stop_enough": "Välilehden sulkeminen riitti pitämään sinut turvassa tältä sivulta. Seuraavat ohjeet ovat sitä varten, että tällaiset sivut tulevat yhä uudelleen sivustoilla, joita luet.",
  "calm_stop_safari": "Aloita kahdesta maksuttomasta Safarin asetuksesta. Avaa Asetukset, napauta Apit, napauta Safari ja laita sitten päälle Estä ponnahdusikkunat ja Varoitus vilpillisestä sivustosta. Estä ponnahdusikkunat pysäyttää ikkunan, jonka sivu avaa ilman napautusta. Varoitus vilpillisestä sivustosta näyttää Safarin oman varoituksen, ennen kuin vilpilliseksi tunnettu sivu ehtii avautua, mutta uusia osoitteita ilmestyy joka päivä.",

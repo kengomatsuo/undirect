@@ -628,12 +628,10 @@ def write_trap_pages(out, locales, all_t):
         (out / rel).parent.mkdir(parents=True, exist_ok=True)
         (out / rel).write_text(html_, encoding="utf-8")
         n += 1
-    (out / "log" / "feed.xml").write_text(trap_pages.feed(TRAP_DAYS, tt_root, tt_root, BASE), encoding="utf-8")
     # The trap pages' words, from the same file as the front page's.
     words = {k: v for k, v in trap_pages.EN.items() if k.startswith("tap_")}
     (out / "demo" / "tap" / "words.js").write_text("// Written by web/_generator/generate.py from trap_strings/en-only.json.\nwindow.TAP_WORDS = "
                                                    + json.dumps(words, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
-    (out / "log" / "log.json").write_text(json.dumps(TRAP_DAYS, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     calm = [l for l in locales if l.code in TRAP_T]
     for l in calm:
         base = out / l.path if l.path else out

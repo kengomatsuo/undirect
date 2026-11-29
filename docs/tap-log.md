@@ -18,25 +18,32 @@ account's workers.dev subdomain, the same site as the recorder). The trap pages'
 
 ## The daily redirect log (`/log/`, `/log/feed.xml`, `/log/log.json`)
 
-`.github/workflows/tap-log.yml` runs `probe/probe.mjs` every day at 02:23 UTC on GitHub's servers:
-WebKit with the iPhone 15 profile opens each site on the list, waits for ads, scrolls, taps two
-blank spots and one in-site link, presses Back three times, and records every cross-site address
-a tab was sent to, with the trick, the kind of site and where it went next. It also revisits the
-ad addresses in `web/_generator/scams.json` that carry an `entry` URL, to see where they forward
-today and what they show. The day lands in `web/_generator/log/<date>.json`; the workflow commits
-it and runs `web/deploy.sh web`.
+The Worker `tap-log` (`probe/worker.ts`, `probe/wrangler.jsonc`) runs every day at 02:23 UTC on a
+cron: it drives Chrome through Cloudflare Browser Run with the iPhone 15 screen and user agent
+(`probe/core.mjs`), four sites at a time on one browser so the run stays inside the free plan's
+10 browser minutes a day. Each site is opened, given time for its ads, scrolled, tapped on two
+blank spots and one in-site link and sent Back three times; every cross-site address a tab was sent
+to is recorded with the trick, the kind of site and where it went next. It also revisits the ad
+addresses in `web/_generator/scams.json` that carry an `entry` URL. The day goes into the D1
+database `tap-log`, table `days`. The same Worker renders the log's rows, `/log/feed.xml` and
+`/log/log.json`; the site Worker `undirect-site` (`web-host/src/index.ts`) passes those two paths
+to it and fills `#log-days` on `/log/` on every request, so a new day shows with no rebuild.
+`POST /run` with the `x-run-key` header set to the `RUN_KEY` secret runs it by hand.
+`bun probe/probe.mjs` runs the same probe in WebKit on any machine and writes
+`web/_generator/log/<date>.json`, the offline fallback the site build reads when the Worker cannot
+be reached. It ran on GitHub Actions until GitHub suspended the account on 2026-11-29.
 
-The site list is the `PROBE_SITES` repository secret, a JSON list of `{kind, url}`, with its copy
-in `probe/.env` (gitignored, backed up by the vault). This repository is public, so the list never
-enters git, the workflow's log or the day files: a row names the kind of site, the trick and the
-destination, never the publisher. A destination that shares the publisher's own name is written
-as "another address of the same site". Change the list by editing `probe/.env`, then
-`gh secret set -f probe/.env`.
+The site list is the `PROBE_SITES` secret on `tap-log`, a JSON list of `{kind, url}`, with its
+copy in `probe/.env` (gitignored, backed up by the vault); `bunx wrangler secret bulk` from that
+file sets it. The repository is public, so the list never enters git, a log or a day: a row names
+the kind of site, the trick and the destination, never the publisher. A destination that shares
+the publisher's own name is written as "another address of the same site", and nothing after it
+may name the publisher either.
 
 ## The calm pages (`/what-is/<slug>/` in every site language)
 
 One page per address in `scams.json` and one per fake warning's words the log holds, built by
 `web/_generator/trap_pages.py` with the facts the log and `scams.json` give (first and last
 seen, days, kind of site, trick, where it went next). An address is added by appending it to
-`scams.json`; a fake warning gets its page the day the probe records its words. A language has
+`scams.json`; a fake warning's words get their page at the next site build after the probe records them (`web/deploy.sh web` reads the live log). A language has
 calm pages once `trap_strings/<code>.json` exists with every key `en-GB.json` has.

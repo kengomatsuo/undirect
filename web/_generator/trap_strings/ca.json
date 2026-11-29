@@ -86,7 +86,7 @@
  "calm_facts_kind": "Enviat des de",
  "calm_facts_trick": "Com",
  "calm_facts_next": "Després va anar a",
- "calm_facts_note": "El nostre navegador de proves és WebKit, el motor que porta el Safari, configurat com un iPhone i executat cada dia en un servidor. Visita els mateixos llocs corrents, hi toca i anota on envia la pestanya cada toc. Diem el truc i l’adreça, mai el lloc: l’anunci no sol ser obra del lloc, i el mateix lloc pot estar net l’endemà. Tots els dies són al <log>registre diari</log>.",
+ "calm_facts_note": "El nostre navegador de proves és Chrome, configurat com un iPhone i executat cada dia en un servidor. Visita els mateixos llocs corrents, hi toca i anota on envia la pestanya cada toc. Diem el truc i l’adreça, mai el lloc: l’anunci no sol ser obra del lloc, i el mateix lloc pot estar net l’endemà. Tots els dies són al <log>registre diari</log>.",
  "calm_stop_h": "Com evitar-ho la pròxima vegada",
  "calm_stop_enough": "Tancar la pestanya ja era prou per estar fora de perill d’aquesta pàgina. El que ve a continuació és per quan pàgines com aquesta tornen una vegada i una altra als llocs que llegeixes.",
  "calm_stop_safari": "Comença per dos ajustos gratuïts del Safari. Obre Configuració, toca Apps, toca Safari i, després, activa Bloqueja les finestres i Avís de lloc web fraudulent. Bloqueja les finestres atura una finestra que una pàgina obre sense cap toc. Avís de lloc web fraudulent mostra l’avís del mateix Safari abans que s’obri una pàgina que se sap que és falsa, tot i que cada dia apareixen adreces noves.",

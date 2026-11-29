@@ -86,7 +86,7 @@
  "calm_facts_kind": "Sendt fra",
  "calm_facts_trick": "Hvordan",
  "calm_facts_next": "Gikk deretter til",
- "calm_facts_note": "Testnettleseren vår er WebKit, motoren i Safari, satt opp som en iPhone og kjørt på en server hver dag. Den besøker de samme vanlige nettstedene, trykker på dem og skriver ned hvor hvert trykk sender fanen. Vi nevner trikset og adressen, aldri nettstedet: Annonsen er som regel ikke nettstedets eget verk, og det samme nettstedet kan være rent neste dag. Hver dag står i den <log>daglige loggen</log>.",
+ "calm_facts_note": "Testnettleseren vår er Chrome, satt opp som en iPhone og kjørt på en server hver dag. Den besøker de samme vanlige nettstedene, trykker på dem og skriver ned hvor hvert trykk sender fanen. Vi nevner trikset og adressen, aldri nettstedet: Annonsen er som regel ikke nettstedets eget verk, og det samme nettstedet kan være rent neste dag. Hver dag står i den <log>daglige loggen</log>.",
  "calm_stop_h": "Slik stopper du det neste gang",
  "calm_stop_enough": "Det var nok å lukke fanen for å være trygg mot denne siden. Det som følger, er for når sider som denne stadig dukker opp igjen på nettsteder du leser.",
  "calm_stop_safari": "Begynn med to gratis innstillinger i Safari. Åpne Innstillinger, trykk på Apper, trykk på Safari, og slå deretter på Blokker popupvinduer og Advar om forfalsket nettsted. Blokker popupvinduer stopper et vindu som en side åpner uten trykk. Advar om forfalsket nettsted viser Safaris egen advarsel før en side som er kjent som falsk, kan åpne seg, men nye adresser dukker opp hver dag.",

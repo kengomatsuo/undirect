@@ -86,7 +86,7 @@
  "calm_facts_kind": "Odkud",
  "calm_facts_trick": "Jak",
  "calm_facts_next": "Potom pokračoval na",
- "calm_facts_note": "Náš testovací prohlížeč je WebKit, jádro Safari, nastavený jako iPhone a spouštěný každý den na serveru. Navštěvuje stále stejné běžné weby, klepe na ně a zapisuje, kam které klepnutí panel pošle. Uvádíme trik a adresu, nikdy web: reklama obvykle není dílem samotného webu a týž web může být druhý den čistý. Každý den najdete v <log>denním záznamu</log>.",
+ "calm_facts_note": "Náš testovací prohlížeč je Chrome, nastavený jako iPhone a spouštěný každý den na serveru. Navštěvuje stále stejné běžné weby, klepe na ně a zapisuje, kam které klepnutí panel pošle. Uvádíme trik a adresu, nikdy web: reklama obvykle není dílem samotného webu a týž web může být druhý den čistý. Každý den najdete v <log>denním záznamu</log>.",
  "calm_stop_h": "Jak tomu příště zabránit",
  "calm_stop_enough": "Před touto stránkou vás ochránilo už zavření panelu. Co následuje, se hodí, když se takové stránky na webech, které čtete, pořád vracejí.",
  "calm_stop_safari": "Začněte dvěma bezplatnými nastaveními v Safari. Otevřete Nastavení, klepněte na Aplikace, klepněte na Safari a pak zapněte Blokovat pop-upy a Varovat před podvodnými stránkami. Blokovat pop-upy zastaví okno, které stránka otevře bez klepnutí. Varovat před podvodnými stránkami ukáže vlastní varování Safari dřív, než se otevře stránka známá jako podvodná, i když nové adresy přibývají každý den.",
