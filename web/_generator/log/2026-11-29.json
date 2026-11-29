@@ -1,0 +1,56 @@
+{
+ "date": "2026-11-29",
+ "engine": "WebKit 27.2 with the iPhone 15 profile",
+ "sites": 21,
+ "loaded": 20,
+ "kinds": [
+  "comic",
+  "news",
+  "recipe"
+ ],
+ "list": "943ddd147d9a",
+ "taps": 43,
+ "rows": [
+  {
+   "kind": "news",
+   "trick": "no_tap",
+   "host": null,
+   "sister": true,
+   "next": [
+    "www.dailymail.com"
+   ],
+   "words": null,
+   "taps": 1
+  },
+  {
+   "kind": "news",
+   "trick": "back",
+   "host": null,
+   "sister": true,
+   "next": [
+    "www.dailymail.com",
+    "cis.infox.sg"
+   ],
+   "words": null,
+   "taps": 2
+  }
+ ],
+ "hops": [
+  {
+   "host": "budgetezy.org",
+   "loaded": true,
+   "next": [],
+   "words": null,
+   "fillsBack": false
+  },
+  {
+   "host": "1osb.com",
+   "loaded": true,
+   "next": [
+    "www.google.com"
+   ],
+   "words": null,
+   "fillsBack": false
+  }
+ ]
+}
