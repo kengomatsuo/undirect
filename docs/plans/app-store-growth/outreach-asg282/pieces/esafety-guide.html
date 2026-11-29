@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why a free game site sent your child's iPad to a casino page: a one-page guide for parents</title>
+<meta name="description" content="Why free game, comic and video sites send a child's iPad or iPhone to casino and adult pages, the free Safari and Screen Time settings that help, and what they leave. One page, free to reprint.">
+<style>
+/* One A4 page. Every colour and size below comes from these tokens. */
+:root {
+  --ink: #16181d;
+  --soft: #4a4f5a;
+  --line: #b9bec8;
+  --accent: #1d4f91;
+  --paper: #ffffff;
+  --desk: #e9eaed;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: Arial, Helvetica, sans-serif;
+  --body: 9pt;
+  --small: 7.3pt;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background: var(--desk);
+  color: var(--ink);
+  font: var(--body)/1.33 var(--sans);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 8mm auto;
+  padding: 11mm 13mm 8mm;
+  background: var(--paper);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 12%), 0 10px 30px rgb(0 0 0 / 10%);
+}
+.kicker {
+  font-size: var(--small);
+  font-weight: bold;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+h1 {
+  font: bold 24pt/1.08 var(--serif);
+  letter-spacing: -0.01em;
+  margin: 2mm 0 2.2mm;
+  max-width: 165mm;
+}
+.deck { font-size: 10.6pt; line-height: 1.34; max-width: 168mm; color: var(--ink); }
+h2 {
+  font: bold 12pt/1.15 var(--serif);
+  margin-bottom: 1.6mm;
+}
+h2 small { font: normal var(--small)/1 var(--sans); color: var(--soft); margin-left: 1.5mm; }
+.rule { border: 0; border-top: 0.5pt solid var(--line); margin: 3.6mm 0 3.2mm; }
+.rule.heavy { border-top: 1.4pt solid var(--ink); margin: 3mm 0; }
+
+/* The three drawings */
+.strip { display: grid; grid-template-columns: 1fr 5mm 1fr 5mm 1fr; align-items: start; }
+.strip figure svg { display: block; width: 100%; height: auto; }
+.strip figcaption { margin-top: 1.4mm; font-size: 8.7pt; line-height: 1.3; }
+.strip figcaption b { color: var(--accent); }
+.strip .arrow { align-self: start; padding-top: 12.5mm; }
+.strip .arrow svg { display: block; width: 100%; height: auto; }
+
+.lower { display: grid; grid-template-columns: 101mm 1fr; gap: 0 7mm; }
+
+/* Numbered free settings */
+.steps { list-style: none; counter-reset: step; }
+.steps > li { counter-increment: step; position: relative; padding-left: 8.4mm; margin-top: 2mm; }
+.steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0.1mm;
+  width: 5.6mm; height: 5.6mm; border: 1pt solid var(--accent); border-radius: 50%;
+  font: bold 9pt/5.3mm var(--sans); text-align: center; color: var(--accent);
+}
+.steps h3 { font: bold 9.8pt/1.2 var(--sans); }
+.path {
+  display: block;
+  margin: 0.9mm 0 0.8mm;
+  padding-left: 2.2mm;
+  border-left: 1.6pt solid var(--accent);
+  font-weight: bold;
+  font-size: 8.9pt;
+  line-height: 1.32;
+}
+.path i { font-style: normal; font-weight: normal; color: var(--soft); }
+.when { display: block; margin-top: 1.1mm; font-size: 8.3pt; color: var(--soft); }
+.first { margin-bottom: 0.6mm; }
+
+.say { border: 1pt solid var(--ink); border-radius: 2.4mm; padding: 2.6mm 3.2mm 2.8mm; }
+.say ul { list-style: none; }
+.say li { padding-left: 3.6mm; position: relative; margin-top: 1mm; }
+.say li::before { content: ""; position: absolute; left: 0; top: 1.55mm; width: 1.7mm; height: 1.7mm; border-radius: 50%; background: var(--accent); }
+.cover { margin-top: 3mm; }
+.more { margin-top: 3mm; }
+.more dl dt { font-weight: bold; margin-top: 1.5mm; }
+.more dl dt span { color: var(--accent); margin-right: 1mm; }
+.more dl dd { margin-left: 0; }
+.own { color: var(--soft); font-weight: normal; font-style: normal; }
+.say { margin-top: 2.8mm; }
+
+footer { margin-top: 3mm; padding-top: 1.8mm; border-top: 1.4pt solid var(--ink); font-size: var(--small); line-height: 1.34; color: var(--soft); }
+footer b { color: var(--ink); }
+footer p + p { margin-top: 0.9mm; }
+
+@media print {
+  body { background: none; }
+  .sheet { margin: 0; box-shadow: none; height: 297mm; min-height: 0; overflow: hidden; }
+}
+@media screen and (max-width: 820px) {
+  .sheet { width: auto; min-height: 0; margin: 0; padding: 20px 16px 24px; box-shadow: none; }
+  body { font-size: 15px; background: var(--paper); }
+  h1 { font-size: 27px; }
+  .deck { font-size: 16.5px; }
+  h2 { font-size: 19px; }
+  .strip, .lower { display: block; }
+  .strip figure { margin-bottom: 14px; max-width: 420px; }
+  .strip figcaption { font-size: 14.5px; }
+  .strip .arrow { display: none; }
+  .lower > div + div { margin-top: 18px; }
+  .steps h3 { font-size: 15.5px; }
+  .path, .when { font-size: 14.5px; }
+  footer { font-size: 12.5px; }
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <p class="kicker">For parents and carers &middot; iPad and iPhone &middot; free to reprint</p>
+  <h1>Why a free game site sent your child&rsquo;s iPad to a casino page</h1>
+  <p class="deck">The website did it. The iPad is fine and your child did nothing wrong. This page shows the trick, then lists what to change, starting with the settings that cost nothing.</p>
+
+  <hr class="rule heavy">
+
+  <h2>How one tap ends up somewhere else</h2>
+  <div class="strip">
+    <figure>
+      <svg viewBox="0 0 200 96" role="img" aria-label="A web page with a large Play button. A fingertip is on Play.">
+        <rect x="1" y="1" width="198" height="94" rx="7" fill="#fff" stroke="#16181d" stroke-width="1.6"/>
+        <path d="M8 1.8h184a6.2 6.2 0 0 1 6.2 6.2v8H1.8V8A6.2 6.2 0 0 1 8 1.8z" fill="#eef0f3"/>
+        <line x1="1" y1="16" x2="199" y2="16" stroke="#16181d" stroke-width="1"/>
+        <rect x="52" y="4.5" width="96" height="7.5" rx="3.7" fill="#fff" stroke="#b9bec8" stroke-width="0.8"/>
+        <text x="100" y="10.6" font-family="Arial, Helvetica, sans-serif" font-size="5.6" text-anchor="middle" fill="#4a4f5a">free-games.example</text>
+          <rect x="14" y="24" width="112" height="52" rx="4" fill="#eef0f3" stroke="#b9bec8" stroke-width="0.8"/>
+          <rect x="39" y="39" width="62" height="22" rx="11" fill="#16181d"/>
+          <path d="M51 45.5v9l8-4.5z" fill="#fff"/>
+          <text x="63" y="53" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#fff">Play</text>
+          <rect x="136" y="24" width="50" height="23" rx="3" fill="#fff" stroke="#b9bec8" stroke-width="0.8"/>
+          <rect x="136" y="53" width="50" height="23" rx="3" fill="#fff" stroke="#b9bec8" stroke-width="0.8"/>
+          <rect x="14" y="82.5" width="80" height="4" rx="2" fill="#dfe2e7"/><rect x="100" y="82.5" width="46" height="4" rx="2" fill="#dfe2e7"/>
+        <circle cx="91" cy="51" r="9.5" fill="none" stroke="#1d4f91" stroke-width="1.5"/>
+        <g transform="translate(91 51) rotate(-38)">
+          <rect x="-4.6" y="-3.4" width="9.2" height="33" rx="4.6" fill="#fff" stroke="#16181d" stroke-width="1.4"/>
+          <path d="M-2.4 0.4a2.4 2.4 0 0 1 4.8 0" fill="none" stroke="#16181d" stroke-width="0.9" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <figcaption><b>1.</b> Your child taps Play, Next chapter, or the X on an ad.</figcaption>
+    </figure>
+    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 20 12"><path d="M1 6h15M11 1.5 16.5 6 11 10.5" fill="none" stroke="#16181d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <figure>
+      <svg viewBox="0 0 200 96" role="img" aria-label="The same page with a see-through layer drawn over all of it. The fingertip lands on the layer, above the Play button.">
+        <defs>
+          <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="7" stroke="#1d4f91" stroke-width="1.1" stroke-opacity="0.5"/>
+          </pattern>
+        </defs>
+        <rect x="1" y="1" width="198" height="94" rx="7" fill="#fff" stroke="#16181d" stroke-width="1.6"/>
+        <path d="M8 1.8h184a6.2 6.2 0 0 1 6.2 6.2v8H1.8V8A6.2 6.2 0 0 1 8 1.8z" fill="#eef0f3"/>
+        <line x1="1" y1="16" x2="199" y2="16" stroke="#16181d" stroke-width="1"/>
+        <rect x="52" y="4.5" width="96" height="7.5" rx="3.7" fill="#fff" stroke="#b9bec8" stroke-width="0.8"/>
+        <text x="100" y="10.6" font-family="Arial, Helvetica, sans-serif" font-size="5.6" text-anchor="middle" fill="#4a4f5a">free-games.example</text>
+        <g opacity="0.5">
+          <rect x="14" y="24" width="112" height="52" rx="4" fill="#eef0f3" stroke="#b9bec8" stroke-width="0.8"/>
+          <rect x="39" y="39" width="62" height="22" rx="11" fill="#16181d"/>
+          <path d="M51 45.5v9l8-4.5z" fill="#fff"/>
+          <text x="63" y="53" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#fff">Play</text>
+          <rect x="136" y="24" width="50" height="23" rx="3" fill="#fff" stroke="#b9bec8" stroke-width="0.8"/>
+          <rect x="136" y="53" width="50" height="23" rx="3" fill="#fff" stroke="#b9bec8" stroke-width="0.8"/>
+          <rect x="14" y="82.5" width="80" height="4" rx="2" fill="#dfe2e7"/><rect x="100" y="82.5" width="46" height="4" rx="2" fill="#dfe2e7"/>
+        </g>
+        <rect x="6" y="20" width="188" height="71" rx="3" fill="url(#hatch)" stroke="#1d4f91" stroke-width="1.4" stroke-dasharray="5 3.4"/>
+        <rect x="110" y="77" width="78" height="11" rx="2" fill="#fff" stroke="#1d4f91" stroke-width="0.9"/>
+        <text x="149" y="84.8" font-family="Arial, Helvetica, sans-serif" font-size="6.6" font-weight="bold" text-anchor="middle" fill="#1d4f91">layer you cannot see</text>
+        <circle cx="91" cy="51" r="9.5" fill="none" stroke="#1d4f91" stroke-width="1.5"/>
+        <g transform="translate(91 51) rotate(-38)">
+          <rect x="-4.6" y="-3.4" width="9.2" height="33" rx="4.6" fill="#fff" stroke="#16181d" stroke-width="1.4"/>
+          <path d="M-2.4 0.4a2.4 2.4 0 0 1 4.8 0" fill="none" stroke="#16181d" stroke-width="0.9" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <figcaption><b>2.</b> Ad code has laid a see-through layer over the page. The tap lands on it.</figcaption>
+    </figure>
+    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 20 12"><path d="M1 6h15M11 1.5 16.5 6 11 10.5" fill="none" stroke="#16181d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <figure>
+      <svg viewBox="0 0 200 96" role="img" aria-label="A new tab has opened on a betting page marked 18 plus, with a Spin now button.">
+        <rect x="1" y="1" width="198" height="94" rx="7" fill="#fff" stroke="#16181d" stroke-width="1.6"/>
+        <path d="M8 1.8h184a6.2 6.2 0 0 1 6.2 6.2v8H1.8V8A6.2 6.2 0 0 1 8 1.8z" fill="#eef0f3"/>
+        <line x1="1" y1="16" x2="199" y2="16" stroke="#16181d" stroke-width="1"/>
+        <rect x="52" y="4.5" width="96" height="7.5" rx="3.7" fill="#fff" stroke="#b9bec8" stroke-width="0.8"/>
+        <text x="100" y="10.6" font-family="Arial, Helvetica, sans-serif" font-size="5.6" text-anchor="middle" fill="#4a4f5a">somewhere-else.example</text>
+        <rect x="10" y="22" width="180" height="67" rx="4" fill="#16181d"/>
+        <g fill="#fff">
+          <rect x="45" y="28" width="30" height="30" rx="3"/><rect x="85" y="28" width="30" height="30" rx="3"/><rect x="125" y="28" width="30" height="30" rx="3"/>
+        </g>
+        <g font-family="Georgia, 'Times New Roman', serif" font-size="23" font-weight="bold" text-anchor="middle" fill="#16181d">
+          <text x="60" y="51">7</text><text x="100" y="51">7</text><text x="140" y="51">7</text>
+        </g>
+        <rect x="62" y="65" width="76" height="16" rx="8" fill="#fff"/>
+        <text x="100" y="76.1" font-family="Arial, Helvetica, sans-serif" font-size="8.4" font-weight="bold" text-anchor="middle" fill="#16181d">SPIN NOW</text>
+        <circle cx="171" cy="73" r="9" fill="none" stroke="#fff" stroke-width="1.4"/>
+        <text x="171" y="76" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" text-anchor="middle" fill="#fff">18+</text>
+      </svg>
+      <figcaption><b>3.</b> A new tab opens: a betting site, an adult site, a fake prize or a fake virus warning.</figcaption>
+    </figure>
+  </div>
+
+  <hr class="rule heavy">
+
+  <div class="lower">
+    <div>
+      <h2>Four free settings <small>about ten minutes</small></h2>
+      <p class="first">First check whose Apple Account the iPad is signed in to. On a parent&rsquo;s account, none of Apple&rsquo;s child settings are on. Apple advises a Child Account for each child, inside your Family Sharing group.</p>
+      <ol class="steps">
+        <li>
+          <h3>Block Pop-ups</h3>
+          <span class="path">Settings &rsaquo; Apps &rsaquo; Safari &rsaquo; Block Pop-ups: on</span>
+          Stops windows a page opens by itself, without a tap.
+        </li>
+        <li>
+          <h3>Fraudulent Website Warning</h3>
+          <span class="path">Same screen &rsaquo; Fraudulent Website Warning: on</span>
+          Safari warns before opening a page already known as a scam.
+        </li>
+        <li>
+          <h3>Limit Adult Websites</h3>
+          <span class="when">iOS and iPadOS 27, child has a Child Account. From your own iPhone:</span>
+          <span class="path">Settings &rsaquo; Family &rsaquo; your child&rsquo;s name &rsaquo; Apps &amp; Websites &rsaquo; Restrictions &rsaquo; Filtering</span>
+          Choose Limit Adult Websites, or Approved Websites Only for a younger child (each new site then asks you first). Apple switches these on for Child Accounts by default, so check they still are.
+          <span class="when">iOS and iPadOS 18 or 26. On the child&rsquo;s device:</span>
+          <span class="path">Settings &rsaquo; Screen Time &rsaquo; Content &amp; Privacy Restrictions: on &rsaquo; App Store, Media, Web, &amp; Games &rsaquo; Web Content &rsaquo; Limit Adult Websites</span>
+        </li>
+        <li>
+          <h3>Block the site that did it</h3>
+          <span class="path"><i>27:</i> Settings &rsaquo; Family &rsaquo; your child&rsquo;s name &rsaquo; Apps &amp; Websites &rsaquo; Add, then enter the site and block it<br><i>18 or 26:</i> on the Web Content screen from step 3, Add Website under Never Allow</span>
+        </li>
+      </ol>
+      <div class="cover">
+        <h2>What the free settings leave</h2>
+        <p>Block Pop-ups lets a new tab through when it follows a tap, and these pages wait for the tap. Limit Adult Websites limits the adult sites Apple has detected; Apple&rsquo;s description does not mention betting, prize or virus-warning pages. A tap on the same free site can still open one.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="who">
+        <h2>Who is behind it</h2>
+        <p>Free game, comic and video sites are paid by &ldquo;pop&rdquo; ad networks for each visitor a page hands over. The network&rsquo;s code picks where a tap goes, and nobody checks the age of whoever holds the iPad. The virus warning is an advert too: a web page cannot scan an iPad or iPhone.</p>
+      </div>
+
+      <div class="say">
+        <h2>Say this to your child</h2>
+        <ul>
+          <li>Close the tab and press nothing on that page, not even its X. Apple warns that some draw a fake close button.</li>
+          <li>Never type a name, a number or a password into a page that turned up by itself.</li>
+          <li>Come and tell me. You are not in trouble.</li>
+        </ul>
+      </div>
+
+      <div class="more">
+        <h2>If it keeps happening</h2>
+        <dl>
+          <dt><span>A</span>Find the official app or site</dt>
+          <dd>Most games, comics and shows have one. Copies on free sites are where this trick is most common.</dd>
+          <dt><span>B</span>Add a content blocker</dt>
+          <dd>Several for Safari are free, and they remove many ads and ad scripts on every site. Switch one on under Settings &rsaquo; Apps &rsaquo; Safari &rsaquo; Extensions.</dd>
+          <dt><span>C</span>Add a tap guard <em class="own">(the writer&rsquo;s own app)</em></dt>
+          <dd>Undirect is a Safari extension. When a page tries to turn a tap into a new tab, or to send the tab somewhere else, it stops that and your child stays where they were. It is not a content filter or an ad blocker, so keep steps 1 to 4. In its Settings, set &ldquo;Where the guard runs&rdquo; to &ldquo;Every site&rdquo;. Paid once: $1.99 in the US, a local price elsewhere. No subscription, no account, no data collected, and Family Sharing covers the family. Safari only; iOS or iPadOS 18 or later.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p><b>Setting names checked against Apple Support on 29 November 2026:</b> support.apple.com/102524, /105121 and /127512, and the iPhone User Guide for iOS 18, 26 and 27. If a path differs on your device, search Settings for the name. Ages for the default child settings vary by country.</p>
+    <p><b>Written by Kenneth Johannes Fang</b>, who makes Undirect, so section C is about his own product. Free to copy, print and reprint in school and parent newsletters, whole or without section C. Latest version: undirect.matsuokengo.com/parents &middot; hello@monholt.com</p>
+  </footer>
+
+</main>
+</body>
+</html>

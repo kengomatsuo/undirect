@@ -1,0 +1,17 @@
+Why a free game site sent your child's iPad to a casino page
+
+Free game, comic and video sites are paid by "pop" ad networks. Their code lays a see-through layer over the page, so the next tap on Play, Next chapter or the X on an ad opens a new tab instead: a betting site, an adult site, a fake prize or a fake virus warning. The website did it. The iPad is fine and your child did nothing wrong.
+
+Tell your child to close the tab, press nothing on that page (Apple warns that some draw a fake close button) and come and tell you.
+
+Then spend ten minutes on the free settings:
+
+1. Settings > Apps > Safari: turn on Block Pop-ups and Fraudulent Website Warning.
+
+2. Limit Adult Websites. On iOS 27 with a Child Account, from your own iPhone: Settings > Family > your child's name > Apps & Websites > Restrictions > Filtering. On iOS 18 or 26, on the child's device: Settings > Screen Time > Content & Privacy Restrictions > App Store, Media, Web, & Games > Web Content.
+
+3. Check the iPad is signed in to a Child Account and not to yours, because Apple's child settings only switch on for a Child Account.
+
+These settings do not stop every redirect that follows a tap. A free one-page guide shows what they leave and what else helps: undirect.matsuokengo.com/parents
+
+Setting names checked against Apple Support, 29 November 2026.

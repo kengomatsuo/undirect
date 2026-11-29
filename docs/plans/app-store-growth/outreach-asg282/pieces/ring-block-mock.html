@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock: "Other indie Safari extensions I use" on Undirect's home page</title>
+<style>
+/* Tokens copied from web/style.css, so the mock is drawn in the site's own values. */
+:root {
+  color-scheme: light dark;
+  --bg: #f7f6f4; --surface: #ffffff; --sunken: #efedea; --ink: #141416; --muted: #5a5a62;
+  --line: #dfddd8; --link: #c0261f; --focus: #1d6fe8;
+  --radius: 14px; --wrap: 1080px; --prose: 680px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0b0b0d; --surface: #151518; --sunken: #111114; --ink: #f4f4f6; --muted: #a3a3ad; --line: #26262c; --link: #ff5c55; }
+}
+*, *::before, *::after { box-sizing: border-box; } * { margin: 0; }
+body { font-family: var(--font); background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 17px; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: 20px; }
+.note { font-size: 13px; color: var(--muted); padding-block: 14px; }
+
+/* The block itself */
+.ring { padding-block: 56px; }
+.ring-inner { max-width: var(--prose); }
+.ring h2 { font-size: 23px; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 8px; }
+.ring p { color: var(--muted); }
+.ring ul { list-style: none; padding: 0; margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.ring li { display: grid; grid-template-columns: 9.5em 1fr; gap: 2px 16px; align-items: baseline; padding: 13px 18px; min-height: 52px; }
+.ring li + li { border-top: 1px solid var(--line); }
+.ring a { color: var(--link); font-weight: 600; text-underline-offset: 3px; }
+.ring span { color: var(--muted); font-size: 16px; line-height: 1.5; }
+@media (max-width: 560px) {
+  .ring { padding-block: 40px; }
+  .ring li { grid-template-columns: 1fr; padding: 12px 16px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="note">Mock for the build card "Ring line on Undirect's home page". Sits on the English home page between "Try it on made-up sites" and the privacy section.</p>
+  <section class="ring">
+    <div class="ring-inner">
+      <h2>Other indie Safari extensions I use</h2>
+      <p>Undirect does one job. These do the others, and each comes from an independent maker.</p>
+      <ul>
+        <li><a href="https://kaylees.site/wipr2.html">Wipr 2</a><span>Blocks ads, trackers and cookie warnings. By Kaylee Calderolla.</span></li>
+        <li><a href="https://getnoir.app/">Noir</a><span>A dark mode for every website. By Jeffrey Kuiken.</span></li>
+        <li><a href="https://andadinosaur.com/launch-vinegar">Vinegar</a><span>Swaps the YouTube player for a plain video player. By Zhenyi Tan.</span></li>
+        <li><a href="https://oblador.github.io/hush/">Hush</a><span>Hides cookie banners and nags. Free and open source. By Joel Arvidsson.</span></li>
+        <li><a href="https://amplosion.app/">Amplosion</a><span>Sends AMP links to the real page. By Christian Selig.</span></li>
+        <li><a href="https://gosinkit.com/">Sink It</a><span>Cleans up Reddit&rsquo;s website in Safari. Free. By Sid.</span></li>
+      </ul>
+    </div>
+  </section>
+</div>
+</body>
+</html>

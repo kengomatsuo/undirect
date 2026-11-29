@@ -374,6 +374,29 @@ def pains_html(t):
 """
 
 
+# The ring of indie Safari extensions that do not overlap (ASG282 idea 21). Off until the owner's
+# go, when the emails to these makers are sent; English home only.
+RING_LIVE = False
+RING = [
+    ("Wipr 2", "https://kaylees.site/wipr2.html", "Blocks ads, trackers and cookie warnings. By Kaylee Calderolla."),
+    ("Noir", "https://getnoir.app/", "A dark mode for every website. By Jeffrey Kuiken."),
+    ("Vinegar", "https://andadinosaur.com/launch-vinegar", "Swaps the YouTube player for a plain video player. By Zhenyi Tan."),
+    ("Hush", "https://oblador.github.io/hush/", "Hides cookie banners and nags. Free and open source. By Joel Arvidsson."),
+    ("Amplosion", "https://amplosion.app/", "Sends AMP links to the real page. By Christian Selig."),
+    ("Sink It", "https://gosinkit.com/", "Cleans up Reddit\u2019s website in Safari. Free. By Sid."),
+]
+
+
+def ring_section():
+    if not RING_LIVE:
+        return ""
+    rows = "".join(f'<li><a href="{esc(u)}" rel="noopener">{esc(n)}</a><span>{esc(d)}</span></li>' for n, u, d in RING)
+    return ('<section class="section ring"><div class="wrap"><div class="ring-inner">'
+            '<h2>Other indie Safari extensions I use</h2>'
+            '<p>Undirect does one job. These do the others, and each comes from an independent maker.</p>'
+            f'<ul>{rows}</ul></div></div></section>\n')
+
+
 def home_page(loc, locales, s, t):
     ld_store = store_url("web-schema")
     title = f"{s['name']} | {s['subtitle']}"
@@ -441,7 +464,7 @@ def home_page(loc, locales, s, t):
 <a class="text-link" href="/demo/" hreflang="en">{esc(t['demo_link'])}</a>
 </div></section>
 
-<section class="section private"><div class="wrap">
+{ring_section() if loc.is_root else ""}<section class="section private"><div class="wrap">
 <h2>{esc(s['private_h'])}</h2>
 <p>{esc(s['private'])}</p>
 <a class="text-link" href="{loc.href('privacy/')}">{esc(t['text_link_privacy'])}</a>
@@ -702,6 +725,7 @@ def sitemap(locales):
             out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{locales_by_code[ROOT_CODE].url(page)}"/>')
             out.append("</url>")
     out.append(f"<url><loc>{BASE}/demo/</loc><lastmod>{today}</lastmod></url>")
+    out.append(f"<url><loc>{BASE}/parents/</loc><lastmod>{today}</lastmod></url>")
     calm = [l for l in locales if l.code in TRAP_T]
     for page in ["what-is/"] + [trap_pages.page_path(e) for e in TRAP_ENTRIES]:
         for l in calm:
