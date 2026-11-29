@@ -1,6 +1,8 @@
 # Website
 
-`undirect.matsuokengo.com`, served by GitHub Pages from the `gh-pages` branch.
+`undirect.matsuokengo.com`, served by the Cloudflare Worker `undirect-site` as static assets
+(`web-host/wrangler.jsonc`, the domain is its Custom Domain). GitHub Pages served it until
+GitHub suspended the account on 2026-11-29.
 `web/` is the source; the build goes to `$(./build-dir.sh)/site`, a temp folder outside
 the repo that macOS empties of anything untouched for three days.
 
@@ -11,10 +13,11 @@ the repo that macOS empties of anything untouched for three days.
   sitemap, one h1 per page, canonical equals the page's own URL, JSON-LD parses.
 - `web/deploy.sh serve` serves the built site at `http://127.0.0.1:8790`. Add `?stay`
   to a root URL to stop the language redirect.
-- `web/deploy.sh web` runs the check, then commits the built site as the whole tree of a
-  new commit on `origin/gh-pages` through a throwaway index and pushes it; nothing is
-  checked out. `CNAME` is copied from `web/` on every build because anything not in
-  the built site disappears from gh-pages.
+- `web/deploy.sh web` runs the check, then `wrangler deploy --assets <the built site>` from
+  `web-host/` (wrangler pinned in its `package.json`). Unknown paths get `404.html` with a
+  404 status and a folder without its slash redirects to it, as GitHub Pages did. A static
+  file must stay under 25 MiB, Cloudflare's limit per asset. The site also answers at
+  `undirect-site.kennethfang1000.workers.dev`.
 
 ## Where the words come from
 
@@ -82,7 +85,7 @@ English variants share `en-us`. The `cta_get` string is the image's alt text.
 
 ## IndexNow
 
-The key is `INDEXNOW_KEY` in `generate.py` (public by design); the build writes `<key>.txt` at the site root. After the gh-pages push, `deploy.sh web` runs `generate.py --indexnow`, which POSTs every sitemap URL to `api.indexnow.org` and prints the HTTP status. Anything but 200 or 202 prints a warning and never fails the deploy.
+The key is `INDEXNOW_KEY` in `generate.py` (public by design); the build writes `<key>.txt` at the site root. After the deploy, `deploy.sh web` runs `generate.py --indexnow`, which POSTs every sitemap URL to `api.indexnow.org` and prints the HTTP status. Anything but 200 or 202 prints a warning and never fails the deploy.
 
 ## Files for AI assistants and agents
 
