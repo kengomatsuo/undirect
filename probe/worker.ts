@@ -100,8 +100,11 @@ async function probe(env: Env, date: string): Promise<Day> {
   const sites = JSON.parse(env.PROBE_SITES.trim().replace(/^'|'$/g, ""));
   const browser = await launch(env.BROWSER as never, { keep_alive: 600000 } as never);
   try {
-    const day = (await runProbe({ browser, sites, scams, date, engine: `Chrome ${browser.version()} with the iPhone 15 profile` })) as Day;
-    await env.DB.prepare("INSERT OR REPLACE INTO days (date, json) VALUES (?, ?)").bind(date, JSON.stringify(day)).run();
+    const day = (await runProbe({ browser, sites, scams, date, parallel: 2, engine: `Chrome ${browser.version()} with the iPhone 15 profile` })) as Day;
+    // A second run the same day keeps whichever reached more sites.
+    const had = await env.DB.prepare("SELECT json FROM days WHERE date = ?").bind(date).first<{ json: string }>();
+    if (!had || (JSON.parse(had.json) as Day).loaded <= day.loaded)
+      await env.DB.prepare("INSERT OR REPLACE INTO days (date, json) VALUES (?, ?)").bind(date, JSON.stringify(day)).run();
     return day;
   } finally {
     await browser.close();
@@ -118,8 +121,13 @@ export default {
     const url = new URL(request.url);
     // A run by hand, for a check after a deploy: POST /run with the RUN_KEY secret.
     if (url.pathname === "/run" && request.method === "POST" && env.RUN_KEY && request.headers.get("x-run-key") === env.RUN_KEY) {
-      const day = await probe(env, new Date().toISOString().slice(0, 10));
-      return Response.json({ date: day.date, sites: day.sites, loaded: day.loaded, rows: day.rows.length, hops: day.hops.length });
+      try {
+        const day = await probe(env, new Date().toISOString().slice(0, 10));
+        return Response.json({ date: day.date, sites: day.sites, loaded: day.loaded, rows: day.rows, hops: day.hops });
+      } catch (e) {
+        // The message names no site: core.mjs catches every per-site error itself.
+        return Response.json({ error: String((e as Error)?.message ?? e).slice(0, 300) }, { status: 500 });
+      }
     }
     if (url.pathname === "/log/log.json") return Response.json(await days(env), { headers: { ...cache, "access-control-allow-origin": "*" } });
     if (url.pathname === "/log/feed.xml") return new Response(feed(await days(env)), { headers: { ...cache, "content-type": "application/rss+xml; charset=utf-8" } });
