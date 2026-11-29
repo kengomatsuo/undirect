@@ -513,3 +513,14 @@ Cards: `make_sale.py <dir> "BLACK FRIDAY · FINAL DAYS"` and `"BLACK FRIDAY · L
 | Nov 30 20:36 | Instagram + Facebook feed (scheduled) | last-day cards | Business Suite Planner, Mon 30 20:36 |
 | Nov 30 20:38 | Instagram + Facebook Story (scheduled) | last-day 9:16 cards, link stickers ct=*-story-bf-lastday | "Your story has been successfully scheduled" |
 | Nov 30 20:45 | X (scheduled) | last-day cards + App Store links | X Scheduled list |
+
+## Daily films (ASG267, session films-daily, from 2026-11-29)
+
+Films again every day on YouTube Shorts, TikTok and Instagram + Facebook Reels, scheduled a week ahead in each platform's own scheduler, Indonesian first on YouTube and Japanese and Indonesian beside English on TikTok and Reels (why: docs/research/language-performance-2026-11-29.md). Re-uploads of a film already posted are marked; YouTube Indonesian re-uploads earned 457-954 views. No price in any film or caption.
+
+| WIB | Platform | Film, language | Caption opens | Status |
+|---|---|---|---|---|
+| 2026-11-30 10:17 | Instagram Reel + Facebook Reel (Business Suite, one post) | Cutling bank film, ja (re-post of Nov 20) | 口座番号を探してメモをスクロールするのは、もう終わり。 | scheduled, Business Suite "Reel scheduled 30 Nov on Facebook and Instagram" |
+| 2026-11-30 19:07 | YouTube Short @matsuokengo | Cutling bank film, id (4th upload) | Capek nyari nomor rekening di Notes? | scheduled, https://youtu.be/5gUSRktr6LE (private, publishAt set at upload) |
+| 2026-11-30 19:15 | TikTok @monholt | Cutling bank film, ja (re-post of Nov 20) | 口座番号を探してメモをスクロールするのは、もう終わり。 | scheduled, Studio Posts "30 Nov, 7:15 pm (GMT+7)", Your brand |
+| 2026-12-01 18:53 | YouTube Short @matsuokengo | Undirect redirect film, id (2nd upload) | Pop-up iklan di Safari iPhone buka tab sendiri? | scheduled, https://youtu.be/N97GRAByZSA (private, publishAt set at upload) |
