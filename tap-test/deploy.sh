@@ -20,3 +20,8 @@ for key in t1 t2 t3 t4 t5 t6 t7 t8 c1 c2; do
   grep -q " $project " <<<"$existing" || "${WR[@]}" pages project create "$project" --production-branch main --force
   "${WR[@]}" pages deploy landing --project-name "$project" --branch main --commit-dirty=true
 done
+# The stand-in ad scripts the demo and the Tap Test load from another site, so a page sees third-party code.
+ads="$(mktemp -d)"; cp ../web/demo/ads/*.js ../web/demo/pop.js "$ads/"
+existing="$("${WR[@]}" pages project list 2>/dev/null || true)"
+grep -q " taptest-ads " <<<"$existing" || "${WR[@]}" pages project create taptest-ads --production-branch main --force
+"${WR[@]}" pages deploy "$ads" --project-name taptest-ads --branch main --commit-dirty=true

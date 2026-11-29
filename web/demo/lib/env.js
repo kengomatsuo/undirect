@@ -1,7 +1,7 @@
 // Where the stand-in ad network and the stand-in destinations live.
 // On localhost each one gets its own *.localhost name, so the browser sees
 // separate sites without any real network. Elsewhere the ad scripts come from
-// a CDN and the destinations are made-up .example addresses that never load.
+// another site (taptest-ads.pages.dev, published by tap-test/deploy.sh) and the destinations are made-up .example addresses that never load.
 (() => {
   const host = location.hostname;
   const local = host === "127.0.0.1" || host === "localhost" || host.endsWith(".localhost");
@@ -20,7 +20,7 @@
       const s = document.createElement("script");
       s.src = local
         ? `${origin("adnet")}/demo/ads/${name}.js`
-        : `https://cdn.jsdelivr.net/gh/kengomatsuo/undirect@main/web/demo/ads/${name}.js`;
+        : `https://taptest-ads.pages.dev/${name}.js`;
       s.dataset.dest = dest;
       document.head.append(s);
     },
