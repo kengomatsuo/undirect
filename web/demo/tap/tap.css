@@ -1,0 +1,31 @@
+/* The Tap Test's made-up pages and the verdict panel at their foot. */
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { font: 17px/1.5 -apple-system, system-ui, "SF Pro Text", sans-serif; color: #1b1b1f; background: #fbfaf8; padding-bottom: 180px; }
+.mast { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid #e6e3de; background: #fff; font-weight: 800; font-size: 19px; letter-spacing: -.01em; }
+.mast small { font-weight: 500; font-size: 13px; color: #8a8790; letter-spacing: 0; }
+main { max-width: 640px; margin: 0 auto; padding: 22px 18px; }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 10px; }
+h2 { font-size: 20px; margin: 22px 0 8px; }
+p { margin-bottom: 12px; color: #3d3c44; }
+.fiction { font-size: 13px; color: #8a8790; border-top: 1px solid #e6e3de; margin-top: 28px; padding-top: 12px; }
+.player { aspect-ratio: 16 / 9; border-radius: 10px; background: #111 radial-gradient(circle at 50% 50%, #2b2b33 0, #111 70%); display: grid; place-items: center; margin: 8px 0 16px; }
+.player span { width: 68px; height: 68px; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; }
+.player span::after { content: ""; border-left: 22px solid #111; border-top: 13px solid transparent; border-bottom: 13px solid transparent; margin-left: 6px; }
+.btn { display: inline-block; background: #2a6df4; color: #fff; font-weight: 700; font-size: 18px; padding: 14px 30px; border-radius: 12px; text-decoration: none; border: 0; }
+.list a { display: block; padding: 12px 0; border-bottom: 1px solid #ebe8e3; color: #1f5ee0; font-weight: 600; text-decoration: none; }
+.filler { height: 14px; background: #ebe8e3; border-radius: 4px; margin: 10px 0; }
+.filler.short { width: 62%; }
+
+#tap-bar { position: sticky; top: 0; z-index: 2147481000; background: #141416; color: #f4f4f6; padding: 10px 18px 12px; font: 16px/1.4 -apple-system, system-ui, sans-serif; box-shadow: 0 6px 24px rgba(0,0,0,.2); }
+#tap-bar p { color: inherit; margin: 0; }
+#tap-bar .tap-head { font-size: 13px; font-weight: 700; letter-spacing: .03em; color: #a3a3ad; }
+#tap-bar .tap-do, #tap-bar .tap-verdict { font-weight: 650; margin-top: 2px; }
+#tap-bar .tap-detail { font-size: 14px; color: #d7d7de; margin-top: 2px; }
+#tap-bar .tap-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 8px; }
+#tap-bar a { color: #fff; font-weight: 700; }
+#tap-bar .tap-go { background: #f4f4f6; color: #141416; padding: 6px 14px; border-radius: 9px; text-decoration: none; }
+#tap-bar.stopped, #tap-bar.worked { background: #0f5a2e; }
+#tap-bar.through, #tap-bar.blocked { background: #8f1a14; }
+.strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 14px; }
+.strip div { aspect-ratio: 1; border: 2px solid #1b1b1f; border-radius: 4px; background: #fff8e6; }

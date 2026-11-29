@@ -1,0 +1,8 @@
+{
+  "name": "undirect-tap-test",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "wrangler": "4.169.1"
+  }
+}

@@ -30,6 +30,7 @@ from pathlib import Path
 import ai_facts
 import ai_files
 import en_pages
+import trap_pages
 
 HERE = Path(__file__).resolve().parent
 WEB = HERE.parent
@@ -292,6 +293,13 @@ DIRECTORY_STRIP = ('<div class="listed-on"><p class="listed-on-label">Listed on<
 
 def footer(loc, t, en_links=False, badges=False):
     more = "".join(f'<li><a href="/{s}" hreflang="en" lang="en">{en_pages.LABEL[s]}</a></li>\n' for s in en_pages.SLUGS) if en_links else ""
+    tt = TRAP_T.get(loc.code)
+    if tt:
+        more += f'<li><a href="{loc.href("what-is/")}">{esc(tt["index_link"])}</a></li>\n'
+    if en_links and tt:
+        more += (f'<li><a href="/tap-test/" hreflang="en" lang="en">{esc(trap_pages.EN["tap_link"])}</a></li>\n'
+                 f'<li><a href="/log/" hreflang="en" lang="en">{esc(trap_pages.EN["log_link"])}</a></li>\n')
+
     return lazy(f"""<footer class="site-footer">
 <ul class="footer-links">
 <li><a href="{loc.href()}">Undirect</a></li>
@@ -305,10 +313,10 @@ def footer(loc, t, en_links=False, badges=False):
 </footer>""")
 
 
-def document(loc, locales, t, page, title, description, ld, body, extra_head="", en_only=False):
+def document(loc, locales, t, page, title, description, ld, body, extra_head="", en_only=False, route=True):
     dir_attr = ' dir="rtl"' if loc.rtl else ""
     lang = "en" if en_only else loc.lang_attr
-    root_attr = ' data-root="1"' if loc.is_root and not en_only else ''
+    root_attr = ' data-root="1"' if loc.is_root and not en_only and route else ''
     return f"""<!doctype html>
 <html lang="{lang}"{dir_attr} data-page="{page}"{root_attr}>
 {head(loc, locales, t, page, title, description, ld, extra_head, en_only)}
@@ -521,6 +529,96 @@ def english_page(slug, loc, locales, t):
     return document(loc, locales, t, slug, title, pg["description"], ld, body, extra_head=style, en_only=True)
 
 
+TRAP_T = {}          # site language code -> trap_pages strings, for the languages that have them
+TRAP_ENTRIES = []
+TRAP_DAYS = []
+
+
+def calm_page(e, loc, locales, t, tt):
+    page = trap_pages.page_path(e)
+    title = f"{trap_pages.calm_title(e, tt, loc.code)} | Undirect"
+    if e.get("next_alert"):
+        e = {**e, "next_alert": {**e["next_alert"], "href": loc.href(f"what-is/{e['next_alert']['slug']}/")}}
+    price = f"${PRICE[0]}" if PRICE[0] and PRICE[1] == "USD" else None
+    body = trap_pages.calm_body(e, tt, loc.code, badge_html(loc, t["cta_get"], "what-is"), {"log": "/log/"}, price)
+    ld = trap_pages.calm_ld(e, tt, loc.url(page), loc.code, person())
+    ld["@graph"].append(breadcrumb(loc, t, page, trap_pages.calm_title(e, tt, loc.code)))
+    return document(loc, locales, t, page, title, trap_pages.calm_description(e, tt), ld, body,
+                    extra_head=trap_pages.CALM_CSS, route=len(locales) == len(locales_by_code))
+
+
+def calm_index(loc, locales, t, tt):
+    page = "what-is/"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "name": tt["index_h1"], "description": tt["index_sub"], "url": loc.url(page), "inLanguage": loc.code},
+        breadcrumb(loc, t, page, tt["index_h1"])]}
+    return document(loc, locales, t, page, tt["index_title"], tt["index_description"], ld,
+                    trap_pages.index_body(TRAP_ENTRIES, tt, loc.href), extra_head=trap_pages.CALM_CSS,
+                    route=len(locales) == len(locales_by_code))
+
+
+def tap_test_page(loc, locales, t, tt):
+    page = "tap-test/"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebApplication", "name": tt["tap_h1"], "description": tt["tap_description"], "url": loc.url(page),
+         "applicationCategory": "UtilitiesApplication", "operatingSystem": "iOS, iPadOS, macOS",
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": person(), "inLanguage": "en"},
+        breadcrumb(loc, t, page, tt["tap_h1"])]}
+    body = trap_pages.tap_test_body(tt, standin_host="taptest-t1.pages.dev (each trap has a site of its own)")
+    return document(loc, locales, t, page, tt["tap_title"], tt["tap_description"], ld, body,
+                    extra_head=trap_pages.TAP_CSS, en_only=True)
+
+
+def log_page(loc, locales, t, tt):
+    page = "log/"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Dataset", "name": tt["log_h1"], "description": tt["log_description"], "url": loc.url(page),
+         "creator": person(), "license": "https://creativecommons.org/licenses/by/4.0/",
+         "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{BASE}/log/log.json"},
+                          {"@type": "DataDownload", "encodingFormat": "application/rss+xml", "contentUrl": f"{BASE}/log/feed.xml"}]},
+        breadcrumb(loc, t, page, tt["log_h1"])]}
+    if TRAP_DAYS:
+        ld["@graph"][0]["temporalCoverage"] = f"{TRAP_DAYS[0]['date']}/{TRAP_DAYS[-1]['date']}"
+    by_host = {e["host"]: e for e in TRAP_ENTRIES if e["type"] == "address"}
+    by_words = {e["words"]: e for e in TRAP_ENTRIES if e["type"] == "alert"}
+    def calm_href(key):
+        e = by_words.get(key) or by_host.get(key)
+        return loc.href(trap_pages.page_path(e)) if e else None
+    feed = '<link rel="alternate" type="application/rss+xml" title="Daily redirect log" href="/log/feed.xml">\n'
+    return document(loc, locales, t, page, tt["log_title"], tt["log_description"], ld, trap_pages.log_body(TRAP_DAYS, tt, calm_href),
+                    extra_head=feed + trap_pages.LOG_CSS, en_only=True)
+
+
+def write_trap_pages(out, locales, all_t):
+    """The Tap Test, the log with its feed and data, and the calm pages in every language that has their words."""
+    root = locales_by_code[ROOT_CODE]
+    tt_root = {**TRAP_T[ROOT_CODE], **trap_pages.EN}
+    n = 0
+    for rel, html_ in (("tap-test/index.html", tap_test_page(root, locales, all_t[ROOT_CODE], tt_root)),
+                       ("log/index.html", log_page(root, locales, all_t[ROOT_CODE], tt_root))):
+        (out / rel).parent.mkdir(parents=True, exist_ok=True)
+        (out / rel).write_text(html_, encoding="utf-8")
+        n += 1
+    (out / "log" / "feed.xml").write_text(trap_pages.feed(TRAP_DAYS, tt_root, tt_root, BASE), encoding="utf-8")
+    # The trap pages' words, from the same file as the front page's.
+    words = {k: v for k, v in trap_pages.EN.items() if k.startswith("tap_")}
+    (out / "demo" / "tap" / "words.js").write_text("// Written by web/_generator/generate.py from trap_strings/en-only.json.\nwindow.TAP_WORDS = "
+                                                   + json.dumps(words, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+    (out / "log" / "log.json").write_text(json.dumps(TRAP_DAYS, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    calm = [l for l in locales if l.code in TRAP_T]
+    for l in calm:
+        base = out / l.path if l.path else out
+        (base / "what-is").mkdir(parents=True, exist_ok=True)
+        (base / "what-is" / "index.html").write_text(calm_index(l, calm, all_t[l.code], TRAP_T[l.code]), encoding="utf-8")
+        n += 1
+        for e in TRAP_ENTRIES:
+            dest = base / trap_pages.page_path(e) / "index.html"
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(calm_page(e, l, calm, all_t[l.code], TRAP_T[l.code]), encoding="utf-8")
+            n += 1
+    return n
+
+
 def submit_indexnow(out):
     """Tell IndexNow about every sitemap URL. Prints the HTTP status and never raises."""
     urls = re.findall(r"<loc>([^<]+)</loc>", (out / "sitemap.xml").read_text(encoding="utf-8"))
@@ -604,6 +702,19 @@ def sitemap(locales):
             out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{locales_by_code[ROOT_CODE].url(page)}"/>')
             out.append("</url>")
     out.append(f"<url><loc>{BASE}/demo/</loc><lastmod>{today}</lastmod></url>")
+    calm = [l for l in locales if l.code in TRAP_T]
+    for page in ["what-is/"] + [trap_pages.page_path(e) for e in TRAP_ENTRIES]:
+        for l in calm:
+            out.append(f"<url><loc>{l.url(page)}</loc><lastmod>{today}</lastmod>")
+            for a in calm:
+                out.append(f'<xhtml:link rel="alternate" hreflang="{a.hreflang}" href="{a.url(page)}"/>')
+            out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{locales_by_code[ROOT_CODE].url(page)}"/>')
+            out.append("</url>")
+    for slug in ("tap-test/", "log/") if TRAP_T else ():
+        out.append(f"<url><loc>{BASE}/{slug}</loc><lastmod>{today}</lastmod>")
+        out.append(f'<xhtml:link rel="alternate" hreflang="en" href="{BASE}/{slug}"/>')
+        out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/{slug}"/>')
+        out.append("</url>")
     for slug in en_pages.SLUGS:
         out.append(f"<url><loc>{BASE}/{slug}</loc><lastmod>{today}</lastmod>")
         out.append(f'<xhtml:link rel="alternate" hreflang="en" href="{BASE}/{slug}"/>')
@@ -663,6 +774,20 @@ def main():
             if k in ("p6", "s_contact") and "{email}" not in v:
                 problems.append(f"{l.code}.{k}: no {{email}}")
         all_t[l.code] = t
+    trap_keys = set(trap_pages.load_strings(ROOT_CODE) or {})
+    for l in locales:
+        tt = trap_pages.load_strings(l.code)
+        if tt is None:
+            continue
+        miss, extra = trap_keys - set(tt), set(tt) - trap_keys
+        if miss or extra:
+            problems.append(f"trap_strings/{l.code}: missing {sorted(miss)} extra {sorted(extra)}")
+        for k, v in tt.items():
+            if "—" in v or "–" in v or "·" in v:
+                problems.append(f"trap_strings/{l.code}.{k}: em dash, en dash or middot")
+        TRAP_T[l.code] = tt
+    TRAP_DAYS.extend(trap_pages.days())
+    TRAP_ENTRIES.extend(trap_pages.entries())
     if problems:
         print("\n".join(problems))
         sys.exit(1)
@@ -694,6 +819,8 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(english_page(slug, root, locales, all_t[ROOT_CODE]), encoding="utf-8")
         n += 1
+    if TRAP_T:
+        n += write_trap_pages(out, locales, all_t)
     (out / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     (out / "img" / "badges").mkdir(parents=True, exist_ok=True)
     for code in sorted(set(BADGES.values())):

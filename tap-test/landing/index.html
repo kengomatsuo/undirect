@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tap Test stand-in page</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; display: grid; place-items: center; padding: 24px; font: 17px/1.5 -apple-system, system-ui, sans-serif; background: #fff; color: #141416; }
+  main { max-width: 460px; }
+  .tag { font-size: 14px; font-weight: 650; color: #6a6a72; margin-bottom: 8px; }
+  h1 { font-size: 30px; line-height: 1.12; letter-spacing: -.02em; margin-bottom: 12px; }
+  p { color: #4a4a52; margin-bottom: 12px; }
+  a.back { display: inline-block; margin-top: 8px; background: #141416; color: #fff; padding: 12px 20px; border-radius: 10px; text-decoration: none; font-weight: 700; }
+</style>
+</head>
+<body>
+<main id="m">
+  <p class="tag" id="tag">Stand-in page</p>
+  <h1 id="h"></h1>
+    <p id="p"></p>
+  <p id="p2"></p>
+  <a class="back" id="back" href="https://undirect.matsuokengo.com/tap-test/">Back to the Tap Test</a>
+</main>
+<script src="words.js"></script>
+<script>
+(() => {
+  const q = new URLSearchParams(location.search);
+  const run = q.get("s") || "", key = q.get("k") || "";
+  const o = q.get("o") || "";
+  const home = /^(https:\/\/undirect\.matsuokengo\.com|http:\/\/(127\.0\.0\.1|localhost|[a-z0-9-]+\.localhost)(:\d+)?)$/.test(o) ? o : "https://undirect.matsuokengo.com";
+  const W = window.LANDING_WORDS;
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const valid = /^[a-z0-9]{8,32}$/.test(run) && /^(t[1-8]|c[12])$/.test(key);
+  if (valid) {
+    // The recorder keeps the key, the time and the run code, and nothing else.
+    const url = `https://tap-record.kennethfang1000.workers.dev/hit?s=${run}&k=${key}`;
+    fetch(url, { mode: "no-cors", keepalive: true, cache: "no-store" }).catch(() => { new Image().src = url; });
+  }
+  const set = (id, text) => { document.getElementById(id).textContent = text; };
+  const back = document.getElementById("back");
+  const page = (n) => `${home}/demo/tap/${n}/?back`;
+  if (!valid) {
+    document.title = W.standin_direct_title;
+    set("tag", ""); set("h", W.standin_direct_h1);
+    document.getElementById("p").innerHTML = esc(W.standin_direct_body).replace(/&lt;test&gt;(.*?)&lt;\/test&gt;/, `<a href="${home}/tap-test/">$1</a>`);
+    back.remove();
+    return;
+  }
+  if (key.startsWith("t")) {
+    const n = key.slice(1);
+    document.title = W.standin_trap_title.replace("{n}", n);
+    set("tag", W.standin_trap_which.replace("{n}", n).replace("{trap_name}", W[`tap_trap${n}_name`]));
+    set("h", W.standin_trap_h1);
+    set("p", `${W.standin_trap_body} ${W.standin_trap_stored}`);
+    // Traps 1, 2 and 7 open a new tab; the others moved the reader's own tab.
+    if (["1", "2", "7"].includes(n)) set("p2", W.standin_trap_close);
+    back.textContent = W.standin_trap_back;
+    back.href = page(n);
+  } else if (key === "c1") {
+    document.getElementById("m").className = "ok";
+    document.title = W.standin_signin_title;
+    set("tag", W.tap_control1_name); set("h", W.standin_signin_h1); set("p", W.standin_signin_body);
+    back.textContent = W.standin_signin_close;
+    back.href = page(9);
+    back.addEventListener("click", (e) => { if (window.opener) { e.preventDefault(); window.close(); } });
+  } else {
+    document.getElementById("m").className = "ok";
+    document.title = W.standin_link_title;
+    set("tag", W.tap_control2_name); set("h", W.standin_link_h1); set("p", W.standin_link_body);
+    back.textContent = W.standin_link_back;
+    back.href = page(10);
+  }
+})();
+</script>
+</body>
+</html>

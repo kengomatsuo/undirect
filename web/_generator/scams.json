@@ -1,0 +1,15 @@
+[
+ {"type": "address", "host": "budgetezy.org", "entry": "https://budgetezy.org/4/809069fa06f61a0a1be67d700d057ebe", "seen": [{"date": "2026-11-23", "kind": "film", "trick": "tap_new_tab", "next": ["safevpnzone.com"]}, {"date": "2026-11-23", "kind": "film", "trick": "back", "next": ["safevpnzone.com", "tripih.com", "lucky77-official.info", "1xlite-2199.com"]}], "fills_back": true},
+ {"type": "address", "host": "safevpnzone.com", "seen": [{"date": "2026-11-23", "kind": "film", "trick": "tap_new_tab", "next": []}]},
+ {"type": "address", "host": "tripih.com", "seen": [{"date": "2026-11-23", "kind": "film", "trick": "back", "next": ["hai8g.com"]}]},
+ {"type": "address", "host": "lucky77-official.info", "seen": [{"date": "2026-11-23", "kind": "film", "trick": "back", "next": []}]},
+ {"type": "address", "host": "1xlite-2199.com", "seen": [{"date": "2026-11-23", "kind": "film", "trick": "back", "next": []}]},
+ {"type": "address", "host": "bold-consequence.com", "seen": [{"date": "2026-11-23", "kind": "film", "trick": "back", "next": []}]},
+ {"type": "address", "host": "hai8g.com", "seen": [{"date": "2026-11-23", "kind": "film", "trick": "back", "next": []}], "fills_back": true},
+ {"type": "address", "host": "1osb.com", "entry": "https://1osb.com/smart.php?link=12072213", "seen": [{"date": "2026-11-23", "kind": "film", "trick": "tab_under", "next": []}], "fills_back": true},
+ {"type": "address", "host": "honestraptor.com", "seen": [{"date": "2026-11-23", "kind": "film", "trick": "tab_under", "next": ["1osb.com"]}]},
+ {"type": "address", "host": "cinaa33.site", "seen": [{"date": "2026-11-23", "kind": "comic", "trick": "tap_same_tab", "next": []}]},
+ {"type": "address", "host": "damanworld.asia", "seen": [{"date": "2026-11-23", "kind": "app download", "trick": "tap_same_tab", "next": []}]},
+ {"type": "address", "host": "displayendpointstarring.com", "seen": [{"date": "2026-11-23", "kind": "comic", "trick": "tap_new_tab", "next": []}]},
+ {"type": "address", "host": "junimedclk.com", "seen": [{"date": "2026-11-23", "kind": "file host", "trick": "tap_same_tab", "next": []}]}
+]

@@ -1,0 +1,13 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "tap-record",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-29",
+  // The Tap Test polls this address; it must be public.
+  "workers_dev": true,
+  "preview_urls": false,
+  // One object per test run, named by the run's random id.
+  "durable_objects": { "bindings": [{ "name": "RUN", "class_name": "Run" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Run"] }],
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": true } }
+}
