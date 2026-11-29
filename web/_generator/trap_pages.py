@@ -348,7 +348,7 @@ CALM_CSS = ("<style>.page-head .calm{color:var(--ink);font-size:19px;margin-top:
             "border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}table.facts th{width:38%;font-weight:600}"
             "table.facts code{overflow-wrap:anywhere}.prose ol{padding-inline-start:22px;margin-top:12px;color:var(--muted)}"
             ".prose h3{font-size:18px;line-height:1.3;margin:18px 0 6px}.prose .note,.prose .byline{font-size:15px;margin-top:12px}"
-            ".prose p{font-size:18px}.scam-list{list-style:none;padding:0}.scam-list li{padding:10px 0;border-bottom:1px solid var(--line)}"
+            ".prose p{font-size:18px}.prose .scam-list{list-style:none;padding:0}.scam-list li{padding:10px 0;border-bottom:1px solid var(--line)}"
             ".scam-list .when{color:var(--muted);font-size:14px}h1{overflow-wrap:anywhere}</style>\n")
 
 
