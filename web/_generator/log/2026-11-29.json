@@ -13,24 +13,10 @@
  "rows": [
   {
    "kind": "news",
-   "trick": "no_tap",
-   "host": null,
-   "sister": true,
-   "next": [
-    "www.dailymail.com"
-   ],
-   "words": null,
-   "taps": 1
-  },
-  {
-   "kind": "news",
    "trick": "back",
    "host": null,
    "sister": true,
-   "next": [
-    "www.dailymail.com",
-    "cis.infox.sg"
-   ],
+   "next": [],
    "words": null,
    "taps": 2
   }

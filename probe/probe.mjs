@@ -120,7 +120,10 @@ async function probeSite(browser, site) {
   const add = async (trick, url, chain, p, dl) => {
     const d = destination(source, url);
     if (!d) return;
-    const next = [...new Set(chain.map(hostOf).filter((h) => h && h !== d.host && !sameSite(h, source)))];
+    // The publisher's own other domain with no tap is its own country or mirror redirect, not a trap.
+    if (d.sister && trick === "no_tap") return;
+    // Nothing after it may name the publisher either.
+    const next = [...new Set(chain.map(hostOf).filter((h) => h && h !== d.host && !sameSite(h, source) && !destination(source, "https://" + h)?.sister))];
     rows.push({ kind: site.kind, trick, ...d, next: next.slice(0, 4), words: p ? await words(p, dl || []) : null });
   };
 
