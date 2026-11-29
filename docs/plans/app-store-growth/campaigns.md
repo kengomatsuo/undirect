@@ -21,6 +21,8 @@ Live 2026-11-20 (curl): undirect.matsuokengo.com/site.js and cutling.matsuokengo
 |---|---|---|---|---|
 | undirect.matsuokengo.com, every page's button | Undirect | `ct=web-<page>`, `mt=8` (curl) | Yes | Plus source pass-on (above) |
 | undirect.matsuokengo.com Smart App Banner | Undirect | `affiliate-data=pt=127609326&ct=web-banner` | Yes | none |
+| undirect.matsuokengo.com/game/ (Tap Trap), Get Undirect button | Undirect | `ct=web-game`, `mt=8`; the visit's source replaces it (read from store-source.js's session value) | Yes | none |
+| Tap Trap shared links (`/game/?ref=game-share#beat=D-S`) | Undirect | store-source turns `ref=game-share` into `ct=game-share` | Yes | none |
 | undirect llms.txt | Undirect | `ct=llms` | Yes | none |
 | cutling.matsuokengo.com buttons | Cutling | `ct=web-home`, `web-download`, `web-download-mac`, `web-mac`, `web-compare`, `web-schema` (curl) | Yes | Plus source pass-on |
 | cutling llms.txt | Cutling | `ct=llms` (iOS and Mac) | Yes | none |

@@ -1,0 +1,11 @@
+/* Contact-sheet scaffolding only; nothing here is part of the design. */
+body { margin: 0; background: #e9e7e3; font: 14px/1.4 system-ui, sans-serif; color: #141416; }
+.grid { display: grid; grid-template-columns: repeat(4, max-content); gap: 28px 24px; padding: 24px; }
+.frame { margin: 0; }
+.frame > div, .frame > canvas { box-shadow: 0 2px 10px rgb(0 0 0 / 18%); }
+.frame figcaption { margin-top: 8px; max-width: 390px; }
+.frame figcaption b { display: block; }
+.frame figcaption span { color: #5a5a62; font-size: 12px; }
+.tablet { display: grid; place-items: center; }
+.plots { display: grid; grid-template-columns: repeat(2, max-content); gap: 24px; padding: 24px; }
+#card, #og { display: block; }

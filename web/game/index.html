@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tap Trap: a one-minute game by Undirect</title>
+<meta name="description" content="Eight web pages in one minute, and every one of them wants your tap. See how many tricks you dodge, then send your receipt to a friend.">
+<link rel="canonical" href="https://undirect.matsuokengo.com/game/">
+<link rel="alternate" hreflang="en" href="https://undirect.matsuokengo.com/game/">
+<link rel="alternate" hreflang="x-default" href="https://undirect.matsuokengo.com/game/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b0d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Undirect">
+<meta property="og:title" content="Tap Trap">
+<meta property="og:description" content="Eight web pages in one minute, and every one of them wants your tap. How many tricks can you dodge?">
+<meta property="og:url" content="https://undirect.matsuokengo.com/game/">
+<meta property="og:image" content="https://undirect.matsuokengo.com/game/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tap Trap. A one-minute game by Undirect. Which × is real?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tap Trap">
+<meta name="twitter:description" content="Eight web pages in one minute, and every one of them wants your tap. How many tricks can you dodge?">
+<meta name="twitter:image" content="https://undirect.matsuokengo.com/game/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="modulepreload" href="/game/draw.js">
+<link rel="preload" href="/game/spec.json" as="fetch" crossorigin>
+<style>
+html, body { margin: 0; height: 100%; background: #0b0b0d; color: #f4f4f6; overflow: hidden; overscroll-behavior: none; }
+body { position: fixed; inset: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-text-size-adjust: 100%; }
+#app { position: absolute; left: 0; right: 0; margin: 0 auto; max-width: 430px; top: env(safe-area-inset-top); bottom: env(safe-area-inset-bottom);
+  overflow: hidden; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+@media (min-width: 431px) {
+  #app { width: 430px; height: min(757px, calc(100% - 32px)); top: 0; bottom: 0; margin: auto; border: 1px solid #26262c; border-radius: 28px; }
+}
+#app button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; }
+#app a { color: inherit; cursor: pointer; }
+#app button:focus-visible, #app a:focus-visible { outline: 3px solid #1d6fe8; outline-offset: 2px; }
+h1.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+noscript p { padding: 40px 32px; font: 600 17px/1.4 system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<h1 class="vh">Tap Trap: a one-minute game by Undirect</h1>
+<main id="app" aria-live="off"></main>
+<noscript><p>Tap Trap needs JavaScript. Every trick in it is pretend, so it is safe to switch on.</p></noscript>
+<script src="/site.js" defer></script>
+<script type="module" src="/game/game.js"></script>
+</body>
+</html>

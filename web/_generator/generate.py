@@ -291,6 +291,10 @@ DIRECTORY_STRIP = ('<div class="listed-on"><p class="listed-on-label">Listed on<
           '</div></div>')
 
 
+# Tap Trap, the one-minute game at /game/ (static, English only; web/game/).
+GAME_LINK = "Tap Trap, a one-minute game"
+
+
 def footer(loc, t, en_links=False, badges=False):
     more = "".join(f'<li><a href="/{s}" hreflang="en" lang="en">{en_pages.LABEL[s]}</a></li>\n' for s in en_pages.SLUGS) if en_links else ""
     tt = TRAP_T.get(loc.code)
@@ -299,6 +303,8 @@ def footer(loc, t, en_links=False, badges=False):
     if en_links and tt:
         more += (f'<li><a href="/tap-test/" hreflang="en" lang="en">{esc(trap_pages.EN["tap_link"])}</a></li>\n'
                  f'<li><a href="/log/" hreflang="en" lang="en">{esc(trap_pages.EN["log_link"])}</a></li>\n')
+    if en_links:
+        more += f'<li><a href="/game/" hreflang="en" lang="en">{esc(GAME_LINK)}</a></li>\n'
 
     return lazy(f"""<footer class="site-footer">
 <ul class="footer-links">
@@ -725,6 +731,7 @@ def sitemap(locales):
             out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{locales_by_code[ROOT_CODE].url(page)}"/>')
             out.append("</url>")
     out.append(f"<url><loc>{BASE}/demo/</loc><lastmod>{today}</lastmod></url>")
+    out.append(f"<url><loc>{BASE}/game/</loc><lastmod>{today}</lastmod></url>")
     out.append(f"<url><loc>{BASE}/parents/</loc><lastmod>{today}</lastmod></url>")
     calm = [l for l in locales if l.code in TRAP_T]
     for page in ["what-is/"] + [trap_pages.page_path(e) for e in TRAP_ENTRIES]:
