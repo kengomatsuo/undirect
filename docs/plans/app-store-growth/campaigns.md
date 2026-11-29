@@ -25,6 +25,7 @@ Live 2026-11-20 (curl): undirect.matsuokengo.com/site.js and cutling.matsuokengo
 | Tap Trap shared links (`/game/?ref=game-share#beat=D-S`) | Undirect | store-source turns `ref=game-share` into `ct=game-share` | Yes | none |
 | undirect llms.txt | Undirect | `ct=llms` | Yes | none |
 | cutling.matsuokengo.com buttons | Cutling | `ct=web-home`, `web-download`, `web-download-mac`, `web-mac`, `web-compare`, `web-schema` (curl) | Yes | Plus source pass-on |
+| cutling.matsuokengo.com search pages (ASG279): /en-us/back-up-iphone-text-replacements/, /ja/mercari-teikeibun/, /en-us/android-to-iphone-clipboard/ | Cutling | `ct=web-textrep-backup`, `web-ja-mercari`, `web-android-switch`, `mt=8` (curl 2026-11-29) | Yes | Plus source pass-on |
 | cutling llms.txt | Cutling | `ct=llms` (iOS and Mac) | Yes | none |
 | matsuokengo.com (portfolio) | both | was plain `apps.apple.com/app/id...` and storefront links | No | **Fixed**: `ct=matsuokengo` (kengomatsuo 626699d) |
 | GitHub README, Cutling | Cutling | was plain `apps.apple.com/app/cutling/id...` | No | **Fixed**: `ct=github-readme` |
