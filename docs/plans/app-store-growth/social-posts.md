@@ -551,3 +551,16 @@ From Dec 6 on, YouTube Shorts and Instagram/Facebook Reels are scheduled by Monh
 ### Review 2026-11-30 10:18 WIB (films-daily-review)
 
 Read back this turn: YouTube Studio scheduled Shorts Nov 30-Dec 6, one a day (id Nov 30-Dec 3, ja Dec 4-6); TikTok Studio scheduled Nov 30-Dec 6, one a day (ja/id alternating); Business Suite Planner Facebook Reels Nov 30-Dec 7 and Instagram Dec 2-5; Instagram Nov 30, Dec 1, Dec 6 run from HQ (film_plan), and Nov 30 tap-get ja published at 10:17 WIB: https://www.instagram.com/reel/DgWSXQfpRQx/. No English on TikTok or Reels this week: every English cut in HQ's library has already run on all four platforms, so the no-repeat rule leaves none until new cuts are synced. YouTube Dec 7 on is empty until then.
+
+## MacPip's chart of all 888 Mac apps (ASG300), posted 2026-11-30 18:38-18:50 WIB on the owner's "Now"
+
+| Platform | What | URL |
+|---|---|---|
+| X | Quote of @JustinasRoland0's chart post, picture x-quote-1200x675.png | https://x.com/monholtco/status/2127366732461613489 |
+| X | Own reply with the App Store link (ct=x-macpip888) | https://x.com/monholtco/status/2127366904864227478 |
+| Threads | Tech Threads, 3 slides, 1/2 | https://www.threads.com/@monholtco/post/DgXUcdYmB4Y |
+| Threads | 2/2, App Store link (ct=th-macpip888) | https://www.threads.com/@monholtco/post/DgXUdT4mLNx |
+| Instagram + Facebook Page | 3-slide carousel from Meta Business Suite (FB post id 122114519643530914) | https://www.instagram.com/monholtco/p/DgXUpoWHVCK/ |
+| TikTok | Photo post, 3 photos, Your brand | https://www.tiktok.com/@monholt/photo/7713928900685942037 |
+
+Text and pictures: social/macpip-888/posts.md.
