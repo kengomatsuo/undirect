@@ -1,0 +1,544 @@
+{
+ "about": "ASG300. Every value the seven pictures show. build.py draws from this file only. Chart px are positions in chart.jpg (3277 x 4096, MacPip's chart, read from Justinas Rolando's post of 2026-11-30); frame px are positions in the finished picture.",
+ "chart": {
+  "file": "chart.jpg",
+  "w": 3277,
+  "h": 4096,
+  "bg": "rgb(250,246,235)",
+  "cutling": [
+   1852,
+   772
+  ],
+  "icon_px": 51,
+  "logo": [
+   2640,
+   90,
+   3270,
+   220
+  ],
+  "keep": {
+   "title": [
+    80,
+    90,
+    2400,
+    440
+   ],
+   "logo": [
+    2640,
+    90,
+    3270,
+    220
+   ],
+   "wpf": [
+    2630,
+    535,
+    3200,
+    690
+   ],
+   "votes": [
+    1655,
+    535,
+    1945,
+    612
+   ],
+   "fal": [
+    95,
+    535,
+    600,
+    690
+   ],
+   "free": [
+    755,
+    2215,
+    995,
+    2315
+   ],
+   "payonce": [
+    2040,
+    2215,
+    2380,
+    2315
+   ],
+   "sub": [
+    2775,
+    2215,
+    3185,
+    2315
+   ],
+   "novotes": [
+    1655,
+    2285,
+    1960,
+    2345
+   ],
+   "fhg": [
+    95,
+    3830,
+    660,
+    3990
+   ],
+   "hgwb": [
+    2320,
+    3830,
+    3200,
+    3990
+   ]
+  }
+ },
+ "ink": "#141414",
+ "font": "instrument-sans-latin.woff2",
+ "icon": "cutling-icon.png",
+ "images": [
+  {
+   "file": "x-quote-1200x675.png",
+   "w": 1200,
+   "h": 675,
+   "view": {
+    "x0": 1600,
+    "y0": 480,
+    "span": 1650
+   },
+   "fade": 0.5,
+   "keep": [
+    "wpf",
+    "votes"
+   ],
+   "hero": {
+    "size": 128
+   },
+   "tag": {
+    "dx": 142,
+    "dy": 72,
+    "rot": -5,
+    "lines": [
+     {
+      "t": "Cutling",
+      "px": 64,
+      "weight": 600
+     }
+    ],
+    "cord": {
+     "from": [
+      0.3,
+      0.36
+     ],
+     "c1": [
+      10,
+      46
+     ],
+     "c2": [
+      -58,
+      30
+     ],
+     "w": 3,
+     "spread": 6
+    }
+   },
+   "credit": {
+    "text": "Chart by Justinas Rolando",
+    "px": 21,
+    "logo_h": 30,
+    "right": 28,
+    "bottom": 24
+   }
+  },
+  {
+   "file": "instagram-1-1080x1350.png",
+   "w": 1080,
+   "h": 1350,
+   "view": {
+    "x0": -74,
+    "y0": -92,
+    "span": 3425
+   },
+   "fade": 0.42,
+   "keep": [
+    "title",
+    "logo",
+    "wpf",
+    "votes",
+    "fal",
+    "free",
+    "payonce",
+    "sub",
+    "novotes",
+    "fhg",
+    "hgwb"
+   ],
+   "hero": {
+    "size": 76
+   },
+   "tag": {
+    "dx": 88,
+    "dy": 46,
+    "rot": -5,
+    "lines": [
+     {
+      "t": "mine",
+      "px": 46,
+      "weight": 600
+     }
+    ],
+    "cord": {
+     "from": [
+      0.3,
+      0.36
+     ],
+     "c1": [
+      6,
+      30
+     ],
+     "c2": [
+      -36,
+      20
+     ],
+     "w": 2.4,
+     "spread": 4
+    }
+   },
+   "byline": {
+    "text": "Chart by Justinas Rolando",
+    "px": 19,
+    "chart_right": 3168,
+    "chart_top": 236
+   }
+  },
+  {
+   "file": "instagram-2-1080x1350.png",
+   "w": 1080,
+   "h": 1350,
+   "view": {
+    "x0": 1540,
+    "y0": 480,
+    "span": 1737
+   },
+   "fade": 0.5,
+   "keep": [
+    "wpf",
+    "votes",
+    "payonce",
+    "sub",
+    "novotes"
+   ],
+   "hero": {
+    "size": 124
+   },
+   "tag": {
+    "dx": 138,
+    "dy": 70,
+    "rot": -5,
+    "lines": [
+     {
+      "t": "Cutling",
+      "px": 62,
+      "weight": 600
+     }
+    ],
+    "cord": {
+     "from": [
+      0.3,
+      0.36
+     ],
+     "c1": [
+      10,
+      46
+     ],
+     "c2": [
+      -58,
+      30
+     ],
+     "w": 3,
+     "spread": 6
+    }
+   },
+   "credit": {
+    "text": "Chart by Justinas Rolando",
+    "px": 21,
+    "logo_h": 30,
+    "right": 54,
+    "bottom": 40
+   }
+  },
+  {
+   "file": "instagram-3-1080x1350.png",
+   "w": 1080,
+   "h": 1350,
+   "view": {
+    "x0": 1603,
+    "y0": 452,
+    "span": 640
+   },
+   "fade": 0.56,
+   "blur": 1.2,
+   "keep": [
+    "votes"
+   ],
+   "hero": {
+    "size": 340
+   },
+   "tag": {
+    "dx": -95,
+    "dy": 300,
+    "rot": -4,
+    "pad": 1.25,
+    "lines": [
+     {
+      "t": "Cutling",
+      "px": 118,
+      "weight": 600
+     },
+     {
+      "t": "Clipboard for the text you reuse",
+      "px": 37,
+      "weight": 500,
+      "alpha": 0.86,
+      "gap": 16
+     },
+     {
+      "t": "Mac, iPhone and iPad",
+      "px": 37,
+      "weight": 500,
+      "alpha": 0.6,
+      "gap": 6
+     }
+    ],
+    "cord": {
+     "from": [
+      -0.24,
+      0.4
+     ],
+     "c1": [
+      -6,
+      70
+     ],
+     "c2": [
+      8,
+      -74
+     ],
+     "w": 4.5,
+     "spread": 9
+    }
+   },
+   "stat": {
+    "text": "No. 44 of 888 by votes",
+    "px": 34,
+    "left": 54,
+    "bottom": 40
+   },
+   "credit": {
+    "text": "Chart by Justinas Rolando",
+    "px": 21,
+    "logo_h": 30,
+    "right": 54,
+    "bottom": 40
+   }
+  },
+  {
+   "file": "tiktok-1-1080x1920.png",
+   "w": 1080,
+   "h": 1920,
+   "view": {
+    "x0": 0,
+    "y0": -820,
+    "span": 3277
+   },
+   "fade": 0.42,
+   "keep": [
+    "title",
+    "logo",
+    "wpf",
+    "votes",
+    "fal",
+    "free",
+    "payonce",
+    "sub",
+    "novotes",
+    "fhg",
+    "hgwb"
+   ],
+   "hero": {
+    "size": 84
+   },
+   "tag": {
+    "dx": 96,
+    "dy": 50,
+    "rot": -5,
+    "lines": [
+     {
+      "t": "mine",
+      "px": 52,
+      "weight": 600
+     }
+    ],
+    "cord": {
+     "from": [
+      0.3,
+      0.36
+     ],
+     "c1": [
+      6,
+      30
+     ],
+     "c2": [
+      -36,
+      20
+     ],
+     "w": 2.4,
+     "spread": 4
+    }
+   },
+   "byline": {
+    "text": "Chart by Justinas Rolando",
+    "px": 20,
+    "chart_right": 3168,
+    "chart_top": 236
+   }
+  },
+  {
+   "file": "tiktok-2-1080x1920.png",
+   "w": 1080,
+   "h": 1920,
+   "view": {
+    "x0": 1560,
+    "y0": 20,
+    "span": 1700
+   },
+   "fade": 0.5,
+   "keep": [
+    "wpf",
+    "votes",
+    "payonce",
+    "sub",
+    "novotes"
+   ],
+   "mask": [
+    [
+     0,
+     0,
+     3277,
+     470
+    ]
+   ],
+   "hero": {
+    "size": 128
+   },
+   "tag": {
+    "dx": 142,
+    "dy": 72,
+    "rot": -5,
+    "lines": [
+     {
+      "t": "Cutling",
+      "px": 64,
+      "weight": 600
+     }
+    ],
+    "cord": {
+     "from": [
+      0.3,
+      0.36
+     ],
+     "c1": [
+      10,
+      46
+     ],
+     "c2": [
+      -58,
+      30
+     ],
+     "w": 3,
+     "spread": 6
+    }
+   },
+   "credit": {
+    "text": "Chart by Justinas Rolando",
+    "px": 21,
+    "logo_h": 30,
+    "left": 60,
+    "top": 246
+   }
+  },
+  {
+   "file": "tiktok-3-1080x1920.png",
+   "w": 1080,
+   "h": 1920,
+   "view": {
+    "x0": 1545,
+    "y0": 372,
+    "span": 771
+   },
+   "fade": 0.56,
+   "blur": 1.2,
+   "keep": [
+    "votes"
+   ],
+   "mask": [
+    [
+     0,
+     0,
+     3277,
+     470
+    ]
+   ],
+   "hero": {
+    "size": 280
+   },
+   "tag": {
+    "dx": -140,
+    "dy": 262,
+    "rot": -4,
+    "pad": 1.2,
+    "cord": {
+     "from": [
+      -0.36,
+      0.4
+     ],
+     "c1": [
+      -4,
+      60
+     ],
+     "c2": [
+      6,
+      -64
+     ],
+     "w": 4,
+     "spread": 8
+    },
+    "lines": [
+     {
+      "t": "Cutling",
+      "px": 96,
+      "weight": 600
+     },
+     {
+      "t": "Clipboard for the text you reuse",
+      "px": 30,
+      "weight": 500,
+      "alpha": 0.86,
+      "gap": 14
+     },
+     {
+      "t": "Mac, iPhone and iPad",
+      "px": 30,
+      "weight": 500,
+      "alpha": 0.6,
+      "gap": 6
+     }
+    ]
+   },
+   "stat": {
+    "text": "No. 44 of 888 by votes",
+    "px": 32,
+    "left": 240,
+    "top": 1070
+   },
+   "credit": {
+    "text": "Chart by Justinas Rolando",
+    "px": 21,
+    "logo_h": 30,
+    "left": 240,
+    "top": 1152
+   }
+  }
+ ]
+}
