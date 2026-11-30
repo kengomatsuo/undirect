@@ -10,9 +10,11 @@
   "preview_urls": false,
   // Browser Run: the probe drives Chrome with an iPhone's screen and user agent.
   "browser": { "binding": "BROWSER" },
+  // The cron calls this Worker's own /run through a service binding (a fetch to its own workers.dev address is refused).
+  "services": [{ "binding": "SELF", "service": "tap-log" }],
   "d1_databases": [{ "binding": "DB", "database_name": "tap-log", "database_id": "5f92e7c4-798b-4181-98c5-5359de3e3cb6" }],
-  // 02:23 UTC every day, the time /log/ names.
-  "triggers": { "crons": ["23 2 * * *"] },
+  // 02:23 UTC every day, the time /log/ names, and a second try at 02:53.
+  "triggers": { "crons": ["23 2 * * *", "53 2 * * *"] },
   // Playwright's protocol work across 21 sites takes far more than the default 30 s of CPU (error 1102 on Free).
   "limits": { "cpu_ms": 300000 },
   "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": true } }

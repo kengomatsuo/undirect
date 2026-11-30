@@ -13,6 +13,7 @@ interface Env {
   DB: D1Database;
   PROBE_SITES: string;
   RUN_KEY?: string;
+  SELF: Fetcher;
 }
 
 type Row = { kind: string; trick: string; host: string | null; sister?: boolean; next: string[]; words: string | null; taps?: number };
@@ -114,8 +115,11 @@ async function probe(env: Env, date: string): Promise<Day> {
 const cache = { "cache-control": "public, max-age=600" };
 
 export default {
+  // Run inside a scheduled invocation, the probe reached 4 of 21 sites where the same probe run
+  // through a request reached 17 to 19 (2026-11-30), so the cron asks this Worker's own /run.
+  // A second cron half an hour later runs again; the day keeps whichever run reached more sites.
   async scheduled(_event: ScheduledController, env: Env) {
-    await probe(env, new Date().toISOString().slice(0, 10));
+    await env.SELF.fetch("https://tap-log/run", { method: "POST", headers: { "x-run-key": env.RUN_KEY ?? "" } });
   },
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
