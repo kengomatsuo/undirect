@@ -97,11 +97,13 @@ function feed(all: Day[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n<title>${esc(T.log_feed_title)}</title>\n<link>${BASE}/log/</link>\n<atom:link href="${BASE}/log/feed.xml" rel="self" type="application/rss+xml"/>\n<description>${esc(T.log_feed_description)}</description>\n<language>en</language>\n${items.join("\n")}\n</channel>\n</rss>\n`;
 }
 
-async function probe(env: Env, date: string): Promise<Day> {
+async function probe(env: Env, date: string, via: string): Promise<Day> {
   const sites = JSON.parse(env.PROBE_SITES.trim().replace(/^'|'$/g, ""));
   const browser = await launch(env.BROWSER as never, { keep_alive: 600000 } as never);
   try {
     const day = (await runProbe({ browser, sites, scams, date, parallel: 2, engine: `Chrome ${browser.version()} with the iPhone 15 profile` })) as Day;
+    // Every run is noted, so a scheduled run that reached few sites can be seen even when the day kept another.
+    await env.DB.prepare("INSERT INTO runs (at, via, loaded, rows) VALUES (?, ?, ?, ?)").bind(new Date().toISOString(), via, day.loaded, day.rows.length).run();
     // A second run the same day keeps whichever reached more sites.
     const had = await env.DB.prepare("SELECT json FROM days WHERE date = ?").bind(date).first<{ json: string }>();
     if (!had || (JSON.parse(had.json) as Day).loaded <= day.loaded)
@@ -119,14 +121,14 @@ export default {
   // through a request reached 17 to 19 (2026-11-30), so the cron asks this Worker's own /run.
   // A second cron half an hour later runs again; the day keeps whichever run reached more sites.
   async scheduled(_event: ScheduledController, env: Env) {
-    await env.SELF.fetch("https://tap-log/run", { method: "POST", headers: { "x-run-key": env.RUN_KEY ?? "" } });
+    await env.SELF.fetch("https://tap-log/run", { method: "POST", headers: { "x-run-key": env.RUN_KEY ?? "", "x-run-via": "cron" } });
   },
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     // A run by hand, for a check after a deploy: POST /run with the RUN_KEY secret.
     if (url.pathname === "/run" && request.method === "POST" && env.RUN_KEY && request.headers.get("x-run-key") === env.RUN_KEY) {
       try {
-        const day = await probe(env, new Date().toISOString().slice(0, 10));
+        const day = await probe(env, new Date().toISOString().slice(0, 10), request.headers.get("x-run-via") ?? "hand");
         return Response.json({ date: day.date, sites: day.sites, loaded: day.loaded, rows: day.rows, hops: day.hops });
       } catch (e) {
         // The message names no site: core.mjs catches every per-site error itself.
