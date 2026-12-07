@@ -6,7 +6,7 @@
 
 The workflow archives iOS and macOS for App Store Connect; the builds land there
 as Xcode Cloud uploads them, numbered by the run. Push first: the run builds
-what is on GitHub, not this checkout.
+what is pushed to GitLab (origin), not this checkout.
 
 A build Xcode Cloud uploads reaches no TestFlight group by itself, even one set
 to see all builds, so a finished run's builds are added to every internal group
@@ -18,7 +18,7 @@ import asc_api
 
 WORKFLOW = "A1A64AAC-4894-4372-97BA-6F3899F8C497"
 PRODUCT = "076b68e1-a739-4a49-a88e-4ab134c24e0e"
-MAIN_REF = "1e62cfcc-e54b-4cc5-a9a7-849a7e520044"
+MAIN_REF = "602b1638-ce24-4bd4-ac3a-b2affa53d801"  # main on gitlab.com/matsuokengo/undirect, the primary repository since 7 Dec 2026
 
 
 def start():
