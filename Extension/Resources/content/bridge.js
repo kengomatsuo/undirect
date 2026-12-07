@@ -44,7 +44,7 @@
     );
   };
 
-  function tell(kind, host, url, blocked, deliberate, because) {
+  function tell(kind, host, url, blocked, deliberate, because, blank) {
     const msg = {
       __undirect: 1,
       kind,
@@ -53,6 +53,7 @@
       blocked,
       sized: !!deliberate,
       because: because || "",
+      blank: !!blank,
     };
     try {
       postMessage(msg, location.origin);
@@ -83,6 +84,11 @@
     }
     return false;
   }
+
+  const blankAddress = (url) => {
+    const s = String(url ?? "").trim();
+    return s === "" || /^(about|javascript):/i.test(s);
+  };
 
   // A sign-in or a checkout carries a way back to this site in its own query
   // string almost every time - an ad has no reason to. lib/site.js holds the
@@ -128,6 +134,17 @@
   // ride it. What decides is the destination, what the user said about it, and
   // whose code is asking - caller, size, or a way back all count as asking.
   function ruling(url, features) {
+    // A window with no address yet is pointed somewhere once it is open, where
+    // nothing here sees it: refused open("https://ad…"), lunarx.cz's tag tried
+    // open("") on the next press and set the new window's location
+    // (2026-12-07). The page's own code and a window at a size (a sign-in or a
+    // checkout opened before its address is known) may still have one.
+    if (blankAddress(url)) {
+      if (sized(features) || callerBelongsToPage()) return { host: "", verdict: "allow", quiet: true };
+      if (table.policy === "allow") return { host: "", verdict: "allow", quiet: true };
+      return { host: "", verdict: "block", blank: true, because: "an empty window, to be sent on later" };
+    }
+
     const host = hostOf(url);
     const deliberate = sized(features) && carriesAWayBack(url);
     if (!host || withinSite(host)) return { host, verdict: "allow", quiet: true, sized: deliberate };
@@ -157,123 +174,216 @@
   }
 
   function refuses(kind, url, features) {
-    const { host, verdict, quiet, sized: deliberate, because } = ruling(url, features);
+    const { host, verdict, quiet, sized: deliberate, because, blank } = ruling(url, features);
     if (quiet) return false;
-    tell(kind, host, String(url ?? ""), verdict === "block", deliberate, because);
+    tell(kind, host, String(url ?? ""), verdict === "block", deliberate, because, blank);
     return verdict === "block";
   }
 
-  // Every window this page can script gets the same four vetoes. A fresh
+  // Every window this page can script gets the same vetoes. A fresh
   // same-origin iframe is a window of its own, with its own open() and
   // prototypes untouched, and pop networks take their window from one: on
   // lunarx.to, tag.min.js reads a new iframe's contentWindow and calls its
   // open("//ay267.com/…", "_blank") on the user's press (2026-11-24), so the
-  // top window's open() never saw it and Safari opened the tab.
-  const guarded = new WeakSet();
+  // top window's open() never saw it and Safari opened the tab. A guarded
+  // window's own ways of putting a frame into a page and reaching its window
+  // are guarded too, since otherwise one fresh frame's untouched appendChild
+  // and contentWindow make a second frame nobody here sees (lunarx.cz,
+  // 2026-12-07).
+  //
+  // A frame's window object outlives its first document: the same handle
+  // points at a fresh window, with a native open() again, once the frame's
+  // about:blank finishes loading. So "guarded" is asked of open() itself, and
+  // of each realm's prototypes, never of the handle.
+  const ours = new WeakSet();
+  const realms = new WeakSet();
   function guardWindow(w) {
     try {
-      if (!w || guarded.has(w)) return;
-      guarded.add(w);
-      const open = w.open;
-      const submit = w.HTMLFormElement.prototype.submit;
-      const click = w.HTMLElement.prototype.click;
-      const dispatch = w.EventTarget.prototype.dispatchEvent;
-
-      w.open = function (url, ...rest) {
-        if (refuses("window-open", url, rest[1])) return null;
-        return open.call(w, url, ...rest);
-      };
-
-      w.HTMLFormElement.prototype.submit = function () {
-        if (blankTarget(this) && refuses("form-submit", this.action)) return undefined;
-        return submit.call(this);
-      };
-
-      w.HTMLElement.prototype.click = function () {
-        if (
-          this.tagName === "A" &&
-          blankTarget(this) &&
-          !this.hasAttribute("download") &&
-          refuses("synthetic-click", this.href)
-        ) {
-          return undefined;
-        }
-        return click.call(this);
-      };
-
-      w.EventTarget.prototype.dispatchEvent = function (event) {
-        const el = this;
-        if (
-          event?.type === "click" &&
-          el?.tagName === "A" &&
-          blankTarget(el) &&
-          !el.hasAttribute?.("download") &&
-          refuses("synthetic-click", el.href)
-        ) {
-          return true;
-        }
-        return dispatch.call(this, event);
-      };
+      if (!w || ours.has(w.open)) return;
+      guardOpener(w);
+      const realm = w.EventTarget.prototype;
+      if (realms.has(realm)) return;
+      realms.add(realm);
+      guardPrototypes(w);
+      guardFrameAccess(w);
+      guardInsertion(w);
     } catch (e) {
       // another origin's window: not this page's to script, nor the pop's
     }
   }
-  guardWindow(window);
+
+  function guardOpener(w) {
+    const open = w.open;
+    const guardedOpen = function (url, ...rest) {
+      if (refuses("window-open", url, rest[1])) return null;
+      return open.call(w, url, ...rest);
+    };
+    ours.add(guardedOpen);
+    w.open = guardedOpen;
+  }
+
+  function guardPrototypes(w) {
+    const submit = w.HTMLFormElement.prototype.submit;
+    const click = w.HTMLElement.prototype.click;
+    const dispatch = w.EventTarget.prototype.dispatchEvent;
+
+    w.HTMLFormElement.prototype.submit = function () {
+      if (blankTarget(this) && refuses("form-submit", this.action)) return undefined;
+      return submit.call(this);
+    };
+
+    w.HTMLElement.prototype.click = function () {
+      if (
+        this.tagName === "A" &&
+        blankTarget(this) &&
+        !this.hasAttribute("download") &&
+        refuses("synthetic-click", this.href)
+      ) {
+        return undefined;
+      }
+      return click.call(this);
+    };
+
+    w.EventTarget.prototype.dispatchEvent = function (event) {
+      const el = this;
+      if (
+        event?.type === "click" &&
+        el?.tagName === "A" &&
+        blankTarget(el) &&
+        !el.hasAttribute?.("download") &&
+        refuses("synthetic-click", el.href)
+      ) {
+        return true;
+      }
+      return dispatch.call(this, event);
+    };
+  }
 
   // A frame's window is reached through contentWindow, contentDocument, or
   // window.frames once it is in the document, so it is guarded at each: the
-  // two getters, and the moment an iframe is put into the page.
-  for (const Frame of [HTMLIFrameElement, HTMLFrameElement]) {
-    const proto = Frame.prototype;
-    const win = Object.getOwnPropertyDescriptor(proto, "contentWindow");
-    const doc = Object.getOwnPropertyDescriptor(proto, "contentDocument");
-    if (win?.get) {
-      Object.defineProperty(proto, "contentWindow", {
-        ...win,
-        get() {
-          const w = win.get.call(this);
-          guardWindow(w);
-          return w;
-        },
-      });
-    }
-    if (doc?.get) {
-      Object.defineProperty(proto, "contentDocument", {
-        ...doc,
-        get() {
-          const d = doc.get.call(this);
-          guardWindow(d?.defaultView);
-          return d;
-        },
-      });
+  // two getters, and the moment a frame is put into the page by any route.
+  function guardFrameAccess(w) {
+    for (const Frame of [w.HTMLIFrameElement, w.HTMLFrameElement]) {
+      const proto = Frame?.prototype;
+      if (!proto) continue;
+      const win = Object.getOwnPropertyDescriptor(proto, "contentWindow");
+      const doc = Object.getOwnPropertyDescriptor(proto, "contentDocument");
+      if (win?.get) {
+        Object.defineProperty(proto, "contentWindow", {
+          ...win,
+          get() {
+            const frameWindow = win.get.call(this);
+            guardWindow(frameWindow);
+            return frameWindow;
+          },
+        });
+      }
+      if (doc?.get) {
+        Object.defineProperty(proto, "contentDocument", {
+          ...doc,
+          get() {
+            const d = doc.get.call(this);
+            guardWindow(d?.defaultView);
+            return d;
+          },
+        });
+      }
     }
   }
+
+  const watchedFrames = new WeakSet();
+  const frameWindowOf = (frame) => {
+    try {
+      return frame.contentWindow;
+    } catch (e) {
+      return null;
+    }
+  };
   const guardFrames = (node) => {
-    if (node?.nodeType !== 1) return;
+    if (node?.nodeType !== 1 && node?.nodeType !== 9 && node?.nodeType !== 11) return;
     const frames = node.tagName === "IFRAME" || node.tagName === "FRAME"
       ? [node]
       : node.querySelectorAll?.("iframe, frame") ?? [];
-    for (const frame of frames) guardWindow(frame.contentWindow);
+    for (const frame of frames) {
+      guardWindow(frameWindowOf(frame));
+      if (!watchedFrames.has(frame)) {
+        watchedFrames.add(frame);
+        frame.addEventListener("load", () => guardWindow(frameWindowOf(frame)));
+      }
+    }
   };
-  for (const name of ["appendChild", "insertBefore", "replaceChild"]) {
-    const native = Node.prototype[name];
-    Node.prototype[name] = function (node, ...rest) {
-      const out = native.call(this, node, ...rest);
-      guardFrames(node);
-      return out;
-    };
-  }
-  for (const name of ["append", "prepend", "after", "before", "replaceWith"]) {
-    for (const proto of [Element.prototype, Document.prototype, DocumentFragment.prototype]) {
-      const native = proto[name];
-      if (!Object.hasOwn(proto, name) || typeof native !== "function") continue;
-      proto[name] = function (...nodes) {
-        const out = native.apply(this, nodes);
-        for (const node of nodes) guardFrames(node);
+
+  function guardInsertion(w) {
+    const wrap = (proto, name, after) => {
+      const native = proto?.[name];
+      if (!proto || !Object.hasOwn(proto, name) || typeof native !== "function") return;
+      proto[name] = function (...args) {
+        const out = native.apply(this, args);
+        after(this, args);
         return out;
       };
+    };
+    const each = (_, nodes) => nodes.forEach(guardFrames);
+    const first = (_, [node]) => guardFrames(node);
+    const self = (el) => guardFrames(el);
+    const around = (el) => guardFrames(el.parentNode ?? el);
+    for (const name of ["appendChild", "insertBefore", "replaceChild"]) wrap(w.Node.prototype, name, first);
+    for (const proto of [w.Element.prototype, w.Document.prototype, w.DocumentFragment.prototype]) {
+      for (const name of ["append", "prepend", "after", "before", "replaceWith", "replaceChildren"]) {
+        wrap(proto, name, name === "replaceChildren" ? self : each);
+      }
+    }
+    wrap(w.Element.prototype, "insertAdjacentElement", (_, [, el]) => guardFrames(el));
+    wrap(w.Element.prototype, "insertAdjacentHTML", around);
+    wrap(w.Element.prototype, "setHTMLUnsafe", self);
+    for (const name of ["write", "writeln"]) wrap(w.Document.prototype, name, (d) => guardFrames(d));
+    // innerHTML lives on Element in WebKit, and on ShadowRoot for a shadow
+    // root's; outerHTML replaces the element, so its parent is what to look in.
+    for (const [proto, name, root] of [
+      [w.Element.prototype, "innerHTML", self],
+      [w.ShadowRoot?.prototype, "innerHTML", self],
+      [w.Element.prototype, "outerHTML", around],
+    ]) {
+      const d = proto && Object.getOwnPropertyDescriptor(proto, name);
+      if (!d?.set) continue;
+      Object.defineProperty(proto, name, {
+        ...d,
+        set(value) {
+          const parent = this.parentNode;
+          d.set.call(this, value);
+          root(name === "outerHTML" ? { parentNode: parent } : this);
+        },
+      });
     }
   }
+
+  guardWindow(window);
+
+  // Whatever frame got in by a road not listed above is guarded before the
+  // press reaches the page's own listeners, since a pop rides that press.
+  const sweep = (w, depth = 0) => {
+    if (depth > 4) return;
+    for (let i = 0; i < w.length; i += 1) {
+      let child = null;
+      try {
+        child = w[i];
+        void child.document; // throws for another origin's frame
+      } catch (e) {
+        continue;
+      }
+      guardWindow(child);
+      sweep(child, depth + 1);
+    }
+  };
+  for (const type of ["pointerdown", "touchstart", "mousedown", "keydown"]) {
+    addEventListener(type, () => sweep(window), true);
+  }
+  // This file lands after the storage read, by which time the page's first
+  // scripts may already have made frames: lunarx.cz's challenge frame was
+  // there before it, and its untouched realm is what a tag borrows to make a
+  // frame of its own (2026-12-07). So the frames already here are guarded now.
+  sweep(window);
+  addEventListener("load", () => sweep(window), true);
 
   // The Back-button trap: a page stacks copies of the address already showing,
   // so Back stays put, and re-stacks one each time Back pops it. WebKit already

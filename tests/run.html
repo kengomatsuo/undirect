@@ -185,6 +185,43 @@ async function run() {
   const framed = window.__caught.slice(before3i).find((c) => c.kind === "window-open");
   ok("and it is reported", framed?.blocked === true, JSON.stringify(framed));
 
+  for (const [route, call] of [["a second frame made with a fresh frame's own appendChild", "__thirdPartyCleanRealmOpen"],
+                               ["a frame written in as markup", "__thirdPartyMarkupFrameOpen"],
+                               ["a frame's handle kept past its load", "__thirdPartyLoadedFrameOpen"],
+                               ["a frame borrowed from one made before the guard", "__thirdPartyEarlyRealmOpen"]]) {
+    const beforeR = window.__caught.length;
+    ok(`a third-party window.open from ${route} is refused`,
+       (await window[call]("//pop.example/nine")) === null);
+    await new Promise((r) => setTimeout(r, 80));
+    const realmReport = window.__caught.slice(beforeR).find((c) => c.kind === "window-open");
+    ok("and it is reported", realmReport?.blocked === true, JSON.stringify(realmReport));
+  }
+
+  // An empty window from third-party code is refused, since where it goes is
+  // decided after it opens; a sized one (a checkout's popup) and the page's own
+  // are let through quietly, and the background judges the tab once it has an
+  // address.
+  for (const blankUrl of ["", "about:blank"]) {
+    const beforeB = window.__caught.length;
+    ok(`a third-party empty window (${JSON.stringify(blankUrl)}) is refused`,
+       (await window.__thirdPartyOpenBlank(blankUrl)) === null);
+    await new Promise((r) => setTimeout(r, 80));
+    const blankReport = window.__caught.slice(beforeB).find((c) => c.kind === "window-open");
+    ok("and it is reported as an empty window", blankReport?.blocked === true && blankReport?.because === "an empty window, to be sent on later",
+       JSON.stringify(blankReport));
+  }
+  const beforeBs = window.__caught.length;
+  const sizedBlank = await window.__thirdPartyOpenBlank("", "width=500,height=600");
+  sizedBlank?.close?.();
+  await new Promise((r) => setTimeout(r, 80));
+  ok("a third-party empty window asked for at a size is let through quietly",
+     !window.__caught.slice(beforeBs).some((c) => c.kind === "window-open"));
+  const beforeBo = window.__caught.length;
+  window.open("", "_blank")?.close?.();
+  await new Promise((r) => setTimeout(r, 80));
+  ok("the page's own empty window is let through quietly",
+     !window.__caught.slice(beforeBo).some((c) => c.kind === "window-open"));
+
   // The page's own code opening a window on a press aimed elsewhere: lunarx.to
   // serves its pop network from the site itself (2026-11-24). Refused in the
   // page, so Safari never opens the tab the background would have to close.

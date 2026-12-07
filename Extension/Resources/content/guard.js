@@ -190,7 +190,7 @@
     if (!settings.banner || window.top !== window || !document.body) return;
     // A Back trap's title is the note's whole text: the trap is often the
     // page's own, and its address struck through would read as the page's.
-    const named = kind !== "back-hijack";
+    const named = kind !== "back-hijack" && !!host;
     if (note) {
       note.count += 1;
       retitle(say("note_count", [String(note.count)], note.count + " stopped"), () => named && strike(host));
@@ -395,11 +395,12 @@
     globalThis.UndirectFX?.play(name, args, settings);
   }
 
-  function seen({ kind, host, url, blocked, learn, sized, because }) {
+  function seen({ kind, host, url, blocked, learn, sized, because, blank }) {
     if (!active) return;
     if (blocked) armed = true;
-    // A trap leading nowhere else is still a trap: listed under this site.
-    const local = isOurs(host);
+    // A trap leading nowhere else is still a trap: listed under this site. An
+    // empty window has no address yet, so it leads nowhere known, not here.
+    const local = !blank && isOurs(host);
     if (local && !(blocked && TRAPS.has(kind))) return;
     if (blocked && (!local || kind === "back-hijack")) showNote(kind, Site.baseDomain(host));
     if (blocked) {
@@ -810,6 +811,7 @@
       learn: !!msg.blocked,
       because: msg.because,
       sized: !!msg.sized,
+      blank: !!msg.blank,
     });
   });
 

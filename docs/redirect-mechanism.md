@@ -203,6 +203,33 @@ passed Cloudflare's check: with reelfren.net guarded, the player and the ad
 dialog's CLOSE did their own jobs, the record showed the layer removed twice,
 and no tab opened.
 
+## An empty window, and frames the guard never saw (lunarx.cz, 2026-12-07)
+
+On lunarx.cz (the same site at a new address, ad tag `llvpn.com/tag.min.js`,
+pops through `luugy.com`) the owner's first press was stopped and the next one
+left the site. Two roads were still open in `bridge.js`:
+
+- **An empty window.** `open("")` or `open("about:blank")` names no host, so it
+  read as same-site and passed; the tag then points the new window at the ad.
+  Such a window now goes through the same ruling as an unknown destination:
+  the page's own code and a window at a size (a checkout's popup is opened
+  empty, before its address is known) still get one, third-party code does
+  not. The stop shows the note with no address chip and writes no row, since
+  there is no destination to name.
+- **Frames with untouched realms.** Each frame's own `appendChild`,
+  `contentWindow` getter and `open()` are native. The page's first inline
+  script makes a frame (Cloudflare's challenge frame) before the bridge
+  arrives, and borrowing that realm builds a frame nobody guards. Every guarded
+  window now gets the full set of hooks (openers, frame getters, every
+  insertion route including markup), the frames already present are swept
+  when the bridge lands and at `load`, and again before every press reaches
+  the page. "Guarded" is asked of `open()` and of each realm, never of the
+  window handle.
+
+`tests/run.html` holds a case for each road. Not yet watched in real Safari:
+the Mac was too loaded for the Simulator that day, and the network stopped
+serving that machine after a dozen probe runs.
+
 ## Telling the user what the network layer stopped
 
 A `declarativeNetRequest` rule kills the request before the page sees anything,
