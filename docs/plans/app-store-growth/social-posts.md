@@ -564,3 +564,24 @@ Read back this turn: YouTube Studio scheduled Shorts Nov 30-Dec 6, one a day (id
 | TikTok | Photo post, 3 photos, Your brand | https://www.tiktok.com/@monholt/photo/7713928900685942037 |
 
 Text and pictures: social/macpip-888/posts.md.
+
+## Cutling 2.0 film, Pantheon cut v6, on every platform (ASG303, scheduled 2026-12-09)
+
+Film: cutling-promo out/film2 `Film2-portrait-nosub-v6` / `Film2-ja-portrait-nosub-v6` (end line "One purchase. No subscription.", no price), re-encoded to 9.5 MB 1080x1920 for the browser uploaders; YouTube long-form got the 16:9 masters. Words: social/pantheon/posts.json. Owner on the first draft (17:0x WIB): "so nonchalant nothing like announcement" — every post now opens on the 2.0 release. Each row read back in that platform's scheduled list.
+
+| WIB | Platform | Lang | Where |
+|---|---|---|---|
+| 12-09 20:15 | X thread + App Store reply (ct=x-pantheon-en) | en | X Drafts > Scheduled |
+| 12-09 20:30 | Threads, topic iPhone Apps, link self-reply (ct=th-pantheon-en) | en | Threads Drafts, scheduled |
+| 12-09 20:47 | Instagram Reel + Facebook Reel (Business Suite, customised captions, cover uploaded) | en | "Reel scheduled 9 Dec" |
+| 12-09 21:15 | TikTok @monholt, Your brand | en | Studio Posts "9 Dec, 9:15 pm" |
+| 12-09 21:23 | YouTube Short | en | https://youtu.be/u1FCa0KGU7Q (publishAt 14:23Z) |
+| 12-09 21:37 | YouTube 16:9 | en | https://youtu.be/CYuiC-HtjOU (publishAt 14:37Z) |
+| 12-10 10:15 | X thread (ct=x-pantheon-ja) | ja | X Drafts > Scheduled |
+| 12-10 10:23 | Instagram Reel + Facebook Reel | ja | "Reel scheduled 10 Dec" |
+| 12-10 10:30 | Threads, topic iPhone (ct=th-pantheon-ja) | ja | Threads Drafts, scheduled |
+| 12-10 19:17 | YouTube Short | ja | https://youtu.be/dnKTQR29HE0 |
+| 12-10 19:45 | TikTok @monholt | ja | Studio Posts "10 Dec, 7:45 pm" |
+| 12-10 20:07 | YouTube 16:9 | ja | https://youtu.be/Vc4NUrnSPmk |
+
+All four YouTube videos are in the Cutling playlist. Threads gotcha: its composer linkifies a URL while it is typed and can freeze it at "https://apps.apple"; insert the URL in one piece (execCommand insertText) and check the anchor's href.
