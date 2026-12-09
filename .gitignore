@@ -53,3 +53,6 @@ Support/AppStore/ipad/
 Support/AppStore/mac/
 Support/AppStore/duo/
 __pycache__/
+
+.playwright-cli/
+.wrangler/
