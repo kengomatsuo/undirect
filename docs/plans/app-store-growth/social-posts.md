@@ -571,7 +571,7 @@ Film: cutling-promo out/film2 `Film2-portrait-nosub-v6` / `Film2-ja-portrait-nos
 
 | WIB | Platform | Lang | Where |
 |---|---|---|---|
-| 12-09 20:15 | X thread + App Store reply (ct=x-pantheon-en) | en | X Drafts > Scheduled |
+| 12-09 21:15 | X thread + App Store reply (ct=x-pantheon-en) | en | live: https://x.com/monholtco/status/2130665768220258588 (reply https://x.com/monholtco/status/2130665770736845044) |
 | 12-09 20:30 | Threads, topic iPhone Apps, link self-reply (ct=th-pantheon-en) | en | Threads Drafts, scheduled |
 | 12-09 20:47 | Instagram Reel + Facebook Reel (Business Suite, customised captions, cover uploaded) | en | "Reel scheduled 9 Dec" |
 | 12-09 21:15 | TikTok @monholt, Your brand | en | Studio Posts "9 Dec, 9:15 pm" |
@@ -585,3 +585,5 @@ Film: cutling-promo out/film2 `Film2-portrait-nosub-v6` / `Film2-ja-portrait-nos
 | 12-10 20:07 | YouTube 16:9 | ja | https://youtu.be/Vc4NUrnSPmk |
 
 All four YouTube videos are in the Cutling playlist. Threads gotcha: its composer linkifies a URL while it is typed and can freeze it at "https://apps.apple"; insert the URL in one piece (execCommand insertText) and check the anchor's href.
+
+The English X thread set for 12-09 20:15 never sent: its Schedule click at 17:01 WIB did not save (X's Scheduled list showed only the Japanese thread afterwards, and the readback checked only that one). Posted by hand at 21:15 WIB with the film. After scheduling on X, read Drafts > Scheduled back for every thread, not only the last one.

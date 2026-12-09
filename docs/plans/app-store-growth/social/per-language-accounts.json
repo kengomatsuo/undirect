@@ -1,0 +1,541 @@
+{
+  "purpose": "Names, handles and bios for the per-language accounts. Nothing is created yet: the owner opens an account once its language earns one.",
+  "english_stays": {
+    "threads_instagram": "@monholtco",
+    "facebook_page": "Monholt",
+    "youtube": "@matsuokengo",
+    "bio": "Apps that do exactly what they say."
+  },
+  "convention": {
+    "market": "Brand + the market, no separator, spelled the local way in Latin letters and in English for Japan and Taiwan, as Netflix Brasil @netflixbrasil, Apple Deutschland @AppleDeutschland, Duolingo Deutschland @duolingodeutschland. Used where the language has one lead market the calendar already times for.",
+    "language": "Brand + the language, as Duolingo Español @duolingoespanol, DW на русском @dwrussian, BBC News 中文 @bbcchinese. Used where a country name would be wrong (Spanish, Arabic, Simplified Chinese, Russian) or would read as the maker's home (Indonesian).",
+    "fallbacks": "Same word after a period, then an underscore and a short code (Canva España @canva_es, Craft @craftdocsapp_jp). Underscores are not accepted in a Facebook Page username; the first choice and the period form are.",
+    "same_everywhere": "One display name and one bio per language on every platform, as the studios in docs/research/studio-bios.md do."
+  },
+  "limits": {
+    "instagram_threads": 150,
+    "facebook_intro": 101,
+    "youtube_description": 1000,
+    "handle": "3-30 characters; letters, numbers, period, underscore"
+  },
+  "how_checked": "curl on 2026-11-21: threads.com/@handle and instagram.com/handle/ with a crawler user agent (a taken handle returns the profile in og:title, a free one the log-in shell; control @monholtco read as taken before and after the run), youtube.com/@handle (404 = free). All 36 handles read free on all three. A handle a deleted or banned account once used can still be refused at sign-up. Facebook Page usernames could not be checked logged out.",
+  "not_reviewed": "No native speaker has read these bios. Each was composed in its language from the meaning of the English line, not translated word for word.",
+  "languages": [
+    {
+      "lang": "ar",
+      "marker": "language",
+      "precedent": "DW عربية @dwarabic, BBC News عربي @bbcarabic; Spotify العالم العربي @spotifyarabia",
+      "display_name": {
+        "threads_instagram": "Monholt بالعربية",
+        "facebook_page": "Monholt بالعربية",
+        "youtube_channel": "Monholt بالعربية",
+        "gloss": "Monholt in Arabic"
+      },
+      "handle": {
+        "first": "monholtarabic",
+        "fallbacks": [
+          "monholt.arabic",
+          "monholtarabia"
+        ],
+        "checked_2026-11-21": {
+          "monholtarabic": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt.arabic": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholtarabia": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          }
+        }
+      },
+      "bio": {
+        "text": "تطبيقات تفعل ما تقوله بالضبط.",
+        "gloss": "Apps that do exactly what they say.",
+        "chars": 29,
+        "instagram_threads": "تطبيقات تفعل ما تقوله بالضبط.",
+        "facebook_intro": "تطبيقات تفعل ما تقوله بالضبط.",
+        "youtube_description": "تطبيقات تفعل ما تقوله بالضبط."
+      }
+    },
+    {
+      "lang": "id",
+      "marker": "language",
+      "precedent": "no brand precedent: every brand checked names the country (Netflix Indonesia @netflixid), which the owner ruled out",
+      "display_name": {
+        "threads_instagram": "Monholt Bahasa",
+        "facebook_page": "Monholt Bahasa",
+        "youtube_channel": "Monholt Bahasa",
+        "gloss": "Monholt in Indonesian; \"Bahasa\" is the word on a language switch and names no country"
+      },
+      "handle": {
+        "first": "monholtbahasa",
+        "fallbacks": [
+          "monholt.bahasa",
+          "monholt_bahasa"
+        ],
+        "checked_2026-11-21": {
+          "monholtbahasa": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt.bahasa": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt_bahasa": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          }
+        }
+      },
+      "bio": {
+        "text": "Aplikasi yang kerjanya persis seperti janjinya.",
+        "gloss": "Apps that work exactly as they promise.",
+        "chars": 47,
+        "instagram_threads": "Aplikasi yang kerjanya persis seperti janjinya.",
+        "facebook_intro": "Aplikasi yang kerjanya persis seperti janjinya.",
+        "youtube_description": "Aplikasi yang kerjanya persis seperti janjinya."
+      }
+    },
+    {
+      "lang": "ja",
+      "marker": "market",
+      "precedent": "Netflix Japan @netflixjp, Apple Japan @AppleJapan, Notion Japan @NotionJapan, Spotify Japan @spotifyjp",
+      "display_name": {
+        "threads_instagram": "Monholt Japan",
+        "facebook_page": "Monholt Japan",
+        "youtube_channel": "Monholt Japan",
+        "gloss": "Monholt Japan"
+      },
+      "handle": {
+        "first": "monholtjapan",
+        "fallbacks": [
+          "monholt.japan",
+          "monholt_jp"
+        ],
+        "checked_2026-11-21": {
+          "monholtjapan": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt.japan": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt_jp": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          }
+        }
+      },
+      "bio": {
+        "text": "説明どおりに、きちんと動くアプリ。",
+        "gloss": "Apps that work properly, just as described.",
+        "chars": 17,
+        "instagram_threads": "説明どおりに、きちんと動くアプリ。",
+        "facebook_intro": "説明どおりに、きちんと動くアプリ。",
+        "youtube_description": "説明どおりに、きちんと動くアプリ。"
+      }
+    },
+    {
+      "lang": "zh-Hant",
+      "marker": "market",
+      "precedent": "Netflix Taiwan @netflixtw, Spotify Taiwan @spotifytw",
+      "display_name": {
+        "threads_instagram": "Monholt Taiwan",
+        "facebook_page": "Monholt Taiwan",
+        "youtube_channel": "Monholt Taiwan",
+        "gloss": "Monholt Taiwan"
+      },
+      "handle": {
+        "first": "monholttaiwan",
+        "fallbacks": [
+          "monholt.taiwan",
+          "monholt_tw"
+        ],
+        "checked_2026-11-21": {
+          "monholttaiwan": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt.taiwan": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt_tw": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          }
+        }
+      },
+      "bio": {
+        "text": "說到做到的 App。",
+        "gloss": "Apps that do what they say (the set phrase for keeping your word).",
+        "chars": 10,
+        "instagram_threads": "說到做到的 App。",
+        "facebook_intro": "說到做到的 App。",
+        "youtube_description": "說到做到的 App。"
+      }
+    },
+    {
+      "lang": "zh-Hans",
+      "marker": "language",
+      "precedent": "BBC News 中文 @bbcchinese, DW Chinese @dwchinese: Chinese-language accounts for readers outside the mainland, as this one is",
+      "display_name": {
+        "threads_instagram": "Monholt 中文",
+        "facebook_page": "Monholt 中文",
+        "youtube_channel": "Monholt 中文",
+        "gloss": "Monholt Chinese"
+      },
+      "handle": {
+        "first": "monholtchinese",
+        "fallbacks": [
+          "monholt.chinese",
+          "monholt_zh"
+        ],
+        "checked_2026-11-21": {
+          "monholtchinese": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt.chinese": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt_zh": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          }
+        }
+      },
+      "bio": {
+        "text": "说到做到的 App。",
+        "gloss": "Apps that do what they say (the set phrase for keeping your word).",
+        "chars": 10,
+        "instagram_threads": "说到做到的 App。",
+        "facebook_intro": "说到做到的 App。",
+        "youtube_description": "说到做到的 App。"
+      }
+    },
+    {
+      "lang": "fr",
+      "marker": "market",
+      "precedent": "Netflix France @netflixfr, Apple France @AppleFrance, Spotify France @spotifyfrance, Canva France @canvafrance",
+      "display_name": {
+        "threads_instagram": "Monholt France",
+        "facebook_page": "Monholt France",
+        "youtube_channel": "Monholt France",
+        "gloss": "Monholt France"
+      },
+      "handle": {
+        "first": "monholtfrance",
+        "fallbacks": [
+          "monholt.france",
+          "monholt_fr"
+        ],
+        "checked_2026-11-21": {
+          "monholtfrance": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt.france": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt_fr": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          }
+        }
+      },
+      "bio": {
+        "text": "Des apps qui font exactement ce qu’elles annoncent.",
+        "gloss": "Apps that do exactly what they claim.",
+        "chars": 51,
+        "instagram_threads": "Des apps qui font exactement ce qu’elles annoncent.",
+        "facebook_intro": "Des apps qui font exactement ce qu’elles annoncent.",
+        "youtube_description": "Des apps qui font exactement ce qu’elles annoncent."
+      }
+    },
+    {
+      "lang": "it",
+      "marker": "market",
+      "precedent": "Netflix Italia @netflixit, Apple Italia @AppleItalia, Spotify Italia @spotifyitaly, Duolingo Italia @duolingoitalia",
+      "display_name": {
+        "threads_instagram": "Monholt Italia",
+        "facebook_page": "Monholt Italia",
+        "youtube_channel": "Monholt Italia",
+        "gloss": "Monholt Italy"
+      },
+      "handle": {
+        "first": "monholtitalia",
+        "fallbacks": [
+          "monholt.italia",
+          "monholt_it"
+        ],
+        "checked_2026-11-21": {
+          "monholtitalia": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt.italia": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt_it": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          }
+        }
+      },
+      "bio": {
+        "text": "App che fanno esattamente quello che promettono.",
+        "gloss": "Apps that do exactly what they promise.",
+        "chars": 48,
+        "instagram_threads": "App che fanno esattamente quello che promettono.",
+        "facebook_intro": "App che fanno esattamente quello che promettono.",
+        "youtube_description": "App che fanno esattamente quello che promettono."
+      }
+    },
+    {
+      "lang": "de",
+      "marker": "market",
+      "precedent": "Apple Deutschland @AppleDeutschland, Duolingo Deutschland @duolingodeutschland, Spotify Deutschland @spotifyde",
+      "display_name": {
+        "threads_instagram": "Monholt Deutschland",
+        "facebook_page": "Monholt Deutschland",
+        "youtube_channel": "Monholt Deutschland",
+        "gloss": "Monholt Germany"
+      },
+      "handle": {
+        "first": "monholtdeutschland",
+        "fallbacks": [
+          "monholt.deutschland",
+          "monholt_de"
+        ],
+        "checked_2026-11-21": {
+          "monholtdeutschland": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt.deutschland": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt_de": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          }
+        }
+      },
+      "bio": {
+        "text": "Apps, die halten, was sie versprechen.",
+        "gloss": "Apps that deliver what they promise (the German set phrase for \"does what it says\").",
+        "chars": 38,
+        "instagram_threads": "Apps, die halten, was sie versprechen.",
+        "facebook_intro": "Apps, die halten, was sie versprechen.",
+        "youtube_description": "Apps, die halten, was sie versprechen."
+      }
+    },
+    {
+      "lang": "es",
+      "marker": "language",
+      "precedent": "Duolingo Español @duolingoespanol (one Spanish account for every Spanish-speaking country), DW Español @dwespanol",
+      "display_name": {
+        "threads_instagram": "Monholt Español",
+        "facebook_page": "Monholt Español",
+        "youtube_channel": "Monholt Español",
+        "gloss": "Monholt Spanish"
+      },
+      "handle": {
+        "first": "monholtespanol",
+        "fallbacks": [
+          "monholt.espanol",
+          "monholt_es"
+        ],
+        "checked_2026-11-21": {
+          "monholtespanol": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt.espanol": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt_es": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          }
+        }
+      },
+      "bio": {
+        "text": "Apps que hacen exactamente lo que dicen.",
+        "gloss": "Apps that do exactly what they say.",
+        "chars": 40,
+        "instagram_threads": "Apps que hacen exactamente lo que dicen.",
+        "facebook_intro": "Apps que hacen exactamente lo que dicen.",
+        "youtube_description": "Apps que hacen exactamente lo que dicen."
+      }
+    },
+    {
+      "lang": "pt-BR",
+      "marker": "market",
+      "precedent": "Netflix Brasil @netflixbrasil, Duolingo Brasil @duolingobrasil, Spotify Brasil @spotifybrasil, Apple Brasil @AppleBrasil",
+      "display_name": {
+        "threads_instagram": "Monholt Brasil",
+        "facebook_page": "Monholt Brasil",
+        "youtube_channel": "Monholt Brasil",
+        "gloss": "Monholt Brazil"
+      },
+      "handle": {
+        "first": "monholtbrasil",
+        "fallbacks": [
+          "monholt.brasil",
+          "monholt_br"
+        ],
+        "checked_2026-11-21": {
+          "monholtbrasil": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt.brasil": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt_br": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          }
+        }
+      },
+      "bio": {
+        "text": "Apps que fazem exatamente o que prometem.",
+        "gloss": "Apps that do exactly what they promise.",
+        "chars": 41,
+        "instagram_threads": "Apps que fazem exatamente o que prometem.",
+        "facebook_intro": "Apps que fazem exatamente o que prometem.",
+        "youtube_description": "Apps que fazem exatamente o que prometem."
+      }
+    },
+    {
+      "lang": "tr",
+      "marker": "market",
+      "precedent": "Netflix Türkiye @netflixturkiye, Apple Türkiye @AppleTurkiye",
+      "display_name": {
+        "threads_instagram": "Monholt Türkiye",
+        "facebook_page": "Monholt Türkiye",
+        "youtube_channel": "Monholt Türkiye",
+        "gloss": "Monholt Türkiye"
+      },
+      "handle": {
+        "first": "monholtturkiye",
+        "fallbacks": [
+          "monholt.turkiye",
+          "monholt_tr"
+        ],
+        "checked_2026-11-21": {
+          "monholtturkiye": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt.turkiye": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt_tr": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          }
+        }
+      },
+      "bio": {
+        "text": "Ne diyorsa tam onu yapan uygulamalar.",
+        "gloss": "Apps that do just what they say.",
+        "chars": 37,
+        "instagram_threads": "Ne diyorsa tam onu yapan uygulamalar.",
+        "facebook_intro": "Ne diyorsa tam onu yapan uygulamalar.",
+        "youtube_description": "Ne diyorsa tam onu yapan uygulamalar."
+      }
+    },
+    {
+      "lang": "ru",
+      "marker": "language",
+      "precedent": "DW на русском @dwrussian, BBC Русская служба @bbcrussian; a country name would be wrong, since Instagram, Facebook and Threads are blocked in Russia",
+      "display_name": {
+        "threads_instagram": "Monholt на русском",
+        "facebook_page": "Monholt на русском",
+        "youtube_channel": "Monholt на русском",
+        "gloss": "Monholt in Russian"
+      },
+      "handle": {
+        "first": "monholtrussian",
+        "fallbacks": [
+          "monholt.russian",
+          "monholt_ru"
+        ],
+        "checked_2026-11-21": {
+          "monholtrussian": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt.russian": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          },
+          "monholt_ru": {
+            "threads": "free",
+            "instagram": "free",
+            "youtube": "free"
+          }
+        }
+      },
+      "bio": {
+        "text": "Приложения, которые делают ровно то, что обещают.",
+        "gloss": "Apps that do exactly what they promise.",
+        "chars": 49,
+        "instagram_threads": "Приложения, которые делают ровно то, что обещают.",
+        "facebook_intro": "Приложения, которые делают ровно то, что обещают.",
+        "youtube_description": "Приложения, которые делают ровно то, что обещают."
+      }
+    }
+  ]
+}

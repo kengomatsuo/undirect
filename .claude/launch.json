@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "site", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8790", "--bind", "127.0.0.1", "--directory", "/var/folders/dp/bq398n5x4nl7b6f9dt4wy50r0000gn/T/builds/undirect/site"], "port": 8790 }
+  ]
+}
