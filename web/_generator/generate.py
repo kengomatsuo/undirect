@@ -407,7 +407,10 @@ def home_page(loc, locales, s, t):
     ld_store = store_url("web-schema")
     title = f"{s['name']} | {s['subtitle']}"
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "WebSite", "@id": BASE + "/#site", "name": "Undirect", "url": BASE + "/", "inLanguage": loc.code},
+        {"@type": "WebSite", "@id": BASE + "/#site", "name": "Undirect",
+         # Without alternates Google is unsure of the name and shows the parent "matsuokengo.com".
+         "alternateName": ["Undirect - Tab & Popup Blocker", "undirect.matsuokengo.com"],
+         "url": BASE + "/", "inLanguage": loc.code},
         # MobileApplication, a named icon file and screenshots, so a search or AI image lookup
         # ties the app to its own icon instead of another shield-shaped blocker's.
         {"@type": "MobileApplication", "@id": BASE + "/#app", "name": s["name"],
