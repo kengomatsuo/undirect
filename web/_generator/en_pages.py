@@ -90,7 +90,7 @@ def stop_safari_redirects(price, badge):
 <p>Why the switch lets these through, and what each of Safari's other settings covers, is on <a href="/safari-popups-still-open/">Block Pop-ups is on, and Safari still opens ad pages</a>. If the trouble is tabs, read <a href="/stop-safari-new-tabs/">how to stop Safari opening new tabs by itself</a>.</p></section>
 <section><h2>Undirect covers that part</h2>
 <p>Undirect is a Safari extension for iPhone, iPad and Mac. It removes the invisible layer before your tap lands, puts a rewritten link back, and lets a new window open only when a site asks for one the way a sign-in does. Every address a page tried to send you to is listed, blocked or not, and you can allow or block each one for that site or everywhere.</p>
-<p>It is off until you press its toolbar button on a site, and it runs without an account, analytics or a server. It needs iOS 26.2 or later.{price_line}</p>
+<p>It is off until you press its toolbar button on a site, and it runs without an account, analytics or a server. It runs on iOS 17 and iPadOS 17 or later.{price_line}</p>
 <div class="cta-row">{badge}</div>
 <p>If you are unsure, <a href="/safari-popup-blockers/">see seven pop-up and redirect blockers compared with prices</a>, read <a href="/compare/">how it differs from 1Blocker and AdGuard</a>, or <a href="/demo/">try it on the made-up demo sites</a>.</p></section>""",
     }
@@ -214,7 +214,7 @@ def blockers_compared(price, badge):
 <section id="undirect"><h2>Undirect</h2>
 <p>We make Undirect, a Safari extension for iPhone, iPad and Mac built for the ad pages that come in through your own tap. On a site where you switch it on, it removes an invisible layer before your tap lands, puts back a link rewritten between the press and the release, and lets a new tab open only where your press pointed. Sign-in windows still open, because a window that asks for a size and leads back to the page is let through.</p>
 <p>If a redirect rides your tap, the tab is sent back and that address is blocked in Safari, so the next attempt never loads. The popup lists every address the page tried, blocked or not, and you can allow or block each one on that site or everywhere.</p>
-<p>It costs {cost(price)}: no subscription, no in-app purchase, and one purchase covers iPhone, iPad and Mac. It runs without an account, analytics or a server, and the {ext(SOURCE, "source code")} is public. It runs on iOS 26.2 and macOS 15 or later, and it works beside whatever content blocker you already use.</p>
+<p>It costs {cost(price)}: no subscription, no in-app purchase, and one purchase covers iPhone, iPad and Mac. It runs without an account, analytics or a server, and the {ext(SOURCE, "source code")} is public. It works beside whatever content blocker you already use.</p>
 <div class="cta-row">{badge}</div>
 <p>You can <a href="/demo/">try it on the demo sites</a>, made-up pages that misbehave on purpose.</p></section>
 <section><h2>Why pay when blockers are free</h2>
@@ -284,7 +284,7 @@ def compare(price, badge):
 
 # slug -> footer label, what the page holds (for llms.txt), first published, last changed, builder
 PAGES = {
-    "stop-safari-redirects/": dict(label="Stop Safari redirects", published="2026-11-07", modified="2026-11-20",
+    "stop-safari-redirects/": dict(label="Stop Safari redirects", published="2026-11-07", modified="2026-12-21",
                                    note="what Safari's Block Pop-ups setting covers, what it misses, and what covers the rest",
                                    build=stop_safari_redirects),
     "safari-popups-still-open/": dict(label="Pop-ups still opening", published="2026-11-20", modified="2026-11-20",
@@ -293,7 +293,7 @@ PAGES = {
     "stop-safari-new-tabs/": dict(label="Stop new tabs", published="2026-11-20", modified="2026-11-20",
                                   note="how to stop Safari opening new tabs by itself on iPhone, iPad and Mac, by what is opening them",
                                   build=stop_new_tabs),
-    "safari-popup-blockers/": dict(label="Pop-up blockers compared", published="2026-11-20", modified="2026-11-21",
+    "safari-popup-blockers/": dict(label="Pop-up blockers compared", published="2026-11-20", modified="2026-12-21",
                                    note="Undirect, 1Blocker, AdGuard, Ghostery, TabGuard, Tab Blocker and Safari's settings, with prices, what each stops and which fits which problem",
                                    build=blockers_compared),
     "compare/": dict(label="Undirect vs 1Blocker and AdGuard", published="2026-11-07", modified="2026-11-21",

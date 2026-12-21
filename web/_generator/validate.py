@@ -11,6 +11,7 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urldefrag, urlparse
+from xml.etree import ElementTree
 
 BASE = "https://undirect.matsuokengo.com"
 dist = Path(sys.argv[1] if len(sys.argv) > 1 else subprocess.check_output(
@@ -85,6 +86,7 @@ for f in sorted(dist.rglob("*.html")):
     pages[f.relative_to(dist).as_posix()] = pg
 
 types = {}
+content_dates = {}
 for rel, pg in pages.items():
     url = "/" + rel.removesuffix("index.html")
     if rel == "404.html":
@@ -118,7 +120,10 @@ for rel, pg in pages.items():
             err(f"{rel}: self hreflang {pg.lang} missing")
     for block in pg.ld:
         try:
-            json.loads(block)
+            graph = json.loads(block).get("@graph", [])
+            for entry in graph:
+                if entry.get("url") == pg.canonical and entry.get("dateModified"):
+                    content_dates[pg.canonical] = entry["dateModified"]
         except ValueError as e:
             err(f"{rel}: bad JSON-LD {e}")
     for href in pg.links + pg.assets:
@@ -139,9 +144,18 @@ for kind, titles in types.items():
         if len(set(langs)) != len(langs):
             err(f"{kind}: duplicate title {t!r} within one language {rels}")
 
-sm = (dist / "sitemap.xml").read_text(encoding="utf-8")
-locs = re.findall(r"<loc>([^<]+)</loc>", sm)
-for loc in locs:
+sm = ElementTree.parse(dist / "sitemap.xml")
+sitemap_ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+locs = []
+for entry in sm.findall("s:url", sitemap_ns):
+    loc = entry.findtext("s:loc", namespaces=sitemap_ns)
+    if not loc:
+        err("sitemap: missing loc")
+        continue
+    locs.append(loc)
+    modified = entry.findtext("s:lastmod", namespaces=sitemap_ns)
+    if modified != content_dates.get(loc):
+        err(f"sitemap: {loc} lastmod differs from the page's structured data")
     if not resolve(urlparse(loc).path).exists():
         err(f"sitemap: missing {loc}")
 if len(set(locs)) != len(locs):

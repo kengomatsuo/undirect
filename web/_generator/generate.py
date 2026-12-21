@@ -56,6 +56,7 @@ SOURCE_URL = "https://github.com/kengomatsuo/undirect"
 EMAIL = "kenneth@matsuokengo.com"
 ROOT_CODE = "en-GB"          # served at /
 PAGES = ["", "support/", "privacy/"]
+PRIVACY_MODIFIED = "2026-09-10"
 # IndexNow keys are public by design: the file <key>.txt at the site root proves ownership.
 INDEXNOW_KEY = "7020d84fa34667c5e4724f4fee4cef45"  # replaced 2026-11-20: Bing kept answering 403 for the first key
 INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
@@ -519,7 +520,7 @@ def privacy_page(loc, locales, s, t):
     title = f"{t['nav_privacy']} - {s['subtitle']} | Undirect"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": title, "url": loc.url("privacy/"), "inLanguage": loc.code,
-         "isPartOf": {"@id": BASE + "/#site"}, "dateModified": "2026-09-10"},
+         "isPartOf": {"@id": BASE + "/#site"}, "dateModified": PRIVACY_MODIFIED},
         breadcrumb(loc, t, "privacy/", t["nav_privacy"]),
     ]}
     secs = "\n".join(
@@ -719,36 +720,38 @@ def not_found_page(locales, all_t):
 
 
 def sitemap(locales):
-    today = datetime.date.today().isoformat()
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for page in PAGES:
         for l in locales:
             out.append("<url>")
             out.append(f"<loc>{l.url(page)}</loc>")
-            out.append(f"<lastmod>{today}</lastmod>")
+            if page == "privacy/":
+                out.append(f"<lastmod>{PRIVACY_MODIFIED}</lastmod>")
             for a in locales:
                 out.append(f'<xhtml:link rel="alternate" hreflang="{a.hreflang}" href="{a.url(page)}"/>')
             out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{locales_by_code[ROOT_CODE].url(page)}"/>')
             out.append("</url>")
-    out.append(f"<url><loc>{BASE}/demo/</loc><lastmod>{today}</lastmod></url>")
-    out.append(f"<url><loc>{BASE}/game/</loc><lastmod>{today}</lastmod></url>")
-    out.append(f"<url><loc>{BASE}/parents/</loc><lastmod>{today}</lastmod></url>")
+    out.append(f"<url><loc>{BASE}/demo/</loc></url>")
+    out.append(f"<url><loc>{BASE}/game/</loc></url>")
+    out.append(f"<url><loc>{BASE}/parents/</loc></url>")
     calm = [l for l in locales if l.code in TRAP_T]
-    for page in ["what-is/"] + [trap_pages.page_path(e) for e in TRAP_ENTRIES]:
+    for page, modified in [("what-is/", None)] + [(trap_pages.page_path(e), e["last"]) for e in TRAP_ENTRIES]:
         for l in calm:
-            out.append(f"<url><loc>{l.url(page)}</loc><lastmod>{today}</lastmod>")
+            out.append(f"<url><loc>{l.url(page)}</loc>")
+            if modified:
+                out.append(f"<lastmod>{modified}</lastmod>")
             for a in calm:
                 out.append(f'<xhtml:link rel="alternate" hreflang="{a.hreflang}" href="{a.url(page)}"/>')
             out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{locales_by_code[ROOT_CODE].url(page)}"/>')
             out.append("</url>")
     for slug in ("tap-test/", "log/") if TRAP_T else ():
-        out.append(f"<url><loc>{BASE}/{slug}</loc><lastmod>{today}</lastmod>")
+        out.append(f"<url><loc>{BASE}/{slug}</loc>")
         out.append(f'<xhtml:link rel="alternate" hreflang="en" href="{BASE}/{slug}"/>')
         out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/{slug}"/>')
         out.append("</url>")
-    for slug in en_pages.SLUGS:
-        out.append(f"<url><loc>{BASE}/{slug}</loc><lastmod>{today}</lastmod>")
+    for slug, article in en_pages.PAGES.items():
+        out.append(f"<url><loc>{BASE}/{slug}</loc><lastmod>{article['modified']}</lastmod>")
         out.append(f'<xhtml:link rel="alternate" hreflang="en" href="{BASE}/{slug}"/>')
         out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/{slug}"/>')
         out.append("</url>")
