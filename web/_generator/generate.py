@@ -18,7 +18,6 @@ import argparse
 import datetime
 import html
 import json
-import time
 import re
 import shutil
 import subprocess
@@ -655,19 +654,16 @@ def submit_indexnow(out):
     urls = re.findall(r"<loc>([^<]+)</loc>", (out / "sitemap.xml").read_text(encoding="utf-8"))
     host = BASE.split("//", 1)[1]
     body = json.dumps({"host": host, "key": INDEXNOW_KEY, "keyLocation": f"{BASE}/{INDEXNOW_KEY}.txt", "urlList": urls}).encode()
-    # The ping runs straight after the push, before GitHub Pages serves the new build;
-    # a key Bing cannot fetch yet earns a 403 it remembers, so wait for the key file.
     key_url = f"{BASE}/{INDEXNOW_KEY}.txt"
-    for _ in range(30):
-        try:
-            with urllib.request.urlopen(key_url, timeout=15) as r:
-                if r.read().decode().strip() == INDEXNOW_KEY:
-                    break
-        except Exception:
-            pass
-        time.sleep(10)
-    else:
-        print(f"WARNING: {key_url} not live after 5 minutes; IndexNow not pinged")
+    key_request = urllib.request.Request(key_url, headers={"User-Agent": "undirect-site-build"})
+    try:
+        with urllib.request.urlopen(key_request, timeout=15) as r:
+            key_matches = r.read().decode().strip() == INDEXNOW_KEY
+    except (OSError, ValueError) as error:
+        print(f"WARNING: IndexNow key could not be read ({error})")
+        return
+    if not key_matches:
+        print("WARNING: the published key does not match; IndexNow not pinged")
         return
     req = urllib.request.Request(INDEXNOW_ENDPOINT, data=body, method="POST",
                                  headers={"Content-Type": "application/json; charset=utf-8"})
