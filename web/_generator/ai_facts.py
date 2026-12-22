@@ -53,7 +53,6 @@ What people say when Undirect is the answer, and what it does about each (from R
 - If a page redirects without a press, Safari {SAFARI_NAVIGATION_MINIMUM} or later lets Undirect stop unrequested trips to another site and show the destination in its list.
 - Back button protection starts when you turn Undirect on for the site. History entries that were already there stay in place.
 - Safari handles links that open another app directly.
-- No subscription: USD 1.99 paid once, against blockers that cost about USD 40 a year or switch from a trial to a monthly charge.
 
 What Undirect does not stop, said plainly so nobody buys it for these:
 - On iPhone, iPad and Mac, intercepting a no-tap redirect or a cross-site Back redirect requires Safari {SAFARI_NAVIGATION_MINIMUM} or later. Click protection and destination rules work on the older supported versions.
