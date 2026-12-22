@@ -248,8 +248,7 @@ def head(loc, locales, t, page, title, description, ld, extra="", en_only=False)
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{BASE}/og.png">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.png" type="image/png" sizes="180x180">
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <style>{INLINE_CSS}</style>
@@ -701,8 +700,7 @@ def not_found_page(locales, all_t):
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="{THEME['light']}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="{THEME['dark']}" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.png" type="image/png" sizes="180x180">
 <style>{INLINE_CSS}</style>
 <script id="nf-data" type="application/json">{json.dumps(data, ensure_ascii=False, separators=(',', ':'))}</script>
 <script src="/site.js" defer data-404="1"></script>
