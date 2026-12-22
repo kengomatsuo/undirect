@@ -3,7 +3,8 @@
 
 Internal links and assets resolve, hreflang is reciprocal and matches the sitemap,
 canonical points at the page itself, one h1 per page, titles and descriptions are
-present and unique within a language, JSON-LD parses and sitemap pages permit indexing.
+present and unique within a language, share previews match their canonical URLs,
+JSON-LD parses and sitemap pages permit indexing.
 Exits 1 on any failure."""
 import json
 import re
@@ -15,6 +16,7 @@ from urllib.parse import urldefrag, urljoin, urlparse
 from xml.etree import ElementTree
 
 BASE = "https://undirect.matsuokengo.com"
+PREVIEW_FIELDS = ("og:title", "og:type", "og:description", "og:url", "og:image", "twitter:card")
 dist = Path(sys.argv[1] if len(sys.argv) > 1 else subprocess.check_output(
     ["bash", str(Path(__file__).resolve().parents[2] / "build-dir.sh")], text=True).strip() + "/site")
 errors = []
@@ -32,6 +34,7 @@ class Page(HTMLParser):
         self.h1 = 0
         self._in = None
         self.robots = set()
+        self.preview = {}
 
     def handle_starttag(self, tag, a):
         a = dict(a)
@@ -52,10 +55,14 @@ class Page(HTMLParser):
                 self.assets.append(a["href"])
         if tag == "meta":
             name = a.get("name", "").lower()
+            content = a.get("content") or ""
             if name in {"robots", "googlebot", "bingbot"}:
-                self.robots.update(a.get("content", "").lower().replace(",", " ").split())
+                self.robots.update(content.lower().replace(",", " ").split())
             if name == "description":
-                self.desc = a.get("content")
+                self.desc = content
+            field = a.get("property") or name
+            if field in PREVIEW_FIELDS:
+                self.preview.setdefault(field, []).append(content.strip())
         if tag == "h1":
             self.h1 += 1
         if tag == "title":
@@ -114,6 +121,12 @@ for rel, pg in pages.items():
         err(f"{rel}: {pg.h1} h1")
     if pg.canonical != BASE + url:
         err(f"{rel}: canonical {pg.canonical} != {BASE + url}")
+    for field in PREVIEW_FIELDS:
+        values = pg.preview.get(field, [])
+        if len(values) != 1 or not values[0]:
+            err(f"{rel}: expected one nonempty {field}")
+    if pg.preview.get("og:url", []) != [BASE + url]:
+        err(f"{rel}: share preview URL differs from canonical")
     if not pg.lang:
         err(f"{rel}: no lang")
     if "x-default" not in pg.alts:
