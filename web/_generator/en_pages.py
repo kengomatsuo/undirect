@@ -73,12 +73,15 @@ def stop_safari_redirects(price, badge):
     price_line = f" It costs {price}, paid once." if price else ""
     return {
         "title": "How to stop Safari redirects and pop-ups on iPhone",
-        "description": "Safari's Block Pop-ups setting handles pop-up windows. Redirects, invisible click layers and swapped links are a different problem. Where the setting is, what it misses, and what covers the rest.",
+        "description": "Stop unwanted Safari redirects on iPhone. Check Block Pop-ups, close an ad that keeps coming back, and allow a sign-in window you opened on purpose.",
         "h1": "How to stop Safari redirects and pop-ups on iPhone",
         "sub": "You tapped something on a page and landed on a site you never chose. Here is what happened and what you can switch on.",
-        "body": f"""<section><h2>What a redirect or pop-under is</h2>
-<p>A redirect sends the tab you are reading to another address, often a betting, dating or fake virus-warning page. A pop-under opens a second page behind the one you are reading, so you only find it when you close the first.</p>
-<p>Both usually start with your tap. The page lays a transparent layer over its content and takes the press, or it changes where a link points between the moment your finger lands and the moment it lifts. You aimed at the article and the page's advertiser got the click.</p></section>
+        "body": f"""<section><h2>What to do if Safari keeps redirecting</h2>
+<ul>
+<li><strong>The current tab jumps to an ad when you tap Play or a link.</strong> Close that tab from Safari’s tab overview if it keeps sending you back to the ad. Open a fresh tab and type the address of the site you meant to visit.</li>
+<li><strong>An extra ad tab appears.</strong> Close the extra tab in Safari. Leave Block Pop-ups on and check the original tab before trying again.</li>
+<li><strong>A sign-in window you requested is missing.</strong> Check Safari’s site settings on Mac. If Undirect blocked the sign-in, confirm the destination and choose <strong>Allow here</strong> in Undirect to save that permission for the current site.</li>
+</ul></section>
 <section><h2>Turn on Safari's Block Pop-ups</h2>
 <p>Open Settings, tap Apps, tap Safari, and switch on Block Pop-ups. That is the path in Apple's iPhone guide, and its editions for earlier iOS versions give the same steps. Apple's article on pop-ups also warns that some of them draw a fake close button, so when in doubt close the tab instead of tapping the X. Sources: {ext(SAFARI_GUIDE, "iPhone User Guide")} and {ext(SAFARI_ARTICLE, "Apple Support article 102524")}.</p>
 <p>On a Mac, open Safari Settings, choose Websites, then Pop-up Windows to set the rule for the site you have open. {ext(MAC_POPUPS, "Apple's Mac guide")}</p></section>
