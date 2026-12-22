@@ -2,8 +2,8 @@
 """Check a built site: python3 web/_generator/validate.py [site folder, default <build-dir.sh>/site]
 
 Internal links and assets resolve, hreflang is reciprocal and matches the sitemap,
-canonical points at the page itself, one h1 per page, titles unique within a page
-type, descriptions not blank, JSON-LD parses and sitemap pages permit indexing.
+canonical points at the page itself, one h1 per page, titles and descriptions are
+present and unique within a language, JSON-LD parses and sitemap pages permit indexing.
 Exits 1 on any failure."""
 import json
 import re
@@ -95,18 +95,23 @@ for f in sorted(dist.rglob("*.html")):
     pg.feed(f.read_text(encoding="utf-8"))
     pages[rel] = pg
 
-types = {}
+metadata = {}
 content_dates = {}
 for rel, pg in pages.items():
     url = "/" + rel.removesuffix("index.html")
     if rel == "404.html":
         continue
-    kind = rel.rsplit("/", 2)[-2] if rel.count("/") and rel.rsplit("/", 2)[-2] in ("support", "privacy") else "home"
-    types.setdefault(kind, {}).setdefault(pg.title, []).append(rel)
+    for label, value in (("title", pg.title), ("description", pg.desc)):
+        normalized = " ".join((value or "").split()).casefold()
+        if not normalized or (label == "description" and len(normalized) < 20):
+            err(f"{rel}: {label} missing or short")
+            continue
+        if pg.lang:
+            first = metadata.setdefault((pg.lang.casefold(), label, normalized), rel)
+            if first != rel:
+                err(f"{rel}: duplicate {label} within {pg.lang} (also on {first})")
     if pg.h1 != 1:
         err(f"{rel}: {pg.h1} h1")
-    if not pg.desc or len(pg.desc) < 20:
-        err(f"{rel}: description missing or short")
     if pg.canonical != BASE + url:
         err(f"{rel}: canonical {pg.canonical} != {BASE + url}")
     if not pg.lang:
@@ -143,14 +148,6 @@ for rel, pg in pages.items():
             continue
         if not resolve(path).exists():
             err(f"{rel}: broken {href}")
-
-# Titles repeat across languages that share a word ("Support", "Privasi"); each URL
-# still has its own hreflang, so only a repeat inside one language would be a fault.
-for kind, titles in types.items():
-    for t, rels in titles.items():
-        langs = [pages[r].lang for r in rels]
-        if len(set(langs)) != len(langs):
-            err(f"{kind}: duplicate title {t!r} within one language {rels}")
 
 sm = ElementTree.parse(dist / "sitemap.xml")
 sitemap_ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
