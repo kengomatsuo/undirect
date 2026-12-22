@@ -84,7 +84,8 @@ def stop_safari_redirects(price, badge):
 </ul></section>
 <section><h2>Turn on Safari's Block Pop-ups</h2>
 <p>Open Settings, tap Apps, tap Safari, and switch on Block Pop-ups. That is the path in Apple's iPhone guide, and its editions for earlier iOS versions give the same steps. Apple's article on pop-ups also warns that some of them draw a fake close button, so when in doubt close the tab instead of tapping the X. Sources: {ext(SAFARI_GUIDE, "iPhone User Guide")} and {ext(SAFARI_ARTICLE, "Apple Support article 102524")}.</p>
-<p>On a Mac, open Safari Settings, choose Websites, then Pop-up Windows to set the rule for the site you have open. {ext(MAC_POPUPS, "Apple's Mac guide")}</p></section>
+<p>On a Mac, open Safari Settings, choose Websites, then Pop-up Windows to set the rule for the site you have open. {ext(MAC_POPUPS, "Apple's Mac guide")}</p>
+<p>Setting up Safari on a child’s iPhone or iPad? The <a href="/parents/">printable Safari guide for parents and carers</a> walks through four free settings.</p></section>
 <section><h2>What that setting does not stop</h2>
 <p>Apple describes the switch in a few lines and leaves its limits unlisted. These four things are not pop-up windows opened by a script, which is why a phone with Block Pop-ups on can still end up somewhere you did not choose:</p>
 <ul>
