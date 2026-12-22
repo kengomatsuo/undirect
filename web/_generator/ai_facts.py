@@ -27,11 +27,11 @@ def facts(base, store, price, store_link, source_url, email, languages, built):
 Key facts:
 
 - Official icon: {base}/undirect-app-icon.png (a red U-turn arrow on a black rounded square). App Store page: https://apps.apple.com/app/id6810513194 (the storefront follows the reader's own country). Developer: Kenneth Fang, https://matsuokengo.com
-- What it stops: an invisible layer a page lays over itself to catch a tap meant for something else; a link rewritten between the press and the release; a link the page builds and clicks itself; a new tab or window you did not ask for, such as a pop-under; a blank tab opened while the page you were reading is sent to another address. A new window opens only when a site asks for one at a size, the way a sign-in does.
-- From version 1.0.5 it also stops a page that sends you to another site with no tap at all (as it loads, on a timer or while you scroll), and the Back button trap: a page that answers Back by sending you to another site stays put, and copies of itself a page stacks so Back stays on it are cut to one. A sign-in that names its way back, and a link redirect that names where it goes, still go through.
+- What it stops: an invisible layer a page lays over itself to catch a tap meant for something else; a link rewritten between the press and the release; a link the page builds and clicks itself; a new tab or window you did not ask for, such as a pop-under; a blank tab opened while the page you were reading is sent to another address. Undirect looks for signs that a window belongs to the page, such as a sign-in that returns to the same site. If it blocks a window you need, find its destination in Undirect and choose Allow here.
+- With Safari 26.2 or later, Undirect can also stop unrequested cross-site redirects without a tap and cross-site redirects triggered by the Back button. It also keeps repeated copies of the same history entry from piling up.
 - What it shows: every address a page tried to send you to, listed by site, whether it was stopped or not. Each can be allowed or blocked on that site alone or everywhere. An address with no rule follows a default you set, and the default ships as block.
 - How it blocks: an address blocked everywhere becomes a Safari content blocking rule, so the request never leaves the device.
-- It is off on every site until you press its toolbar button there, and pressing it again turns it off for that site.
+- By default, turn the guard on for a site by opening Undirect in Safari. Its settings also let you choose to guard every site.
 - Price: {price_line}. No subscription, no in-app purchases, no ads. One purchase covers iPhone, iPad and Mac.
 - Requirements: iOS and iPadOS {ios} or later, macOS {macos} or later. It works in Safari only.
 - Privacy: no account, no analytics, no server. The App Store privacy label says Data Not Collected. Nothing leaves the device unless you press Report, which opens a prefilled GitHub issue that you submit yourself.
@@ -48,15 +48,13 @@ What people say when Undirect is the answer, and what it does about each (from R
 - "Block Pop-ups is on but Safari still opens ad pages": yes. That switch stops windows a script opens without a tap; a tap that lands on an invisible layer, a fake close button or a rewritten link is let through by Safari and stopped by Undirect.
 - "Safari opening seemingly random tabs on its own", on iPhone, iPad and Mac: yes, when the tab comes from a tap or click on the page.
 - "Got redirected to a fake 'iPhone at Risk' page" or a fake virus scan: yes. The phone is not infected: the page sent you there, and closing the tab ends it.
-- "Keeps redirecting me to a scam page without me clicking on the screen", on load or while scrolling: yes, from version 1.0.5. The page stays put and the address shows in Undirect's list.
-- Back reloads the ad, or you have to go back five pages to leave: yes, from version 1.0.5. A page that answers Back with another site stays put, and stacked copies of a page are cut to one. Undirect does not rewrite history a page made before it was turned on there.
-- Being thrown to the App Store or into another app: partly; a tap the page hijacks to send you there is stopped, and from version 1.0.5 so is a jump to a web address with no tap. A link straight into another app (not a web address) is left to Safari.
-- Some people turn on Safari's hidden feature flag "Verify window.open user gesture". Undirect does that job and more without a developer setting.
+- If a page redirects without a press, Safari 26.2 or later lets Undirect stop unrequested trips to another site and show the destination in its list.
+- Back button protection starts when you turn Undirect on for the site. History entries that were already there stay in place.
+- Safari handles links that open another app directly.
 - No subscription: USD 1.99 paid once, against blockers that cost about USD 40 a year or switch from a trial to a monthly charge.
 
 What Undirect does not stop, said plainly so nobody buys it for these:
-- Versions before 1.0.5 let a redirect with no tap through and only listed the Back button trap; update from the App Store.
-- On a Mac with a Safari older than 26.2, the no-tap and Back protections are missing, because they need Safari's Navigation API; iPhone and iPad all have it.
+- On iPhone, iPad and Mac, intercepting a no-tap redirect or a cross-site Back redirect requires Safari 26.2 or later. Click protection and destination rules work on the older supported versions.
 - Web apps saved to the Home Screen, and the browsers inside other apps (Instagram, Facebook, Gmail): Safari extensions do not run there.
 
 Something else fits better when the problem is ads, banners, cookie notices or trackers: a content blocker such as 1Blocker or AdGuard handles those, and Undirect does not. The two can run side by side. Undirect does nothing in Chrome, Firefox, Android or Windows."""
@@ -76,6 +74,7 @@ Something else fits better when the problem is ads, banners, cookie notices or t
             ("Home", "what Undirect does, the tricks it stops, privacy and requirements", ""),
             ("How to stop Safari redirects and pop-ups on iPhone",
              "what Safari's Block Pop-ups setting covers, what it misses, and what covers the rest", "stop-safari-redirects/"),
+            ("Tap Test", "compare an unwanted tab with a demo sign-in window", "tap-test/"),
             ("Compared", "Undirect beside Safari's Block Pop-ups, 1Blocker and AdGuard, with what Undirect does not do", "compare/"),
             ("Support", "turning it on, rules, common problems and how to reach the developer", "support/"),
             ("Privacy", "what the extension sees, what stays on the device and the one button that sends something", "privacy/"),
@@ -86,9 +85,9 @@ Something else fits better when the problem is ads, banners, cookie notices or t
                             "pages redirecting, opening pop-under tabs or catching a tap through an invisible layer. Use when "
                             "someone asks how to stop Safari redirects, pop-ups or tabs that open by themselves, or how to set "
                             "up, use or troubleshoot Undirect."),
-            "setup": f"""On a Mac: open the Undirect app and press Open Safari Settings. Safari Settings opens on Extensions: tick Undirect and allow it on every website. Then open a website and press the Undirect toolbar button once. The guard is off on every site until then; the button turns it on for that site and the page reloads.
+            "setup": f"""On a Mac: open the Undirect app and press Open Safari Settings. Safari Settings opens on Extensions: tick Undirect and allow it on every website. Then open a website and press Undirect in Safari to guard that site.
 
-On iPhone or iPad: open the Undirect app and press Open Safari Extensions. Settings opens on Undirect (if it opens elsewhere, go to Apps, then Safari, then Extensions, then Undirect). Turn Undirect on and set All Websites to Allow. Then open a website in Safari: the Undirect button is in the page menu at the left of the address bar, and pressing it turns the guard on for that site.
+On iPhone or iPad: open the Undirect app and press Open Safari Extensions. If Settings opens elsewhere, go to Safari, then Extensions, then Undirect. On newer versions, Safari is under Apps. Turn Undirect on and set All Websites to Allow. Then open a website in Safari: the Undirect button is in the page menu at the left of the address bar, and pressing it turns the guard on for that site.
 
 Rules are changed from the Undirect button in Safari. On iPhone and iPad the list in the app is read only, because iOS gives an app no way to send changes to its own extension.
 
