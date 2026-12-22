@@ -22,13 +22,13 @@ import re
 import shutil
 import subprocess
 import sys
-import urllib.error
 import urllib.request
 from pathlib import Path
 
 import ai_facts
 import ai_files
 import en_pages
+import indexnow
 import trap_pages
 
 HERE = Path(__file__).resolve().parent
@@ -61,7 +61,6 @@ FILM_POSTER = "/media/film-poster-960.avif"
 WATCH_PAGE = "watch/"
 # IndexNow keys are public by design: the file <key>.txt at the site root proves ownership.
 INDEXNOW_KEY = "7020d84fa34667c5e4724f4fee4cef45"  # replaced 2026-11-20: Bing kept answering 403 for the first key
-INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
 # Cloudflare Web Analytics for *.matsuokengo.com (one site, split by host); traffic.ts in claude-house-rules reads it.
 CF_BEACON = '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "ca9784aea0cc4bf699f79f2ac42e5e31"}\'></script>'
 THEME = {"light": "#f7f6f4", "dark": "#0b0b0d"}
@@ -693,35 +692,6 @@ def write_trap_pages(out, locales, all_t):
     return n
 
 
-def submit_indexnow(out):
-    """Tell IndexNow about every sitemap URL. Prints the HTTP status and never raises."""
-    urls = re.findall(r"<loc>([^<]+)</loc>", (out / "sitemap.xml").read_text(encoding="utf-8"))
-    host = BASE.split("//", 1)[1]
-    body = json.dumps({"host": host, "key": INDEXNOW_KEY, "keyLocation": f"{BASE}/{INDEXNOW_KEY}.txt", "urlList": urls}).encode()
-    key_url = f"{BASE}/{INDEXNOW_KEY}.txt"
-    key_request = urllib.request.Request(key_url, headers={"User-Agent": "undirect-site-build"})
-    try:
-        with urllib.request.urlopen(key_request, timeout=15) as r:
-            key_matches = r.read().decode().strip() == INDEXNOW_KEY
-    except (OSError, ValueError) as error:
-        print(f"WARNING: IndexNow key could not be read ({error})")
-        return
-    if not key_matches:
-        print("WARNING: the published key does not match; IndexNow not pinged")
-        return
-    req = urllib.request.Request(INDEXNOW_ENDPOINT, data=body, method="POST",
-                                 headers={"Content-Type": "application/json; charset=utf-8"})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            status = r.status
-    except urllib.error.HTTPError as e:
-        status = e.code
-    except Exception as e:
-        print(f"WARNING: IndexNow not reached ({e})")
-        return
-    print(f"IndexNow: HTTP {status} for {len(urls)} URLs" + ("" if status in (200, 202) else " (WARNING: not 200/202)"))
-
-
 # ------------------------------------------------------------------ extras
 
 def not_found_page(locales, all_t):
@@ -822,11 +792,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--output-dir", default=subprocess.check_output(["bash", str(REPO / "build-dir.sh")], text=True).strip() + "/site")
     ap.add_argument("--check", action="store_true", help="validate strings only, write nothing")
-    ap.add_argument("--indexnow", action="store_true", help="submit the built sitemap URLs to IndexNow and exit")
+    indexnow_phase = ap.add_mutually_exclusive_group()
+    indexnow_phase.add_argument("--prepare-indexnow", action="store_true", help="prepare changed sitemap URLs for deployment")
+    indexnow_phase.add_argument("--indexnow", action="store_true", help="send the prepared URLs after deployment")
     args = ap.parse_args()
     out = Path(args.output_dir).resolve()
+    if args.prepare_indexnow:
+        indexnow.prepare(BASE, out, out.parent / "indexnow-plan.json")
+        return
     if args.indexnow:
-        submit_indexnow(out)
+        indexnow.notify(BASE, INDEXNOW_KEY, out.parent / "indexnow-plan.json")
         return
 
     locales = [Locale(e) for e in load(HERE / "locales.json")]

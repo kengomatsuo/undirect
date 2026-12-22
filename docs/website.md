@@ -82,7 +82,7 @@ English variants share `en-us`. The `cta_get` string is the image's alt text.
 
 ## IndexNow
 
-The key is `INDEXNOW_KEY` in `generate.py` (public by design); the build writes `<key>.txt` at the site root. After the deploy, `deploy.sh web` runs `generate.py --indexnow`, which POSTs every sitemap URL to `api.indexnow.org` and prints the HTTP status. Anything but 200 or 202 prints a warning and never fails the deploy.
+The build publishes the IndexNow key and a manifest of canonical sitemap page digests. Before deploying, `web/deploy.sh web` compares the build with the live manifest. After deploying, it sends the added, updated and removed URLs to IndexNow. The first manifest release establishes the baseline. An unsuccessful notification retains the release plan beside the site build. Retry that plan with `python3 web/_generator/generate.py --indexnow` once the new manifest is live.
 
 ## Files for AI assistants and agents
 
