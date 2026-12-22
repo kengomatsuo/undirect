@@ -301,9 +301,9 @@ def calm_body(e, t, code, badge, links, price, alert_href=None):
                           f'<section><h2>{r("calm_addr_again_h")}</h2>{P("calm_addr_again")}</section>')
     tricks = [x for x in TRICKS_ORDER if x in e["tricks"]]
     why = P(pre + "why") + P("calm_why_ad") + P("calm_why_not_you") + "".join(P(f"trick_{x}_why") for x in tricks)
-    stop = (P("calm_stop_enough") + P("calm_stop_safari") + "".join(P(f"trick_{x}_safari") for x in tricks)
-            + P("calm_stop_undirect") + "".join(P(f"trick_{x}_undirect") for x in tricks) + P("calm_stop_limits")
-            + f'<div class="cta-row">{badge}</div>')
+    stop = (P("calm_stop_enough") + "".join(P(f"trick_{x}_safari") for x in tricks)
+            + P("calm_stop_undirect") + "".join(P(f"trick_{x}_undirect") for x in tricks)
+            + f'<p><a href="{links["prevention"]}">{r("calm_stop_h")}</a></p><div class="cta-row">{badge}</div>')
     return f"""<div class="page">
 <div class="page-head">
 {chr(10).join(head)}
@@ -348,6 +348,8 @@ def index_body(items, t, loc_href):
         if action == "password":
             parts.append(f'<p>{esc(t["calm_did_password_apple"])}</p>')
     parts.append("</section>")
+    parts.append(f'<section id="prevention"><h2>{esc(t["calm_stop_h"])}</h2>'
+                 f'<p>{esc(t["calm_stop_safari"])}</p><p>{esc(t["calm_stop_limits"])}</p></section>')
     for topic in ("mac", "rare"):
         parts.append(f'<section><h2>{esc(t[f"calm_{topic}_h"])}</h2><p>{esc(t[f"calm_{topic}"])}</p></section>')
     parts.append("</div></div>")

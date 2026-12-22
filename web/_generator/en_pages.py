@@ -95,7 +95,7 @@ def stop_safari_redirects(price, badge):
 </ul>
 <p>Why the switch lets these through, and what each of Safari's other settings covers, is on <a href="/safari-popups-still-open/">Block Pop-ups is on, and Safari still opens ad pages</a>. If the trouble is tabs, read <a href="/stop-safari-new-tabs/">how to stop Safari opening new tabs by itself</a>.</p></section>
 <section><h2>Undirect covers that part</h2>
-<p>Undirect is a Safari extension for iPhone, iPad and Mac. It removes click-catching overlays, restores swapped links, and looks for signs that a new window belongs to the page, such as a sign-in that returns to the same site. If a sign-in you wanted is blocked, open Undirect in Safari, find that destination and choose <strong>Allow here</strong>. Undirect remembers that destination on the current site.</p>
+<p>Undirect is a Safari extension for iPhone, iPad and Mac. It removes click-catching overlays, restores swapped links, and looks for signs that a new window belongs to the page, such as a sign-in that returns to the same site.</p>
 <p>Open Undirect in Safari to turn it on for your current site. It runs on iOS and iPadOS 17 or later. Stopping an unwanted cross-site redirect that happens without a click or after pressing Back requires Safari {SAFARI_NAVIGATION_MINIMUM} or later on iPhone, iPad or Mac.{price_line}</p>
 <div class="cta-row">{badge}</div>
 <p><a href="/safari-popup-blockers/">Compare Safari pop-up and redirect blockers</a>.</p></section>
