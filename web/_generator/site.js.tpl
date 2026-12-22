@@ -1,5 +1,4 @@
-/* Language routing. English lives at the site root; every other language under /<code>/.
-   A visitor who picked a language, or whose browser asks for one, is sent there from the root pages. */
+/* Keep the chosen language for the 404 page. Document URLs stay where the visitor opens them. */
 (function () {
   var LANGS = /*LANGS*/{};
   var KEY = "undirect_lang";
@@ -55,12 +54,13 @@
     if (a) store(a.getAttribute("data-lang"));
   });
 
-  var html = document.documentElement;
-  if (html.hasAttribute("data-root") && !new URLSearchParams(location.search).has("stay")) {
-    var target = choose();
-    if (target && target !== "root") {
-      var page = html.getAttribute("data-page") || "";
-      location.replace("/" + target + "/" + page + location.search + location.hash);
+  if (location.search || location.hash) {
+    var links = document.querySelectorAll("a[data-lang]");
+    for (var i = 0; i < links.length; i++) {
+      var target = new URL(links[i].href);
+      target.search = location.search;
+      target.hash = location.hash;
+      links[i].href = target.href;
     }
   }
 })();

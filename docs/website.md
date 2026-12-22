@@ -11,8 +11,7 @@ the repo that macOS empties of anything untouched for three days.
 - `web/deploy.sh check` generates the site and runs `web/_generator/validate.py`:
   internal links and assets resolve, hreflang is reciprocal, every page is in the
   sitemap, one h1 per page, canonical equals the page's own URL, JSON-LD parses.
-- `web/deploy.sh serve` serves the built site at `http://127.0.0.1:8790`. Add `?stay`
-  to a root URL to stop the language redirect.
+- `web/deploy.sh serve` serves the built site at `http://127.0.0.1:8790`.
 - `web/deploy.sh web` runs the check, then `wrangler deploy --assets <the built site>` from
   `web-host/` (wrangler pinned in its `package.json`). Unknown paths get `404.html` with a
   404 status and a folder without its slash redirects to it, as GitHub Pages did. A static
@@ -39,11 +38,9 @@ middot in a string.
 
 English (`en-GB`) is the root: `/`, `/support/`, `/privacy/`. Every other store
 language lives under its lowercased code (`/ja/`, `/zh-hant/`, `/pt-br/`, `/no/`).
-`/demo/` is English only and is not generated. `/stop-safari-redirects/` and `/compare/` are English only, generated from `web/_generator/en_pages.py`, carry hreflang `en` and `x-default` only, and are linked from the root footer. `site.js` sends a root visitor to
-their language once, from a saved choice (`localStorage` `undirect_lang`) or the
-browser's language list; picking a language in the menu saves the choice, and
-picking English stops further redirects. Crawlers never run it, so the root
-page is real content.
+`/demo/` is English only and is not generated. `/stop-safari-redirects/` and `/compare/` are English only, generated from `web/_generator/en_pages.py`, carry hreflang `en` and `x-default` only, and are linked from the root footer. Visitors choose translations through the existing
+language menu. The links keep the current query and section anchor. The 404 page
+uses the stored menu choice or the browser’s language list for its explanation.
 
 ## What each page carries
 
