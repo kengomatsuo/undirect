@@ -1,0 +1,5 @@
+# Individual demo scenarios are fictional pages. The /demo/ landing page is a search result.
+/demo/:scenario
+  X-Robots-Tag: noindex
+/demo/:scenario/*
+  X-Robots-Tag: noindex
