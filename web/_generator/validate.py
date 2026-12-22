@@ -10,7 +10,7 @@ import subprocess
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urldefrag, urlparse
+from urllib.parse import urldefrag, urljoin, urlparse
 from xml.etree import ElementTree
 
 BASE = "https://undirect.matsuokengo.com"
@@ -76,6 +76,14 @@ def resolve(path):
     p = dist / path.lstrip("/")
     return p / "index.html" if p.is_dir() else p
 
+
+# The benign demo has a real fallback destination before its script sets a separate host.
+fine_demo = Page()
+fine_demo.feed((dist / "demo/fine/index.html").read_text(encoding="utf-8"))
+for link in fine_demo.links:
+    path = urljoin("/demo/fine/", urlparse(link).path)
+    if not resolve(path).is_file():
+        err(f"demo/fine/: broken {link}")
 
 pages = {}
 for f in sorted(dist.rglob("*.html")):

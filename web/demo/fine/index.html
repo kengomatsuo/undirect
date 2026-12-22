@@ -29,7 +29,7 @@
   <div class="by">By Dae-jung Park · 6 min read</div>
   <div class="hero"></div>
   <p>Volunteers rebuilt the lower stairs over three weekends, and the footbridge at the second stream is back. Expect mud above the tree line until the end of the month.</p>
-  <p>Conditions are reported by walkers each morning. For the full forecast, read the <a id="outbound" href="OUTBOUND">mountain forecast from Highcol Weather</a>, which publishes it separately.</p>
+  <p>Conditions are reported by walkers each morning. For the full forecast, read the <a id="outbound" href="/demo/fine/outbound/">mountain forecast from Highcol Weather</a>, which publishes it separately.</p>
   <div class="actions"><button id="share">Share this report</button></div>
 </main>
 <footer>Trailpress is a fictional site made for the Undirect demo.</footer>
@@ -37,7 +37,8 @@
 <script>
   // Nothing here is hostile. The page asks for a sized sign-in window itself,
   // and the forecast link goes to another site because the reader pressed it.
-  document.getElementById("outbound").href = DEMO.site("highcol") + "/demo/fine/outbound/";
+  const forecastLink = document.getElementById("outbound");
+  forecastLink.href = new URL(forecastLink.pathname, DEMO.site("highcol"));
   document.getElementById("signin").addEventListener("click", () => {
     window.open(DEMO.site("accounts-demo") + "/demo/fine/signin/", "signin", "popup,width=460,height=620");
   });
