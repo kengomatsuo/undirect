@@ -614,7 +614,8 @@ def log_page(loc, locales, t, tt):
                           {"@type": "DataDownload", "encodingFormat": "application/rss+xml", "contentUrl": f"{BASE}/log/feed.xml"}]},
         breadcrumb(loc, t, page, tt["log_h1"])]}
     if TRAP_DAYS:
-        ld["@graph"][0]["temporalCoverage"] = f"{TRAP_DAYS[0]['date']}/{TRAP_DAYS[-1]['date']}"
+        # The live log gains new entries between site builds.
+        ld["@graph"][0]["temporalCoverage"] = f"{TRAP_DAYS[0]['date']}/.."
     by_host = {e["host"]: e for e in TRAP_ENTRIES if e["type"] == "address"}
     by_words = {e["words"]: e for e in TRAP_ENTRIES if e["type"] == "alert"}
     def calm_href(key):
