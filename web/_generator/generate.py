@@ -572,7 +572,8 @@ def calm_page(e, loc, locales, t, tt):
     if e.get("next_alert"):
         e = {**e, "next_alert": {**e["next_alert"], "href": loc.href(f"what-is/{e['next_alert']['slug']}/")}}
     price = f"${PRICE[0]}" if PRICE[0] and PRICE[1] == "USD" else None
-    body = trap_pages.calm_body(e, tt, loc.code, badge_html(loc, t["cta_get"], "what-is"), {"log": "/log/"}, price)
+    links = {"log": "/log/", "recovery": f'{loc.href("what-is/")}#recovery'}
+    body = trap_pages.calm_body(e, tt, loc.code, badge_html(loc, t["cta_get"], "what-is"), links, price)
     ld = trap_pages.calm_ld(e, tt, loc.url(page), loc.code, person())
     ld["@graph"].append(breadcrumb(loc, t, page, trap_pages.calm_title(e, tt, loc.code)))
     return document(loc, locales, t, page, title, trap_pages.calm_description(e, tt), ld, body,

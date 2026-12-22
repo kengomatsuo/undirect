@@ -279,8 +279,7 @@ def facts_html(e, t, code):
 
 
 def calm_body(e, t, code, badge, links, price, alert_href=None):
-    """The calm page, in the order docs/research/trap-pages-copy.md sets: the answer, the one action,
-    the proof, what to do, what to do if you already did something, why, the facts, how to stop it."""
+    """One incident's evidence and immediate action, with the shared recovery guide linked below."""
     a = e["type"] == "alert"
     v = {"host": e["host"] or "", "words": e["words"] or "", "first_seen": e["first"], "last_seen": e["last"],
          "days": e["days"], "next_host": e.get("next_last") or "", "price": price or "$1.99"}
@@ -298,8 +297,6 @@ def calm_body(e, t, code, badge, links, price, alert_href=None):
     if not a and e.get("next_alert"):
         head.append(f'<p>{render(t["calm_addr_next_alert"], code, {"alert": e["next_alert"]["href"]}, next_words=e["next_alert"]["words"])}</p>')
     now = ["calm_now_close", "calm_now_stuck"] + (["calm_alert_now_dont"] if a else ["calm_addr_now_back", "calm_addr_now_next"]) + ["calm_now_clean"]
-    did = "".join(f'<h3>{r(f"calm_did_{k}_h")}</h3>{P(f"calm_did_{k}")}' + (P("calm_did_password_apple") if k == "password" else "")
-                  for k in ("tapped", "password", "card", "app", "profile", "calendar", "called"))
     addr_q = "" if a else (f'<section><h2>{r("calm_addr_virus_h")}</h2>{P("calm_addr_virus")}</section>'
                           f'<section><h2>{r("calm_addr_again_h")}</h2>{P("calm_addr_again")}</section>')
     tricks = [x for x in TRICKS_ORDER if x in e["tricks"]]
@@ -313,13 +310,11 @@ def calm_body(e, t, code, badge, links, price, alert_href=None):
 </div>
 <div class="prose">
 <section><h2>{r("calm_now_h")}</h2><ol>{"".join(f"<li>{r(k)}</li>" for k in now)}</ol></section>
-<section><h2>{r("calm_did_h")}</h2>{did}</section>
+<p><a href="{links["recovery"]}">{r("calm_did_h")}</a></p>
 {addr_q}
 <section><h2>{r("calm_why_h")}</h2>{why}</section>
 <section><h2>{r("calm_facts_h")}</h2>{facts_html(e, t, code)}<p class="note">{r("calm_facts_note")}</p></section>
 <section><h2>{r("calm_stop_h")}</h2>{stop}</section>
-<section><h2>{r("calm_mac_h")}</h2>{P("calm_mac")}</section>
-<section><h2>{r("calm_rare_h")}</h2>{P("calm_rare")}</section>
 <p class="byline">{r(pre + "byline")}</p>
 </div>
 </div>"""
@@ -332,7 +327,6 @@ def calm_ld(e, t, url, lang, person):
          "inLanguage": lang, "author": person, "datePublished": e["first"], "dateModified": e["last"]},
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": strip("calm_now_h"), "acceptedAnswer": {"@type": "Answer", "text": strip("calm_now_close")}},
-            {"@type": "Question", "name": strip("calm_rare_h"), "acceptedAnswer": {"@type": "Answer", "text": strip("calm_rare")}},
         ] + ([] if e["type"] == "alert" else [
             {"@type": "Question", "name": strip("calm_addr_virus_h").replace("{host}", e["host"]),
              "acceptedAnswer": {"@type": "Answer", "text": strip("calm_addr_virus")}}])},
@@ -348,6 +342,14 @@ def index_body(items, t, loc_href):
     if alerts:
         parts.append(f'<section><h2>{esc(t["index_alerts"])}</h2><ul class="scam-list">{"".join(li(e) for e in alerts)}</ul></section>')
     parts.append(f'<section><h2>{esc(t["index_addrs"])}</h2><ul class="scam-list">{"".join(li(e) for e in addrs)}</ul></section>')
+    parts.append(f'<section id="recovery"><h2>{esc(t["calm_did_h"])}</h2>')
+    for action in ("tapped", "password", "card", "app", "profile", "calendar", "called"):
+        parts.append(f'<h3>{esc(t[f"calm_did_{action}_h"])}</h3><p>{esc(t[f"calm_did_{action}"])}</p>')
+        if action == "password":
+            parts.append(f'<p>{esc(t["calm_did_password_apple"])}</p>')
+    parts.append("</section>")
+    for topic in ("mac", "rare"):
+        parts.append(f'<section><h2>{esc(t[f"calm_{topic}_h"])}</h2><p>{esc(t[f"calm_{topic}"])}</p></section>')
     parts.append("</div></div>")
     return "".join(parts)
 
