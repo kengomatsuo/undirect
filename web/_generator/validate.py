@@ -3,7 +3,8 @@
 
 Internal links and assets resolve, hreflang is reciprocal and matches the sitemap,
 canonical points at the page itself, one h1 per page, titles unique within a page
-type, descriptions not blank, JSON-LD parses. Exits 1 on any failure."""
+type, descriptions not blank, JSON-LD parses and sitemap pages permit indexing.
+Exits 1 on any failure."""
 import json
 import re
 import subprocess
@@ -30,7 +31,7 @@ class Page(HTMLParser):
         self.canonical = self.title = self.desc = self.lang = None
         self.h1 = 0
         self._in = None
-        self.meta = {}
+        self.robots = set()
 
     def handle_starttag(self, tag, a):
         a = dict(a)
@@ -50,10 +51,10 @@ class Page(HTMLParser):
             elif a.get("rel") in ("stylesheet", "icon", "apple-touch-icon", "manifest"):
                 self.assets.append(a["href"])
         if tag == "meta":
-            n = a.get("name") or a.get("property")
-            if n:
-                self.meta[n] = a.get("content")
-            if a.get("name") == "description":
+            name = a.get("name", "").lower()
+            if name in {"robots", "googlebot", "bingbot"}:
+                self.robots.update(a.get("content", "").lower().replace(",", " ").split())
+            if name == "description":
                 self.desc = a.get("content")
         if tag == "h1":
             self.h1 += 1
@@ -87,11 +88,12 @@ for link in fine_demo.links:
 
 pages = {}
 for f in sorted(dist.rglob("*.html")):
-    if f.relative_to(dist).parts[0] == "demo":
+    rel = f.relative_to(dist).as_posix()
+    if rel.startswith("demo/") and rel != "demo/index.html":
         continue
     pg = Page()
     pg.feed(f.read_text(encoding="utf-8"))
-    pages[f.relative_to(dist).as_posix()] = pg
+    pages[rel] = pg
 
 types = {}
 content_dates = {}
@@ -120,12 +122,10 @@ for rel, pg in pages.items():
                 err(f"{rel}: hreflang {code} -> missing {href}")
             else:
                 back = pages.get(target.relative_to(dist).as_posix())
-                if back and back.alts.get(pg.lang) != pg.canonical and pg.lang in back.alts and back.alts[pg.lang] != pg.canonical:
+                if back and back.alts.get(pg.lang) != pg.canonical:
                     err(f"{rel}: hreflang not reciprocal with {href}")
-    if pg.alts.get(pg.lang) != pg.canonical and pg.lang not in ("en-US",):
-        # the page's own language must list itself
-        if pg.lang not in pg.alts or pg.alts[pg.lang] != pg.canonical:
-            err(f"{rel}: self hreflang {pg.lang} missing")
+    if pg.alts.get(pg.lang) != pg.canonical:
+        err(f"{rel}: self hreflang {pg.lang} missing")
     for block in pg.ld:
         try:
             graph = json.loads(block).get("@graph", [])
@@ -164,8 +164,18 @@ for entry in sm.findall("s:url", sitemap_ns):
     modified = entry.findtext("s:lastmod", namespaces=sitemap_ns)
     if modified != content_dates.get(loc):
         err(f"sitemap: {loc} lastmod differs from the page's structured data")
-    if not resolve(urlparse(loc).path).exists():
-        err(f"sitemap: missing {loc}")
+    path = resolve(urlparse(loc).path)
+    rel = path.relative_to(dist).as_posix()
+    page = pages.get(rel)
+    if page is None or page.canonical != loc:
+        err(f"sitemap: {loc} needs a published canonical page")
+        continue
+    if page.robots & {"noindex", "none"}:
+        err(f"sitemap: {loc} forbids indexing")
+    alternates = {link.attrib["hreflang"]: link.attrib["href"]
+                  for link in entry.findall("{http://www.w3.org/1999/xhtml}link")}
+    if alternates != page.alts:
+        err(f"sitemap: {loc} hreflang differs from the page")
 if len(set(locs)) != len(locs):
     err("sitemap: duplicate loc")
 for rel in pages:

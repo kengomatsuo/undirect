@@ -731,9 +731,7 @@ def sitemap(locales):
                 out.append(f'<xhtml:link rel="alternate" hreflang="{a.hreflang}" href="{a.url(page)}"/>')
             out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{locales_by_code[ROOT_CODE].url(page)}"/>')
             out.append("</url>")
-    out.append(f"<url><loc>{BASE}/demo/</loc></url>")
-    out.append(f"<url><loc>{BASE}/game/</loc></url>")
-    out.append(f"<url><loc>{BASE}/parents/</loc></url>")
+    english_pages = ["demo/", "game/", "parents/"]
     calm = [l for l in locales if l.code in TRAP_T]
     for page, modified in [("what-is/", None)] + [(trap_pages.page_path(e), e["last"]) for e in TRAP_ENTRIES]:
         for l in calm:
@@ -744,7 +742,9 @@ def sitemap(locales):
                 out.append(f'<xhtml:link rel="alternate" hreflang="{a.hreflang}" href="{a.url(page)}"/>')
             out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{locales_by_code[ROOT_CODE].url(page)}"/>')
             out.append("</url>")
-    for slug in ("tap-test/", "log/") if TRAP_T else ():
+    if TRAP_T:
+        english_pages.extend(("tap-test/", "log/"))
+    for slug in english_pages:
         out.append(f"<url><loc>{BASE}/{slug}</loc>")
         out.append(f'<xhtml:link rel="alternate" hreflang="en" href="{BASE}/{slug}"/>')
         out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/{slug}"/>')
