@@ -278,32 +278,30 @@ def facts_html(e, t, code):
     return f'<div class="table-wrap"><table class="facts"><tbody>\n{trs}\n</tbody></table></div>'
 
 
-def calm_body(e, t, code, badge, links, price, alert_href=None):
+def calm_body(e, t, code, links):
     """One incident's evidence and immediate action, with the shared recovery guide linked below."""
     a = e["type"] == "alert"
     v = {"host": e["host"] or "", "words": e["words"] or "", "first_seen": e["first"], "last_seen": e["last"],
-         "days": e["days"], "next_host": e.get("next_last") or "", "price": price or "$1.99"}
+         "days": e["days"], "next_host": e.get("next_last") or ""}
     r = lambda key, **kw: render(t[key], code, links, **{**v, **kw})
     P = lambda key, **kw: f"<p>{r(key, **kw)}</p>"
     pre = "calm_alert_" if a else "calm_addr_"
     proof = pre + ("proof_once" if e["days"] == 1 else "proof_many")
     if not a and not e.get("next_last"):
         proof = None  # the proof line names where it went on to; with nowhere seen it would be a false sentence
-    head = [f'<h1>{esc(calm_h1(e, t))}</h1>', f'<p class="calm">{r(pre + "lead")}</p>', f'<p class="calm">{r(pre + "lead_2")}</p>']
+    head = [f'<h1>{esc(calm_h1(e, t))}</h1>', f'<p class="calm">{r(pre + "lead")}</p>']
     if proof:
         head.append(f'<p class="proof">{r(proof)}</p>')
     if not a and e.get("fills_back"):
         head.append(P("calm_addr_fills_back"))
     if not a and e.get("next_alert"):
         head.append(f'<p>{render(t["calm_addr_next_alert"], code, {"alert": e["next_alert"]["href"]}, next_words=e["next_alert"]["words"])}</p>')
-    now = ["calm_now_close", "calm_now_stuck"] + (["calm_alert_now_dont"] if a else ["calm_addr_now_back", "calm_addr_now_next"]) + ["calm_now_clean"]
+    now = ["calm_now_close", "calm_now_stuck"] + (["calm_alert_now_dont"] if a else ["calm_addr_now_back", "calm_addr_now_next"])
     addr_q = "" if a else (f'<section><h2>{r("calm_addr_virus_h")}</h2>{P("calm_addr_virus")}</section>'
                           f'<section><h2>{r("calm_addr_again_h")}</h2>{P("calm_addr_again")}</section>')
     tricks = [x for x in TRICKS_ORDER if x in e["tricks"]]
-    why = P(pre + "why") + P("calm_why_ad") + P("calm_why_not_you") + "".join(P(f"trick_{x}_why") for x in tricks)
-    stop = (P("calm_stop_enough") + "".join(P(f"trick_{x}_safari") for x in tricks)
-            + P("calm_stop_undirect") + "".join(P(f"trick_{x}_undirect") for x in tricks)
-            + f'<p><a href="{links["prevention"]}">{r("calm_stop_h")}</a></p><div class="cta-row">{badge}</div>')
+    why = P(pre + "why") + "".join(P(f"trick_{x}_why") for x in tricks)
+    stop = "".join(P(f"trick_{x}_safari") + P(f"trick_{x}_undirect") for x in tricks)
     return f"""<div class="page">
 <div class="page-head">
 {chr(10).join(head)}
@@ -314,7 +312,7 @@ def calm_body(e, t, code, badge, links, price, alert_href=None):
 {addr_q}
 <section><h2>{r("calm_why_h")}</h2>{why}</section>
 <section><h2>{r("calm_facts_h")}</h2>{facts_html(e, t, code)}<p class="note">{r("calm_facts_note")}</p></section>
-<section><h2>{r("calm_stop_h")}</h2>{stop}</section>
+<section><h2><a href="{links["prevention"]}">{r("calm_stop_h")}</a></h2>{stop}</section>
 <p class="byline">{r(pre + "byline")}</p>
 </div>
 </div>"""
@@ -333,7 +331,7 @@ def calm_ld(e, t, url, lang, person):
     ]}
 
 
-def index_body(items, t, loc_href):
+def index_body(items, t, loc_href, code, badge, price):
     alerts = [e for e in items if e["type"] == "alert"]
     addrs = [e for e in items if e["type"] == "address"]
     li = lambda e: (f'<li><a href="{loc_href(page_path(e))}">' + (f'<q dir="auto">{esc(e["words"])}</q>' if e["type"] == "alert"
@@ -348,8 +346,12 @@ def index_body(items, t, loc_href):
         if action == "password":
             parts.append(f'<p>{esc(t["calm_did_password_apple"])}</p>')
     parts.append("</section>")
+    parts.append(f'<section><h2>{esc(t["calm_why_h"])}</h2>'
+                 f'<p>{esc(t["calm_why_ad"])}</p><p>{esc(t["calm_why_not_you"])}</p></section>')
     parts.append(f'<section id="prevention"><h2>{esc(t["calm_stop_h"])}</h2>'
-                 f'<p>{esc(t["calm_stop_safari"])}</p><p>{esc(t["calm_stop_limits"])}</p></section>')
+                 f'<p>{esc(t["calm_stop_safari"])}</p>'
+                 f'<p>{render(t["calm_stop_undirect"], code, price=price)}</p>'
+                 f'<p>{esc(t["calm_stop_limits"])}</p><div class="cta-row">{badge}</div></section>')
     for topic in ("mac", "rare"):
         parts.append(f'<section><h2>{esc(t[f"calm_{topic}_h"])}</h2><p>{esc(t[f"calm_{topic}"])}</p></section>')
     parts.append("</div></div>")

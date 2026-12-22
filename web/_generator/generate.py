@@ -573,10 +573,9 @@ def calm_page(e, loc, locales, t, tt):
     title = f"{trap_pages.calm_title(e, tt, loc.code)} | Undirect"
     if e.get("next_alert"):
         e = {**e, "next_alert": {**e["next_alert"], "href": loc.href(f"what-is/{e['next_alert']['slug']}/")}}
-    price = f"${PRICE[0]}" if PRICE[0] and PRICE[1] == "USD" else None
     directory = loc.href("what-is/")
     links = {"log": "/log/", "recovery": f"{directory}#recovery", "prevention": f"{directory}#prevention"}
-    body = trap_pages.calm_body(e, tt, loc.code, badge_html(loc, t["cta_get"], "what-is"), links, price)
+    body = trap_pages.calm_body(e, tt, loc.code, links)
     ld = trap_pages.calm_ld(e, tt, loc.url(page), loc.code, person())
     ld["@graph"].append(breadcrumb(loc, t, page, trap_pages.calm_title(e, tt, loc.code)))
     return document(loc, locales, t, page, title, trap_pages.calm_description(e, tt), ld, body,
@@ -585,11 +584,13 @@ def calm_page(e, loc, locales, t, tt):
 
 def calm_index(loc, locales, t, tt):
     page = "what-is/"
+    price = f"${PRICE[0]}" if PRICE[0] and PRICE[1] == "USD" else "$1.99"
+    badge = badge_html(loc, t["cta_get"], "what-is")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": tt["index_h1"], "description": tt["index_sub"], "url": loc.url(page), "inLanguage": loc.code},
         breadcrumb(loc, t, page, tt["index_h1"])]}
     return document(loc, locales, t, page, tt["index_title"], tt["index_description"], ld,
-                    trap_pages.index_body(TRAP_ENTRIES, tt, loc.href), extra_head=trap_pages.CALM_CSS,
+                    trap_pages.index_body(TRAP_ENTRIES, tt, loc.href, loc.code, badge, price), extra_head=trap_pages.CALM_CSS,
                     route=len(locales) == len(locales_by_code))
 
 
