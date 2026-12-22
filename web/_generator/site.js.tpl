@@ -56,11 +56,11 @@
   });
 
   var html = document.documentElement;
-  if (html.hasAttribute("data-root") && location.search.indexOf("stay") === -1) {
+  if (html.hasAttribute("data-root") && !new URLSearchParams(location.search).has("stay")) {
     var target = choose();
     if (target && target !== "root") {
       var page = html.getAttribute("data-page") || "";
-      location.replace("/" + target + "/" + page);
+      location.replace("/" + target + "/" + page + location.search + location.hash);
     }
   }
 })();

@@ -9,7 +9,7 @@
 
 ## Our sites pass the visitor's source on
 
-`web/_generator/store-source.js` (same file in both repos; undirect f762cc0, Cutling 313a3874) rewrites every App Store button's `ct` to the visit's source: `?ct=`, `?ref=`, `?utm_source=`, `?source=`, else the referring site's name (t.co and x.com give `x`, `l.instagram.com` gives `instagram`, `macappindex.com` gives `macappindex`). Search engines and our own pages keep the page token (`web-home`, `web-compare`, `web-mac`, ...). It is kept for the browser session, so a visitor who reads two pages first still counts. So a directory or post that links our website counts under its own name, with the same token as its direct App Store button.
+`web/_generator/store-source.js` (same file in both repos; undirect f762cc0, Cutling 313a3874) rewrites every App Store button's `ct` to the visit's source: `?ct=`, `?ref=`, `?utm_source=`, `?source=`, else the referring site's name (t.co and x.com give `x`, `l.instagram.com` gives `instagram`, `macappindex.com` gives `macappindex`). A new untagged visit from a search engine clears any earlier directory source and uses the page token (`web-home`, `web-compare`, `web-mac`, ...). Internal navigation keeps the current campaign for the browser session. Undirect’s automatic language switch keeps the original query and section link. So a directory or post that links our website counts under its own name, with the same token as its direct App Store button.
 
 Tested in Chrome on local builds: `/compare/?utm_source=macappindex.com` gives `ct=macappindex`, carried to `/stop-safari-redirects/`; Cutling `/mac/?ref=macpip` gives `ct=macpip` with `mt=12&platform=mac` kept. 15 unit cases pass (params, t.co, Google kept as page token, co.uk).
 
