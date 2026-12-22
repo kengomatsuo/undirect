@@ -56,6 +56,9 @@ EMAIL = "kenneth@matsuokengo.com"
 ROOT_CODE = "en-GB"          # served at /
 PAGES = ["", "support/", "privacy/"]
 PAGE_MODIFIED = {"support/": "2026-12-22", "privacy/": "2026-09-10"}
+FILM_SOURCE = "/media/film.mp4"
+FILM_POSTER = "/media/film-poster-960.avif"
+WATCH_PAGE = "watch/"
 # IndexNow keys are public by design: the file <key>.txt at the site root proves ownership.
 INDEXNOW_KEY = "7020d84fa34667c5e4724f4fee4cef45"  # replaced 2026-11-20: Bing kept answering 403 for the first key
 INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
@@ -402,6 +405,12 @@ def ring_section():
             f'<ul>{rows}</ul></div></div></section>\n')
 
 
+def film_player(title):
+    return (f'<div class="film"><video controls playsinline preload="none" poster="{FILM_POSTER}" '
+            f'width="1280" height="720" aria-label="{esc(title)}">'
+            f'<source src="{FILM_SOURCE}" type="video/mp4"></video></div>')
+
+
 def home_page(loc, locales, s, t):
     ld_store = store_url("web-schema")
     title = f"{s['name']} | {s['subtitle']}"
@@ -429,6 +438,7 @@ def home_page(loc, locales, s, t):
     feats = "\n".join(
         f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[icon]}</svg><h3>{esc(s[f"feat{i}_t"])}</h3><p>{esc(s[f"feat{i}_b"])}</p></li>'
         for i, (icon, _, _) in enumerate(FEATURES, 1))
+    watch_link = f'<p><a href="/{WATCH_PAGE}">Watch with a scene description</a></p>' if loc.code.startswith("en-") else ""
     body = f"""<section class="hero"><div class="wrap">
 <div>
 <p class="eyebrow">{esc(s['subtitle'])}</p>
@@ -447,8 +457,8 @@ def home_page(loc, locales, s, t):
 
 <section class="section"><div class="wrap">
 <h2>{esc(t['video_title'])}</h2>
-<div class="film"><video controls playsinline preload="none" poster="/media/film-poster-960.avif" width="1280" height="720" aria-label="{esc(t['video_title'])}">
-<source src="/media/film.mp4" type="video/mp4"></video></div>
+{film_player(t['video_title'])}
+{watch_link}
 </div></section>
 
 <section class="section sunken"><div class="wrap">
@@ -559,6 +569,37 @@ def english_page(slug, loc, locales, t):
     # style.css has no rule for a heading inside an article or for the byline; these pages are the only ones with either.
     style = "<style>.prose h3{font-size:18px;line-height:1.3;margin:18px 0 6px}.page-head .byline{font-size:15px}</style>\n"
     return document(loc, locales, t, slug, title, pg["description"], ld, body, extra_head=style, en_only=True)
+
+
+def watch_page(loc, locales, t):
+    title = "See how Undirect stops unwanted Safari tabs"
+    description = ("Watch a Safari page open an unwanted tab, then see how to guard that site "
+                   "and choose which destinations to allow or block.")
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "VideoObject", "name": title, "description": description, "url": loc.url(WATCH_PAGE),
+         "inLanguage": "en", "uploadDate": "2026-10-03T15:45:25Z", "duration": "PT45S",
+         "thumbnailUrl": BASE + FILM_POSTER, "contentUrl": BASE + FILM_SOURCE},
+        breadcrumb(loc, t, WATCH_PAGE, "Video walkthrough"),
+    ]}
+    body = f"""<div class="page page-wide">
+<header class="page-head"><h1>{title}</h1></header>
+{film_player(title)}
+<div class="prose"><section>
+<p>{description}</p>
+<p><a href="/stop-safari-redirects/">Stop Safari redirects</a></p>
+</section>
+<section aria-labelledby="scene-description">
+<h2 id="scene-description">What happens in the video</h2>
+<ul>
+<li><strong>0:00</strong> Two iPhones show what can happen when a page takes your tap. One opens an unwanted page and the other shows a fake update.</li>
+<li><strong>0:09</strong> The viewer returns to the video page and opens Undirect from Safari’s controls.</li>
+<li><strong>0:16</strong> With the site guarded, tapping Play keeps Safari on the video page.</li>
+<li><strong>0:24</strong> Undirect shows a destination the page tried to open. The viewer can allow or block it.</li>
+<li><strong>0:30</strong> On iPad, Undirect lists the rules that apply everywhere.</li>
+<li><strong>0:35</strong> On Mac, the viewer opens the site’s rules and can stop guarding it.</li>
+</ul>
+</section></div></div>"""
+    return document(loc, locales, t, WATCH_PAGE, title, description, ld, body, en_only=True)
 
 
 TRAP_T = {}          # site language code -> trap_pages strings, for the languages that have them
@@ -730,7 +771,7 @@ def sitemap(locales):
                 out.append(f'<xhtml:link rel="alternate" hreflang="{a.hreflang}" href="{a.url(page)}"/>')
             out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{locales_by_code[ROOT_CODE].url(page)}"/>')
             out.append("</url>")
-    english_pages = ["demo/", "game/", "parents/"]
+    english_pages = ["demo/", "game/", "parents/", WATCH_PAGE]
     calm = [l for l in locales if l.code in TRAP_T]
     for page, modified in [("what-is/", None)] + [(trap_pages.page_path(e), e["last"]) for e in TRAP_ENTRIES]:
         for l in calm:
@@ -846,6 +887,10 @@ def main():
             dest.write_text(fn(l, locales, all_s[l.code], all_t[l.code]), encoding="utf-8")
             n += 1
     root = locales_by_code[ROOT_CODE]
+    watch = out / WATCH_PAGE
+    watch.mkdir(parents=True, exist_ok=True)
+    (watch / "index.html").write_text(watch_page(root, locales, all_t[ROOT_CODE]), encoding="utf-8")
+    n += 1
     for slug in en_pages.SLUGS:
         dest = out / slug / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
