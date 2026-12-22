@@ -30,6 +30,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links, self.assets, self.alts, self.ld = [], [], {}, []
+        self.videos, self.sources = [], []
         self.canonical = self.title = self.desc = self.lang = None
         self.h1 = 0
         self._in = None
@@ -42,10 +43,12 @@ class Page(HTMLParser):
             self.lang = a.get("lang")
         if tag == "a" and a.get("href"):
             self.links.append(a["href"])
-        if tag in ("img", "script", "source", "video") and (a.get("src") or a.get("poster")):
-            self.assets.append(a.get("src") or a.get("poster"))
-        if tag == "video" and a.get("poster"):
-            self.assets.append(a["poster"])
+        if tag in ("img", "script", "source", "video"):
+            self.assets.extend(a[name] for name in ("src", "poster") if a.get(name))
+        if tag == "video":
+            self.videos.append(a)
+        if tag == "source" and a.get("type") == "video/mp4":
+            self.sources.append(a.get("src"))
         if tag == "link":
             if a.get("rel") == "canonical":
                 self.canonical = a.get("href")
@@ -104,6 +107,7 @@ for f in sorted(dist.rglob("*.html")):
 
 metadata = {}
 content_dates = {}
+watch_videos = []
 for rel, pg in pages.items():
     url = "/" + rel.removesuffix("index.html")
     if rel == "404.html":
@@ -150,6 +154,8 @@ for rel, pg in pages.items():
             for entry in graph:
                 if entry.get("url") == pg.canonical and entry.get("dateModified"):
                     content_dates[pg.canonical] = entry["dateModified"]
+                if rel == "watch/index.html" and entry.get("@type") == "VideoObject":
+                    watch_videos.append(entry)
         except ValueError as e:
             err(f"{rel}: bad JSON-LD {e}")
     for href in pg.links + pg.assets:
@@ -161,6 +167,24 @@ for rel, pg in pages.items():
             continue
         if not resolve(path).exists():
             err(f"{rel}: broken {href}")
+
+watch_url = BASE + "/watch/"
+watch = pages.get("watch/index.html")
+if watch is None:
+    err("watch/: missing watch page")
+elif len(watch.videos) != 1 or "controls" not in watch.videos[0] or len(watch.sources) != 1:
+    err("watch/: expected one native video player with an MP4 source")
+elif len(watch_videos) != 1:
+    err("watch/: expected one VideoObject")
+else:
+    video = watch_videos[0]
+    if video.get("url") != watch_url or not all(video.get(field) for field in ("name", "description", "uploadDate", "duration")):
+        err("watch/: incomplete VideoObject")
+    for field, asset in (("contentUrl", watch.sources[0]), ("thumbnailUrl", watch.videos[0].get("poster"))):
+        if not asset or video.get(field) != urljoin(watch_url, asset):
+            err(f"watch/: VideoObject {field} differs from the player")
+if watch_url not in {urljoin(BASE + "/", link) for link in pages["index.html"].links}:
+    err("watch/: missing link from the homepage")
 
 sm = ElementTree.parse(dist / "sitemap.xml")
 sitemap_ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
