@@ -16,8 +16,8 @@ the repo that macOS empties of anything untouched for three days.
 - `web/deploy.sh web` runs the check, then `wrangler deploy --assets <the built site>` from
   `web-host/` (wrangler pinned in its `package.json`). Unknown paths get `404.html` with a
   404 status and a folder without its slash redirects to it, as GitHub Pages did. A static
-  file must stay under 25 MiB, Cloudflare's limit per asset. The site also answers at
-  `undirect-site.kennethfang1000.workers.dev`.
+  file must stay under 25 MiB, Cloudflare's limit per asset. The custom domain is
+  the public route for this Worker.
 
 ## Where the words come from
 
