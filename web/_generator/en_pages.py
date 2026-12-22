@@ -24,8 +24,11 @@ Every fact about Safari or another product was read from the page linked beside 
 Copy names no country or place (owner's rule), so prices are given as the App Store shows them in dollars.
 """
 
-FIRST_READ = "7 November 2026"
 READ = "20 November 2026"
+COMPARISONS_READ = "22 December 2026"
+SAFARI_NAVIGATION_MINIMUM = "26.2"
+ONEBLOCKER_PRICE = "Free for one category. Premium is $2.99 a month, $14.99 a year or $39.99 once."
+ONEBLOCKER_PRICING = "https://support.1blocker.com/en/articles/9311943-1blocker-premium"
 
 SAFARI_GUIDE = "https://support.apple.com/guide/iphone/block-pop-ups-ipha49a83ae8/ios"
 SAFARI_ARTICLE = "https://support.apple.com/en-us/102524"
@@ -90,7 +93,7 @@ def stop_safari_redirects(price, badge):
 <p>Why the switch lets these through, and what each of Safari's other settings covers, is on <a href="/safari-popups-still-open/">Block Pop-ups is on, and Safari still opens ad pages</a>. If the trouble is tabs, read <a href="/stop-safari-new-tabs/">how to stop Safari opening new tabs by itself</a>.</p></section>
 <section><h2>Undirect covers that part</h2>
 <p>Undirect is a Safari extension for iPhone, iPad and Mac. It removes click-catching overlays, restores swapped links, and looks for signs that a new window belongs to the page, such as a sign-in that returns to the same site. If a sign-in you wanted is blocked, open Undirect in Safari, find that destination and choose <strong>Allow here</strong>. Undirect remembers that destination on the current site.</p>
-<p>Open Undirect in Safari to turn it on for your current site. It runs on iOS and iPadOS 17 or later. Stopping an unwanted cross-site redirect that happens without a click or after pressing Back requires Safari 26.2 or later on iPhone, iPad or Mac.{price_line}</p>
+<p>Open Undirect in Safari to turn it on for your current site. It runs on iOS and iPadOS 17 or later. Stopping an unwanted cross-site redirect that happens without a click or after pressing Back requires Safari {SAFARI_NAVIGATION_MINIMUM} or later on iPhone, iPad or Mac.{price_line}</p>
 <div class="cta-row">{badge}</div>
 <p><a href="/safari-popup-blockers/">Compare Safari pop-up and redirect blockers</a>.</p></section>
 <section><h2>Try an unwanted tab and a sign-in window</h2>
@@ -178,10 +181,10 @@ def stop_new_tabs(price, badge):
 <section><h2>Tabs a page opens when you tap</h2>
 <p>No setting above stops this one. Browsers allow a window opened in direct response to your tap ({ext(MDN_OPEN, "MDN, Window.open()")}), since a link that opens in a new tab works the same way. A page that waits for your tap can open its ad tab, and Block Pop-ups lets it through.</p>
 <p>It takes a Safari extension that knows where your tap was aimed.</p>
-<p>Undirect lets a new tab open only where your press pointed, so a tab aimed at an ad is stopped even when your own tap set it off, while the links you open in a new tab and sign-in windows still work. It also removes the invisible layers that catch taps, sends back a redirect that rides one, and lists every address the page tried. It costs {cost(price)} for iPhone, iPad and Mac.</p>
+<p>Undirect lets a new tab open only where your press pointed, so a tab aimed at an ad is stopped even when your own tap set it off, while the links you meant to open still work. If a sign-in you need is blocked, find the destination in Undirect and choose <strong>Allow here</strong>. It also removes the invisible layers that catch taps, sends back a redirect that rides one, and lists every address the page tried. It costs {cost(price)} for iPhone, iPad and Mac.</p>
 <p>Two free extensions handle tabs more bluntly: {ext(TAB_BLOCKER, "Tab Blocker")} stops every new tab on a site you switch it on for, and {ext(TABGUARD, "TabGuard")} blocks tabs a script opens on its own, while its Smart Mode lets through a tab opened by your click.</p>
 <div class="cta-row">{badge}</div>
-<p>Seven options, with prices, are on <a href="/safari-popup-blockers/">Safari pop-up and redirect blockers compared</a>. You can also <a href="/demo/">try Undirect on the demo sites</a> before you buy.</p></section>""",
+<p>Seven options, with prices, are on <a href="/safari-popup-blockers/">Safari pop-up and redirect blockers compared</a>. You can try an unwanted tab and a sign-in window in the <a href="/tap-test/">Tap Test</a>.</p></section>""",
     }
 
 
@@ -192,7 +195,7 @@ def blockers_compared(price, badge):
          f"{undirect_price}, one purchase for iPhone, iPad and Mac",
          "Watches each tap and lets the page go only where you pressed", "iPhone, iPad, Mac"),
         ('<a href="#1blocker">1Blocker</a>', "Ads, trackers and cookie notices",
-         "Free for one category; Premium $2.99 a month, $14.99 a year or $39.99 once",
+         ONEBLOCKER_PRICE,
          "Filter lists of known ad and tracker addresses", "iPhone, iPad, Mac, Vision Pro"),
         ('<a href="#adguard">AdGuard</a>', "Ads, including YouTube, and filtering beyond Safari",
          "Free; Pro sold in the app", "Filter lists, plus DNS filtering for other apps", "iPhone, iPad; Mac through AdGuard Mini"),
@@ -205,7 +208,7 @@ def blockers_compared(price, badge):
     ], first_col="Option")
     return {
         "title": "Safari pop-up and redirect blockers compared, with prices",
-        "description": f"Undirect, 1Blocker, AdGuard, Ghostery, TabGuard, Tab Blocker and Safari's own settings: what each stops, what it costs and which fits the problem you have, from App Store listings read {READ}.",
+        "description": "Compare seven Safari pop-up and redirect blockers by which tabs, redirects and ads they stop, what they cost and where they run.",
         "h1": "Safari pop-up and redirect blockers compared",
         "sub": "Most ad pages that get past Safari today ride on a tap you made. Here are seven tools, what each one actually stops, and which to use for the problem you have.",
         "wide": True,
@@ -218,25 +221,25 @@ def blockers_compared(price, badge):
 </ul>
 <p>A content blocker and Undirect do different jobs, so most people who are tired of ad pages run one of each. Safari's own settings are free and worth switching on whatever else you use.</p></section>
 <section id="undirect"><h2>Undirect</h2>
-<p>We make Undirect, a Safari extension for iPhone, iPad and Mac built for the ad pages that come in through your own tap. On a site where you switch it on, it removes an invisible layer before your tap lands, puts back a link rewritten between the press and the release, and lets a new tab open only where your press pointed. Sign-in windows still open, because a window that asks for a size and leads back to the page is let through.</p>
+<p>We make Undirect, a Safari extension for iPhone, iPad and Mac built for the ad pages that come in through your own tap. On a site where you switch it on, it removes an invisible layer before your tap lands, puts back a link rewritten between the press and the release, and lets a new tab open only where your press pointed. Undirect looks for signs a window is part of a sign-in. If it blocks a sign-in you wanted, find its destination and choose <strong>Allow here</strong>.</p>
 <p>If a redirect rides your tap, the tab is sent back and that address is blocked in Safari, so the next attempt never loads. The popup lists every address the page tried, blocked or not, and you can allow or block each one on that site or everywhere.</p>
 <p>It costs {cost(price)}: no subscription, no in-app purchase, and one purchase covers iPhone, iPad and Mac. It runs without an account, analytics or a server, and the {ext(SOURCE, "source code")} is public. It works beside whatever content blocker you already use.</p>
 <div class="cta-row">{badge}</div>
-<p>You can <a href="/demo/">try it on the demo sites</a>, made-up pages that misbehave on purpose.</p></section>
+<p>Try both an unwanted tab and a sign-in window in the <a href="/tap-test/">Tap Test</a>.</p></section>
 <section><h2>Why pay when blockers are free</h2>
 <p>The free tools here are good at what they target. Content blockers stop addresses that are on a list, and Safari stops windows a page opens with no tap. The pop networks we studied wait for a real press and spend it on their own tab, which is the one case neither of those checks ({ext(MDN_OPEN, "MDN: a window opened in response to user input is allowed")}). Undirect is built for that case, it costs {cost(price)} for every device you own, and you never pay again.</p></section>
 <section id="1blocker"><h2>1Blocker</h2>
-<p>A well-made content blocker for iPhone, iPad, Mac and Vision Pro, around since 2015. It gives Safari filter lists for ads, more than 50,000 trackers, cookie notices and chat pop-ups, and Safari does the blocking. Free with one category on at a time; Premium is $2.99 a month, $14.99 a year or $39.99 once ({ext(ONEBLOCKER, "App Store")}, {ext(ONEBLOCKER_SITE, "1blocker.com")}).</p>
-<p>Good for: clearing ads and trackers off every site. Its listing says "not all ads can be blocked", since some pages use techniques Safari content blockers cannot reach. A pop script missing from its lists can still spend your tap on an ad tab, and that is where Undirect comes in. <a href="/compare/#1blocker">Undirect and 1Blocker side by side</a>.</p></section>
+<p>A well-made content blocker for iPhone, iPad, Mac and Vision Pro, around since 2015. It gives Safari filter lists for ads, more than 50,000 trackers, cookie notices and chat pop-ups, and Safari does the blocking. {ext(ONEBLOCKER_PRICING, "See 1Blocker’s current plans")} or {ext(ONEBLOCKER, "open its App Store listing")}.</p>
+<p>It filters ads and trackers on the sites you browse. Its listing says "not all ads can be blocked", since some pages use techniques Safari content blockers cannot reach. A pop script missing from its lists can still spend your tap on an ad tab, and that is where Undirect comes in. <a href="/compare/#1blocker">Undirect and 1Blocker side by side</a>.</p></section>
 <section id="adguard"><h2>AdGuard</h2>
-<p>A content blocker with more than 50 filter lists, and DNS filtering that reaches apps outside Safari. Its listing names banners, pop-ups, autoplay videos, YouTube ads and trackers. Safari blocking is free; Pro adds YouTube blocking, DNS protection and custom rules. On a Mac it is a separate app, {ext(ADGUARD_MINI, "AdGuard Mini")} ({ext(ADGUARD, "App Store")}, {ext(ADGUARD_SITE, "adguard.com")}).</p>
-<p>Good for: ads everywhere, inside Safari and out. Like every filter-list blocker, it acts on addresses it knows, before the page runs; it does not look at where your tap was aimed. <a href="/compare/#adguard">Undirect and AdGuard side by side</a>.</p></section>
+<p>A content blocker with more than 50 filter lists, and DNS filtering that reaches apps outside Safari. Its listing names banners, pop-ups, autoplay videos, YouTube ads and trackers. The iPhone and iPad app offers free Safari filtering. Paid features include DNS protection for traffic outside Safari. On a Mac it is a separate app, {ext(ADGUARD_MINI, "AdGuard Mini")} ({ext(ADGUARD, "App Store")}, {ext(ADGUARD_SITE, "adguard.com")}).</p>
+<p>AdGuard’s filters help with ads and trackers. Add Undirect if the page takes your tap and opens an unwanted tab. <a href="/compare/#adguard">Undirect and AdGuard side by side</a>.</p></section>
 <section id="ghostery"><h2>Ghostery</h2>
 <p>A free, open-source blocker for Safari on iPhone, iPad and Mac. Its listing says it blocks ads and pop-ups, YouTube and Facebook included, removes cookie consent pop-ups and shows which trackers each site runs ({ext(GHOSTERY, "App Store")}).</p>
 <p>Good for: seeing and stopping trackers, at no cost. It needs iOS 18.7 or macOS 14.6, and like the other blockers here it works from filter lists rather than from where your tap was aimed.</p></section>
 <section id="tabguard"><h2>TabGuard</h2>
 <p>A free Safari extension for tabs, with three modes: Block All, Smart Mode, which its listing says allows your clicks and blocks tabs a script opens, and Allow All ({ext(TABGUARD, "App Store")}).</p>
-<p>Good for: scripts that open tabs on their own. Smart Mode lets a tab through when your click opened it, and a tab opened with your click is exactly what pop networks wait for. It reached version 1.0 in December 2025.</p></section>
+<p>Good for: scripts that open tabs on their own. Smart Mode lets a tab through when your click opened it, and a tab opened with your click is exactly what pop networks wait for.</p></section>
 <section id="tab-blocker"><h2>Tab Blocker</h2>
 <p>A free extension that stops a site opening new tabs once you switch it on there, and does nothing elsewhere ({ext(TAB_BLOCKER, "App Store")}).</p>
 <p>Good for: a site where you never want a new tab. It stops every new tab on that site, the links you meant to open in one included.</p></section>
@@ -247,7 +250,7 @@ def blockers_compared(price, badge):
 <section><h2>Stop the ad pages that ride your taps</h2>
 <p>Undirect costs {cost(price)} for iPhone, iPad and Mac, and runs beside the blocker you already have.</p>
 <div class="cta-row">{badge}</div>
-<p>Sources: each app's own App Store listing and website, and Apple's support pages, read {READ}. Prices are US App Store prices, which differ by country and change.</p></section>""",
+<p>Product details and prices checked against the linked listings and publisher sites on {COMPARISONS_READ}. Prices can vary by storefront.</p></section>""",
     }
 
 
@@ -262,7 +265,7 @@ def compare(price, badge):
         ("You decide per site", "Allow or block each address, on one site or everywhere", "Allowlist a site", "Allowlists, blocklists, your own rules", "Per website on Mac"),
         ("Works on iPhone, iPad and Mac", "Yes", "Yes, plus Vision Pro", "iPhone and iPad; Mac through AdGuard Mini", "Yes"),
         ("No account needed", "Yes; no analytics, no server, source public", "Yes", "Yes; open source", "Part of Safari"),
-        ("Price", undirect_price + ", every device", "Free for one category; Premium $2.99 a month, $14.99 a year or $39.99 once", "Free; Pro sold in the app", "Free"),
+        ("Price", undirect_price + ", every device", ONEBLOCKER_PRICE, "Free; Pro sold in the app", "Free"),
     ]
     head = ["Undirect", ext(ONEBLOCKER, "1Blocker"), ext(ADGUARD, "AdGuard"), "Safari Block Pop-ups"]
     return {
@@ -276,15 +279,15 @@ def compare(price, badge):
 <p>A content blocker hands Safari a list of ad and tracker addresses before a page loads, and Safari refuses them. That clears banners and trackers well, and it is why 1Blocker and AdGuard are worth having. It cannot see what a page does with your tap, and pop networks are built around that: the script we took apart in September 2026 did nothing until a real press landed, then spent the press on its own tab. 1Blocker's own listing says "not all ads can be blocked" with Safari's content blocking.</p>
 <p>Undirect runs in the page and acts at the moment you press. It removes the layer that would catch the tap, puts back a link that changed while you pressed, and lets a new tab open only where your press pointed. If a redirect rides your tap, the tab is sent back and the address is blocked in Safari, so the next try never loads.</p></section>
 <section id="1blocker"><h2>Undirect and 1Blocker</h2>
-<p>1Blocker is a polished content blocker for every Apple device, free with one category on at a time and $14.99 a year or $39.99 once for Premium. Keep it for ads and trackers. Add Undirect for the pages that still send you somewhere you did not choose: the two never touch the same thing, so they do not get in each other's way.</p></section>
+<p>Keep 1Blocker for ads and trackers. Its free plan enables one filter category at a time, and {ext(ONEBLOCKER_PRICING, 'Premium')} allows several. Add Undirect for pages that still take your click and send you somewhere you did not choose.</p></section>
 <section id="adguard"><h2>Undirect and AdGuard</h2>
 <p>AdGuard is free for Safari ad blocking, with Pro sold in the app, and its DNS filtering reaches apps outside Safari. If you already run it and pages still open where you did not tap, that is the part Undirect covers. Undirect's popup lists every address the page tried, so you can see exactly what it stopped and allow anything you want.</p></section>
 <section><h2>Paid once, for every device</h2>
 <p>Undirect costs {cost(price)}. No subscription and no in-app purchase, and one purchase covers iPhone, iPad and Mac. It runs without an account, analytics or a server, and its {ext(SOURCE, "source code")} is public. It is off on a site until you press its toolbar button there, so it only acts where you asked it to.</p>
 <div class="cta-row">{badge}</div>
-<p>See all seven tools on <a href="/safari-popup-blockers/">Safari pop-up and redirect blockers compared</a>, read <a href="/stop-safari-redirects/">how to stop Safari redirects on iPhone</a>, or <a href="/demo/">try Undirect on the demo sites</a>.</p></section>
+<p>See all seven tools on <a href="/safari-popup-blockers/">Safari pop-up and redirect blockers compared</a>, read <a href="/stop-safari-redirects/">how to stop Safari redirects on iPhone</a>, or open the <a href="/tap-test/">Tap Test</a> to compare an unwanted tab with a sign-in window.</p></section>
 <section><h2>Sources</h2>
-<p>{ext(SAFARI_GUIDE, "Apple: Block pop-ups in Safari on iPhone")}; {ext(MAC_POPUPS, "Apple: Allow or block pop-ups in Safari on Mac")}; {ext(MDN_OPEN, "MDN: Window.open()")}; {ext(ONEBLOCKER, "1Blocker on the App Store")} and {ext(ONEBLOCKER_SITE, "1blocker.com")}; {ext(ADGUARD, "AdGuard Ad Blocker for Safari on the App Store")}; Undirect's own App Store page. First read {FIRST_READ}, read again {READ}. Prices are US App Store prices, which differ by country and change.</p></section>""",
+<p>{ext(SAFARI_GUIDE, "Apple: Block pop-ups in Safari on iPhone")}; {ext(MAC_POPUPS, "Apple: Allow or block pop-ups in Safari on Mac")}; {ext(MDN_OPEN, "MDN: Window.open()")}; {ext(ONEBLOCKER, "1Blocker on the App Store")} and {ext(ONEBLOCKER_SITE, "1blocker.com")}; {ext(ADGUARD, "AdGuard Ad Blocker for Safari on the App Store")}; Undirect's own App Store page. Product details and prices checked on {COMPARISONS_READ}. Prices can vary by storefront.</p></section>""",
     }
 
 
@@ -296,13 +299,13 @@ PAGES = {
     "safari-popups-still-open/": dict(label="Pop-ups still opening", published="2026-11-20", modified="2026-11-20",
                                       note="why ad pages still open with Block Pop-ups on, what each Safari setting covers on iPhone, iPad and Mac, and what stops the rest",
                                       build=popups_still_open),
-    "stop-safari-new-tabs/": dict(label="Stop new tabs", published="2026-11-20", modified="2026-11-20",
+    "stop-safari-new-tabs/": dict(label="Stop new tabs", published="2026-11-20", modified="2026-12-22",
                                   note="how to stop Safari opening new tabs by itself on iPhone, iPad and Mac, by what is opening them",
                                   build=stop_new_tabs),
-    "safari-popup-blockers/": dict(label="Pop-up blockers compared", published="2026-11-20", modified="2026-12-21",
+    "safari-popup-blockers/": dict(label="Pop-up blockers compared", published="2026-11-20", modified="2026-12-22",
                                    note="Undirect, 1Blocker, AdGuard, Ghostery, TabGuard, Tab Blocker and Safari's settings, with prices, what each stops and which fits which problem",
                                    build=blockers_compared),
-    "compare/": dict(label="Undirect vs 1Blocker and AdGuard", published="2026-11-07", modified="2026-11-21",
+    "compare/": dict(label="Undirect vs 1Blocker and AdGuard", published="2026-11-07", modified="2026-12-22",
                      note="Undirect beside 1Blocker, AdGuard and Safari's Block Pop-ups: content blockers stop known ads, Undirect stops the page that takes your tap",
                      build=compare),
 }

@@ -55,7 +55,7 @@ SOURCE_URL = "https://github.com/kengomatsuo/undirect"
 EMAIL = "kenneth@matsuokengo.com"
 ROOT_CODE = "en-GB"          # served at /
 PAGES = ["", "support/", "privacy/"]
-PRIVACY_MODIFIED = "2026-09-10"
+PAGE_MODIFIED = {"support/": "2026-12-22", "privacy/": "2026-09-10"}
 # IndexNow keys are public by design: the file <key>.txt at the site root proves ownership.
 INDEXNOW_KEY = "7020d84fa34667c5e4724f4fee4cef45"  # replaced 2026-11-20: Bing kept answering 403 for the first key
 INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
@@ -205,6 +205,8 @@ def build_strings(loc, app_catalog):
 def load_site_strings(code, seen=()):
     d = load(HERE / "strings" / f"{code}.json")
     parent = d.pop("_inherit", None)
+    d = {key: value.replace("{safari_navigation_version}", en_pages.SAFARI_NAVIGATION_MINIMUM)
+         for key, value in d.items()}
     if parent:
         base = load_site_strings(parent, seen + (code,))
         base.update(d)
@@ -495,7 +497,8 @@ def support_page(loc, locales, s, t):
     title = f"{t['nav_support']} - {s['subtitle']} | Undirect"
     qa = [(t[f"q{i}"], t[f"a{i}"]) for i in range(1, 30) if f"q{i}" in t]
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "FAQPage", "inLanguage": loc.code, "mainEntity": [
+        {"@type": "FAQPage", "inLanguage": loc.code, "url": loc.url("support/"),
+         "dateModified": PAGE_MODIFIED["support/"], "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]},
         breadcrumb(loc, t, "support/", t["nav_support"]),
     ]}
@@ -519,7 +522,7 @@ def privacy_page(loc, locales, s, t):
     title = f"{t['nav_privacy']} - {s['subtitle']} | Undirect"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": title, "url": loc.url("privacy/"), "inLanguage": loc.code,
-         "isPartOf": {"@id": BASE + "/#site"}, "dateModified": PRIVACY_MODIFIED},
+         "isPartOf": {"@id": BASE + "/#site"}, "dateModified": PAGE_MODIFIED["privacy/"]},
         breadcrumb(loc, t, "privacy/", t["nav_privacy"]),
     ]}
     secs = "\n".join(
@@ -723,8 +726,8 @@ def sitemap(locales):
         for l in locales:
             out.append("<url>")
             out.append(f"<loc>{l.url(page)}</loc>")
-            if page == "privacy/":
-                out.append(f"<lastmod>{PRIVACY_MODIFIED}</lastmod>")
+            if page in PAGE_MODIFIED:
+                out.append(f"<lastmod>{PAGE_MODIFIED[page]}</lastmod>")
             for a in locales:
                 out.append(f'<xhtml:link rel="alternate" hreflang="{a.hreflang}" href="{a.url(page)}"/>')
             out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{locales_by_code[ROOT_CODE].url(page)}"/>')
