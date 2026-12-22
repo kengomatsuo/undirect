@@ -120,8 +120,8 @@ def popups_still_open(price, badge):
          "An extension you do not recognise, once you turn it off", "Nothing on its own: it is a list to check"),
     ], first_col="Setting")
     return {
-        "title": "Why Safari still opens ads with Block Pop-ups on, and how to stop it",
-        "description": "Block Pop-ups stops windows a page opens without your tap. Why ad pages still open in Safari on iPhone, iPad and Mac, what each Safari setting covers, and what stops the rest.",
+        "title": "Why Safari still opens ads with Block Pop-ups on",
+        "description": "Why ads still open in Safari with Block Pop-ups on, and which settings can stop unwanted tabs and redirects on iPhone, iPad and Mac.",
         "h1": "Block Pop-ups is on, and Safari still opens ad pages",
         "sub": "The switch is working. The ad pages that get past it come in by other routes, and most of them ride on a tap you made yourself.",
         "wide": True,
@@ -296,7 +296,7 @@ PAGES = {
     "stop-safari-redirects/": dict(label="Stop Safari redirects", published="2026-11-07", modified="2026-12-22",
                                    note="what Safari's Block Pop-ups setting covers, what it misses, and what covers the rest",
                                    build=stop_safari_redirects),
-    "safari-popups-still-open/": dict(label="Pop-ups still opening", published="2026-11-20", modified="2026-11-20",
+    "safari-popups-still-open/": dict(label="Pop-ups still opening", published="2026-11-20", modified="2026-12-22",
                                       note="why ad pages still open with Block Pop-ups on, what each Safari setting covers on iPhone, iPad and Mac, and what stops the rest",
                                       build=popups_still_open),
     "stop-safari-new-tabs/": dict(label="Stop new tabs", published="2026-11-20", modified="2026-12-22",
