@@ -76,7 +76,6 @@ FEATURES = [  # (icon, title key, body key) in the xcstrings catalog
     ("swap", "Swapped links", "Some pages rewrite a link between the press and the release."),
     ("window", "Uninvited windows", "A new tab opens only where your press pointed."),
 ]
-DESTINATION_TITLE = "Every destination"
 ICONS = {
     "layers": '<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/>',
     "swap": '<path d="M4 8h14l-3-3"/><path d="M20 16H6l3 3"/>',
@@ -192,7 +191,7 @@ def build_strings(loc, app_catalog):
     s = {
         "name": store["name"], "subtitle": store["subtitle"], "promo": store["promo"],
         "h1": paras[0], "problem1": paras[1], "problem2": paras[2],
-        "dest_title": app_str(DESTINATION_TITLE), "dest1": paras[3], "dest2": paras[4],
+        "dest1": paras[3], "dest2": paras[4],
         "private_h": split_heading(paras[5])[0], "private": split_heading(paras[5])[1],
         "req_h": split_heading(paras[6])[0], "req": split_heading(paras[6])[1],
     }
@@ -468,7 +467,7 @@ def home_page(loc, locales, s, t):
 
 <section class="section"><div class="wrap split">
 <div>
-<h2>{esc(s['dest_title'])}</h2>
+<h2>{esc(t['dest_title'])}</h2>
 <p>{esc(s['dest1'])}</p>
 <p>{esc(s['dest2'])}</p>
 </div>

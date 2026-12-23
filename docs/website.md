@@ -22,9 +22,9 @@ the repo that macOS empties of anything untouched for three days.
 
 | Part | Source |
 | --- | --- |
-| Name, subtitle, hero text, problem text, "every destination", private and requirements sections | `Support/i18n/store/<code>.json` (store description, seven paragraphs) |
-| The three feature titles and sentences, "Every destination" heading | `App/Localizable.xcstrings` |
-| Navigation, privacy page, support page, demo band, 404, footer | `web/_generator/strings/<code>.json` (48 keys) |
+| Name, subtitle, hero text, problem text, destination rules, private and requirements sections | `Support/i18n/store/<code>.json` (store description, seven paragraphs) |
+| The three feature titles and sentences | `App/Localizable.xcstrings` |
+| Navigation, destination heading, privacy page, support page, demo band, 404, footer | `web/_generator/strings/<code>.json` (48 keys) |
 
 A strings file may say `"_inherit": "<code>"` and override single keys. `en-US`,
 `en-AU`, `en-CA` inherit `en-GB`; `es-MX` inherits `es-ES`; `fr-CA` inherits `fr-FR`.

@@ -157,7 +157,7 @@ def popups_still_open(price, badge):
 <section><h2>How to close one safely</h2>
 <p>Apple warns that some pop-up ads draw a fake close button. If you are not sure, leave the ad alone and close the tab, or type a new address in the search field and go somewhere else. On iPhone, tap the top of the screen if the search field has gone.</p></section>
 <section><h2>What stops the rest</h2>
-<p>Undirect watches the tap. On a site where you switch it on, it removes an invisible layer before your tap lands, puts back a link that changed while you pressed, and lets a new tab open only where your press pointed. If a redirect rides your tap, the tab is sent back and that address is blocked in Safari, so the next try never loads. The list in its popup shows every address the page tried, blocked or not. It costs {cost(price)}, with no subscription, for iPhone, iPad and Mac.</p>
+<p>Undirect watches the tap. On a site where you switch it on, it removes an invisible layer before your tap lands, puts back a link that changed while you pressed, and lets a new tab open only where your press pointed. If a redirect rides your tap, the tab is sent back and that address is blocked in Safari, so the next try never loads. The popup lists the destinations Undirect detects, blocked or not. It costs {cost(price)}, with no subscription, for iPhone, iPad and Mac.</p>
 <p>It pairs with a content blocker such as 1Blocker, AdGuard or Ghostery, which stops known ad and tracker addresses from loading. The two cover different things: 1Blocker's own listing says "not all ads can be blocked", and the ones that get through are the ones Undirect is built for.</p>
 <div class="cta-row">{badge}</div>
 <p>Compare <a href="/safari-popup-blockers/">seven pop-up and redirect blockers with prices</a>, or <a href="/demo/">try Undirect on the demo sites</a>, made-up pages that misbehave on purpose.</p></section>""",
@@ -187,7 +187,7 @@ def stop_new_tabs(price, badge):
 <section><h2>Tabs a page opens when you tap</h2>
 <p>No setting above stops this one. Browsers allow a window opened in direct response to your tap ({ext(MDN_OPEN, "MDN, Window.open()")}), since a link that opens in a new tab works the same way. A page that waits for your tap can open its ad tab, and Block Pop-ups lets it through.</p>
 <p>It takes a Safari extension that knows where your tap was aimed.</p>
-<p>Undirect lets a new tab open only where your press pointed, so a tab aimed at an ad is stopped even when your own tap set it off, while the links you meant to open still work. If a sign-in you need is blocked, find the destination in Undirect and choose <strong>Allow here</strong>. It also removes the invisible layers that catch taps, sends back a redirect that rides one, and lists every address the page tried. It costs {cost(price)} for iPhone, iPad and Mac.</p>
+<p>Undirect lets a new tab open only where your press pointed, so a tab aimed at an ad is stopped even when your own tap set it off, while the links you meant to open still work. If a sign-in you need is blocked, find the destination in Undirect and choose <strong>Allow here</strong>. It also removes the invisible layers that catch taps, sends back a redirect that rides one, and lists the destinations it detects. It costs {cost(price)} for iPhone, iPad and Mac.</p>
 <p>Two free extensions handle tabs more bluntly: {ext(TAB_BLOCKER, "Tab Blocker")} stops every new tab on a site you switch it on for, and {ext(TABGUARD, "TabGuard")} blocks tabs a script opens on its own, while its Smart Mode lets through a tab opened by your click.</p>
 <div class="cta-row">{badge}</div>
 <p>Seven options, with prices, are on <a href="/safari-popup-blockers/">Safari pop-up and redirect blockers compared</a>. You can try an unwanted tab and a sign-in window in the <a href="/tap-test/">Tap Test</a>.</p></section>""",
@@ -228,7 +228,7 @@ def blockers_compared(price, badge):
 <p>A content blocker and Undirect do different jobs, so most people who are tired of ad pages run one of each. Safari's own settings are free and worth switching on whatever else you use.</p></section>
 <section id="undirect"><h2>Undirect</h2>
 <p>We make Undirect, a Safari extension for iPhone, iPad and Mac built for the ad pages that come in through your own tap. On a site where you switch it on, it removes an invisible layer before your tap lands, puts back a link rewritten between the press and the release, and lets a new tab open only where your press pointed. Undirect looks for signs a window is part of a sign-in. If it blocks a sign-in you wanted, find its destination and choose <strong>Allow here</strong>.</p>
-<p>If a redirect rides your tap, the tab is sent back and that address is blocked in Safari, so the next attempt never loads. The popup lists every address the page tried, blocked or not, and you can allow or block each one on that site or everywhere.</p>
+<p>If a redirect rides your tap, the tab is sent back and that address is blocked in Safari, so the next attempt never loads. The popup lists the destinations Undirect detects, blocked or not. You can allow or block each one on that site or everywhere.</p>
 <p>It costs {cost(price)}: no subscription, no in-app purchase, and one purchase covers iPhone, iPad and Mac. It runs without an account, analytics or a server, and the {ext(SOURCE, "source code")} is public. It works beside whatever content blocker you already use.</p>
 <div class="cta-row">{badge}</div>
 <p>Try both an unwanted tab and a sign-in window in the <a href="/tap-test/">Tap Test</a>.</p></section>
@@ -267,7 +267,7 @@ def compare(price, badge):
         ("Removes invisible layers that catch taps", "Yes, before your tap lands", "Not listed", "Not listed", "No"),
         ("Puts back a link rewritten mid-tap", "Yes", "Not listed", "Not listed", "No"),
         ("Blocks ads, banners and trackers", "Not its job: run it beside 1Blocker or AdGuard", "Yes, by filter list", "Yes, by filter list", "No"),
-        ("Shows what a page tried", "Every address a page tried to open, blocked or not", "Its site says the Mac app shows how many companies tried to track you", "Statistics of blocked ads and trackers", "Block and Notify on Mac shows a blocked pop-up"),
+        ("Shows what a page tried", "Detected destinations, blocked or not", "Its site says the Mac app shows how many companies tried to track you", "Statistics of blocked ads and trackers", "Block and Notify on Mac shows a blocked pop-up"),
         ("You decide per site", "Allow or block each address, on one site or everywhere", "Allowlist a site", "Allowlists, blocklists, your own rules", "Per website on Mac"),
         ("Works on iPhone, iPad and Mac", "Yes", "Yes, plus Vision Pro", "iPhone and iPad; Mac through AdGuard Mini", "Yes"),
         ("No account needed", "Yes; no analytics, no server, source public", "Yes", "Yes; open source", "Part of Safari"),
@@ -287,7 +287,7 @@ def compare(price, badge):
 <section id="1blocker"><h2>Undirect and 1Blocker</h2>
 <p>Keep 1Blocker for ads and trackers. Its free plan enables one filter category at a time, and {ext(ONEBLOCKER_PRICING, 'Premium')} allows several. Add Undirect for pages that still take your click and send you somewhere you did not choose.</p></section>
 <section id="adguard"><h2>Undirect and AdGuard</h2>
-<p>AdGuard is free for Safari ad blocking, with Pro sold in the app, and its DNS filtering reaches apps outside Safari. If you already run it and pages still open where you did not tap, that is the part Undirect covers. Undirect's popup lists every address the page tried, so you can see exactly what it stopped and allow anything you want.</p></section>
+<p>AdGuard is free for Safari ad blocking, with Pro sold in the app, and its DNS filtering reaches apps outside Safari. If you already run it and pages still open where you did not tap, that is the part Undirect covers. Undirect’s popup shows detected destinations. Review what it blocked and allow a destination when you need it.</p></section>
 <section><h2>Paid once, for every device</h2>
 <p>Undirect costs {cost(price)}. No subscription and no in-app purchase, and one purchase covers iPhone, iPad and Mac. It runs without an account, analytics or a server, and its {ext(SOURCE, "source code")} is public. It is off on a site until you press its toolbar button there, so it only acts where you asked it to.</p>
 <div class="cta-row">{badge}</div>
