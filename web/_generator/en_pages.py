@@ -103,6 +103,7 @@ def stop_safari_redirects(price, badge):
 <div class="cta-row">{badge}</div>
 <p><a href="/safari-popup-blockers/">Compare Safari pop-up and redirect blockers</a>.</p></section>
 <section><h2>Try an unwanted tab and a sign-in window</h2>
+<p><a href="/watch/">Watch an unwanted Safari tab open and see how to guard the site</a>.</p>
 <ol>
 <li>Leave Safari’s Block Pop-ups setting on. Open the <a href="/tap-test/">Tap Test</a> and note which cases get through with Undirect off.</li>
 <li>Turn on Undirect for the test sites from Safari’s page menu, or set it to guard every site while testing. Run the test again. Use the <strong>Tab-under</strong> case to check whether your click opens an unwanted tab.</li>
