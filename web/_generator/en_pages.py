@@ -73,15 +73,17 @@ def stop_safari_redirects(price, badge):
     price_line = f" It costs {price}, paid once." if price else ""
     return {
         "title": "How to stop Safari redirects and pop-ups on iPhone",
-        "description": "Stop unwanted Safari redirects on iPhone. Check Block Pop-ups, close an ad that keeps coming back, and allow a sign-in window you opened on purpose.",
+        "description": "Stop Safari redirects on iPhone after a tap, on page load or after the Back button. Close the unwanted tab and choose the fix for what triggered it.",
         "h1": "How to stop Safari redirects and pop-ups on iPhone",
-        "sub": "You tapped something on a page and landed on a site you never chose. Here is what happened and what you can switch on.",
+        "sub": "Close the unwanted tab using Safari’s tab overview. To stop it happening again, first check whether the redirect followed a tap, happened when the page loaded, or sent you away after you pressed the Back button.",
         "body": f"""<section><h2>What to do if Safari keeps redirecting</h2>
 <ul>
 <li><strong>The current tab jumps to an ad when you tap Play or a link.</strong> Close that tab from Safari’s tab overview if it keeps sending you back to the ad. Open a fresh tab and type the address of the site you meant to visit.</li>
 <li><strong>An extra ad tab appears.</strong> Close the extra tab in Safari. Leave Block Pop-ups on and check the original tab before trying again.</li>
+<li><strong>The current tab redirects as it loads or after you press the Back button.</strong> Close it, then type the address you meant to visit in a fresh tab. If this happens on one site, avoid reopening the bad tab. Undirect can stop that kind of cross-site redirect on Safari {SAFARI_NAVIGATION_MINIMUM} or later.</li>
 <li><strong>A sign-in window you requested is missing.</strong> Check Safari’s site settings on Mac. If Undirect blocked the sign-in, confirm the destination and choose <strong>Allow here</strong> in Undirect to save that permission for the current site.</li>
-</ul></section>
+</ul>
+<p><a href="/fr-fr/what-is/" lang="fr" hreflang="fr-FR">En français : redirections et fausses alertes dans Safari</a>.</p></section>
 <section><h2>Turn on Safari's Block Pop-ups</h2>
 <p>Open Settings, tap Apps, tap Safari, and switch on Block Pop-ups. That is the path in Apple's iPhone guide, and its editions for earlier iOS versions give the same steps. Apple's article on pop-ups also warns that some of them draw a fake close button, so when in doubt close the tab instead of tapping the X. Sources: {ext(SAFARI_GUIDE, "iPhone User Guide")} and {ext(SAFARI_ARTICLE, "Apple Support article 102524")}.</p>
 <p>On a Mac, open Safari Settings, choose Websites, then Pop-up Windows to set the rule for the site you have open. {ext(MAC_POPUPS, "Apple's Mac guide")}</p>
@@ -297,7 +299,7 @@ def compare(price, badge):
 
 # slug -> footer label, what the page holds (for llms.txt), first published, last changed, builder
 PAGES = {
-    "stop-safari-redirects/": dict(label="Stop Safari redirects", published="2026-11-07", modified="2026-12-22",
+    "stop-safari-redirects/": dict(label="Stop Safari redirects", published="2026-11-07", modified="2026-12-23",
                                    note="what Safari's Block Pop-ups setting covers, what it misses, and what covers the rest",
                                    build=stop_safari_redirects),
     "safari-popups-still-open/": dict(label="Pop-ups still opening", published="2026-11-20", modified="2026-12-22",
