@@ -36,7 +36,7 @@
  "calm_alert_proof_many": "Nosso navegador de teste viu essas mesmas palavras em {days, plural, one {# dia} many {# de dias} other {# dias}} diferentes, entre {first_seen} e {last_seen}. Ele é um programa rodando num servidor, não um celular, então o aviso não pode estar falando de nada real.",
  "calm_alert_proof_once": "Nosso navegador de teste viu essas mesmas palavras em {first_seen}. Ele é um programa rodando num servidor, não um celular, então o aviso não pode estar falando de nada real.",
  "calm_addr_title": "O que é {host}? Por que uma página mandou sua aba para lá",
- "calm_addr_description": "{host} é um endereço da web que repassa sua aba para outra página, quase sempre um anúncio. Uma página que você estava lendo mandou você para lá. Não é vírus. O que fazer agora e como evitar.",
+ "calm_addr_description": "{host} é um endereço da web que repassa sua aba para outra página, quase sempre um anúncio. O que fazer agora e como evitar.",
  "calm_addr_h1": "O que é {host}?",
  "calm_addr_lead": "É um endereço da web que abre por um instante e depois repassa sua aba para outra página, quase sempre a de um anunciante. Se sua aba foi parar lá, quem a mandou foi uma página que você estava lendo.",
  "calm_addr_proof_many": "Nosso navegador de teste foi mandado para {host} em {days, plural, one {# dia} many {# de dias} other {# dias}} diferentes, entre {first_seen} e {last_seen}. Na última vez, de lá ele seguiu para {next_host}. A página seguinte pode mudar de uma visita para outra.",

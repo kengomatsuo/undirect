@@ -36,7 +36,7 @@
  "calm_alert_proof_many": "Test tarayıcımıza aynı sözler {first_seen} ile {last_seen} arasında {days, plural, one {# günde} other {# farklı günde}} gösterildi. Bu tarayıcı bir telefon değil, sunucuda çalışan bir programdır, yani uyarı gerçek hiçbir şeyle ilgili olamaz.",
  "calm_alert_proof_once": "Test tarayıcımıza aynı sözler {first_seen} tarihinde gösterildi. Bu tarayıcı bir telefon değil, sunucuda çalışan bir programdır, yani uyarı gerçek hiçbir şeyle ilgili olamaz.",
  "calm_addr_title": "{host} nedir? Bir sayfa sekmenizi neden oraya gönderdi",
- "calm_addr_description": "{host}, sekmenizi başka bir sayfaya, genellikle bir reklama aktaran bir web adresidir. Sizi oraya okuduğunuz bir sayfa gönderdi. Bu bir virüs değil. Şimdi ne yapacağınız ve bunu nasıl durduracağınız burada.",
+ "calm_addr_description": "{host}, sekmenizi başka bir sayfaya, genellikle bir reklama aktaran bir web adresidir. Şimdi ne yapacağınız ve bunu nasıl durduracağınız burada.",
  "calm_addr_h1": "{host} nedir?",
  "calm_addr_lead": "Bu, bir anlığına açılıp sekmenizi başka bir sayfaya, genellikle bir reklamverenin sayfasına aktaran bir web adresidir. Sekmeniz oraya gittiyse onu okuduğunuz bir sayfa gönderdi.",
  "calm_addr_proof_many": "Test tarayıcımız {first_seen} ile {last_seen} arasında {days, plural, one {# günde} other {# farklı günde}} {host} adresine gönderildi. Son seferinde oradan {next_host} adresine geçti. Sonraki sayfa bir ziyaretten ötekine değişebilir.",

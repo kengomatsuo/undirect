@@ -36,7 +36,7 @@
  "calm_alert_proof_many": "我们的测试浏览器在 {first_seen} 至 {last_seen} 期间，也有 {days, plural, other {# 天}}看到了一模一样的文字。它是在服务器上运行的程序，不是手机，所以这条警告不可能是在说什么真实的事。",
  "calm_alert_proof_once": "我们的测试浏览器在 {first_seen} 也看到了一模一样的文字。它是在服务器上运行的程序，不是手机，所以这条警告不可能是在说什么真实的事。",
  "calm_addr_title": "{host} 是什么？网页为什么把你的标签页带到那里",
- "calm_addr_description": "{host} 是一个会把标签页转到另一个页面的网址，转去的通常是广告。是你正在看的页面把你带过去的。它不是病毒。这里写了现在该怎么做，以及怎样防止它再出现。",
+ "calm_addr_description": "{host} 是一个会把标签页转到另一个页面的网址，转去的通常是广告。这里写了现在该怎么做，以及怎样防止它再出现。",
  "calm_addr_h1": "{host} 是什么？",
  "calm_addr_lead": "它是一个网址，会短暂打开，然后把你的标签页转到另一个页面，通常是广告主的页面。如果你的标签页去了那里，那是你正在看的页面把它带过去的。",
  "calm_addr_proof_many": "我们的测试浏览器在 {first_seen} 至 {last_seen} 期间，也有 {days, plural, other {# 天}}被带到了 {host}。最近一次，它接着又去了 {next_host}。后面的页面每次访问都可能不一样。",

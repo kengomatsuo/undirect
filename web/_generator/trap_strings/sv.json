@@ -36,7 +36,7 @@
  "calm_alert_proof_many": "Vår testwebbläsare fick se exakt samma ord {days, plural, one {# dag} other {# dagar}} mellan {first_seen} och {last_seen}. Den är ett program på en server, inte en telefon, så varningen kan inte handla om något verkligt.",
  "calm_alert_proof_once": "Vår testwebbläsare fick se exakt samma ord den {first_seen}. Den är ett program på en server, inte en telefon, så varningen kan inte handla om något verkligt.",
  "calm_addr_title": "Vad är {host}? Därför skickade en sida din flik dit",
- "calm_addr_description": "{host} är en webbadress som skickar din flik vidare till en annan sida, oftast en annons. En sida du läste skickade dig dit. Det är inget virus. Här ser du vad du gör nu och hur du stoppar det.",
+ "calm_addr_description": "{host} är en webbadress som skickar din flik vidare till en annan sida, oftast en annons. Här ser du vad du gör nu och hur du stoppar det.",
  "calm_addr_h1": "Vad är {host}?",
  "calm_addr_lead": "Det är en webbadress som öppnas en kort stund och sedan skickar din flik vidare till en annan sida, oftast en annonsörs. Om din flik hamnade där var det en sida du läste som skickade den dit.",
  "calm_addr_proof_many": "Vår testwebbläsare skickades till {host} {days, plural, one {# dag} other {# dagar}} mellan {first_seen} och {last_seen}. Senast gick den vidare därifrån till {next_host}. Sidan efter kan vara en annan från ett besök till nästa.",

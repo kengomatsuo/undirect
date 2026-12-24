@@ -36,7 +36,7 @@
  "calm_alert_proof_many": "Naš preskusni brskalnik je iste besede videl od {first_seen} do {last_seen}, skupaj {days, plural, one {# dan} two {# dneva} few {# dnevi} other {# dni}}. To je program na strežniku, ne telefon, zato se opozorilo ne more nanašati na nič resničnega.",
  "calm_alert_proof_once": "Naš preskusni brskalnik je iste besede videl {first_seen}. To je program na strežniku, ne telefon, zato se opozorilo ne more nanašati na nič resničnega.",
  "calm_addr_title": "Kaj je {host}? Zakaj je stran tja poslala vaš zavihek",
- "calm_addr_description": "{host} je spletni naslov, ki vaš zavihek pošlje naprej na drugo stran, navadno z oglasom. Tja vas je poslala stran, ki ste jo brali. Ni virus. Kaj storiti zdaj in kako to ustaviti.",
+ "calm_addr_description": "{host} je spletni naslov, ki vaš zavihek pošlje naprej na drugo stran, navadno z oglasom. Kaj storiti zdaj in kako to ustaviti.",
  "calm_addr_h1": "Kaj je {host}?",
  "calm_addr_lead": "To je spletni naslov, ki se za trenutek odpre in nato vaš zavihek pošlje naprej na drugo stran, navadno k oglaševalcu. Če je vaš zavihek pristal tam, ga je tja poslala stran, ki ste jo brali.",
  "calm_addr_proof_many": "Naš preskusni brskalnik je na {host} prišel od {first_seen} do {last_seen}, skupaj {days, plural, one {# dan} two {# dneva} few {# dnevi} other {# dni}}. Zadnjič je od tam šel naprej na {next_host}. Stran, ki sledi, je lahko ob vsakem obisku drugačna.",

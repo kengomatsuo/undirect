@@ -36,7 +36,7 @@
  "calm_alert_proof_many": "Browserul nostru de test a văzut aceleași cuvinte în {days, plural, one {# zi} few {# zile} other {# de zile}} diferite, între {first_seen} și {last_seen}. E un program care rulează pe un server, nu un telefon, așa că avertizarea nu se poate referi la nimic real.",
  "calm_alert_proof_once": "Browserul nostru de test a văzut aceleași cuvinte pe {first_seen}. E un program care rulează pe un server, nu un telefon, așa că avertizarea nu se poate referi la nimic real.",
  "calm_addr_title": "Ce este {host}? De ce o pagină ți-a trimis fila acolo",
- "calm_addr_description": "{host} este o adresă web care îți trimite mai departe fila spre altă pagină, de obicei o reclamă. Te-a trimis acolo o pagină pe care o citeai. Nu e un virus. Ce faci acum și cum oprești asta.",
+ "calm_addr_description": "{host} este o adresă web care îți trimite mai departe fila spre altă pagină, de obicei o reclamă. Ce faci acum și cum oprești asta.",
  "calm_addr_h1": "Ce este {host}?",
  "calm_addr_lead": "Este o adresă web care se deschide pentru o clipă și apoi îți trimite fila mai departe spre altă pagină, de obicei a unei firme care își face reclamă. Dacă fila ta a ajuns acolo, a trimis-o o pagină pe care o citeai.",
  "calm_addr_proof_many": "Browserul nostru de test a fost trimis la {host} în {days, plural, one {# zi} few {# zile} other {# de zile}} diferite, între {first_seen} și {last_seen}. Ultima dată, de acolo a mers mai departe la {next_host}. Pagina care urmează se poate schimba de la o vizită la alta.",

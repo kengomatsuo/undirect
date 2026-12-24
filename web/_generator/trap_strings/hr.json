@@ -36,7 +36,7 @@
  "calm_alert_proof_many": "Naš testni preglednik vidio je iste te riječi od {first_seen} do {last_seen}, ukupno {days, plural, one {# dan} few {# dana} other {# dana}}. To je program na poslužitelju, a ne telefon, pa se upozorenje ne može odnositi ni na što stvarno.",
  "calm_alert_proof_once": "Naš testni preglednik vidio je iste te riječi {first_seen}. To je program na poslužitelju, a ne telefon, pa se upozorenje ne može odnositi ni na što stvarno.",
  "calm_addr_title": "Što je {host}? Zašto je stranica onamo poslala vašu karticu",
- "calm_addr_description": "{host} je web-adresa koja vašu karticu šalje dalje na drugu stranicu, obično s oglasom. Onamo vas je poslala stranica koju ste čitali. Nije virus. Što učiniti sada i kako to zaustaviti.",
+ "calm_addr_description": "{host} je web-adresa koja vašu karticu šalje dalje na drugu stranicu, obično s oglasom. Što učiniti sada i kako to zaustaviti.",
  "calm_addr_h1": "Što je {host}?",
  "calm_addr_lead": "To je web-adresa koja se otvori na trenutak, a zatim vašu karticu pošalje dalje na drugu stranicu, obično oglašivačevu. Ako je vaša kartica završila ondje, poslala ju je stranica koju ste čitali.",
  "calm_addr_proof_many": "Naš testni preglednik dospio je na {host} od {first_seen} do {last_seen}, ukupno {days, plural, one {# dan} few {# dana} other {# dana}}. Zadnji put otišao je odande na {next_host}. Stranica koja slijedi može se mijenjati od posjeta do posjeta.",

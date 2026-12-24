@@ -36,7 +36,7 @@
  "calm_alert_proof_many": "El nostre navegador de proves va veure aquestes mateixes paraules {days, plural, one {# dia} many {# de dies} other {# dies}} diferents entre el {first_seen} i el {last_seen}. És un programa que funciona en un servidor, no un telèfon, així que l’avís no pot parlar de res real.",
  "calm_alert_proof_once": "El nostre navegador de proves va veure aquestes mateixes paraules el {first_seen}. És un programa que funciona en un servidor, no un telèfon, així que l’avís no pot parlar de res real.",
  "calm_addr_title": "Què és {host}? Per què una pàgina hi va enviar la teva pestanya",
- "calm_addr_description": "{host} és una adreça web que reenvia la teva pestanya a una altra pàgina, gairebé sempre un anunci. T’hi va enviar una pàgina que estaves llegint. No és cap virus. Què has de fer ara i com evitar-ho.",
+ "calm_addr_description": "{host} és una adreça web que reenvia la teva pestanya a una altra pàgina, gairebé sempre un anunci. Què has de fer ara i com evitar-ho.",
  "calm_addr_h1": "Què és {host}?",
  "calm_addr_lead": "És una adreça web que s’obre un moment i després reenvia la teva pestanya a una altra pàgina, gairebé sempre la d’un anunciant. Si la teva pestanya hi va anar a parar, la hi va enviar una pàgina que estaves llegint.",
  "calm_addr_proof_many": "El nostre navegador de proves va anar a parar a {host} {days, plural, one {# dia} many {# de dies} other {# dies}} diferents entre el {first_seen} i el {last_seen}. L’última vegada, va continuar fins a {next_host}. La pàgina següent pot canviar d’una visita a l’altra.",

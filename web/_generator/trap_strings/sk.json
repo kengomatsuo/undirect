@@ -36,7 +36,7 @@
  "calm_alert_proof_many": "Náš testovací prehliadač videl rovnaké slová od {first_seen} do {last_seen}, spolu {days, plural, one {# deň} few {# dni} many {# dňa} other {# dní}}. Je to program na serveri, nie telefón, takže varovanie sa nemôže týkať ničoho skutočného.",
  "calm_alert_proof_once": "Náš testovací prehliadač videl rovnaké slová {first_seen}. Je to program na serveri, nie telefón, takže varovanie sa nemôže týkať ničoho skutočného.",
  "calm_addr_title": "Čo je {host}? Prečo tam stránka poslala váš tab",
- "calm_addr_description": "{host} je webová adresa, ktorá váš tab pošle ďalej na inú stránku, zvyčajne reklamnú. Poslala vás tam stránka, ktorú ste čítali. Nie je to vírus. Čo robiť teraz a ako tomu zabrániť.",
+ "calm_addr_description": "{host} je webová adresa, ktorá váš tab pošle ďalej na inú stránku, zvyčajne reklamnú. Čo robiť teraz a ako tomu zabrániť.",
  "calm_addr_h1": "Čo je {host}?",
  "calm_addr_lead": "Je to webová adresa, ktorá sa na okamih otvorí a potom pošle váš tab ďalej na inú stránku, zvyčajne inzerenta. Ak sa tam váš tab dostal, poslala ho tam stránka, ktorú ste čítali.",
  "calm_addr_proof_many": "Náš testovací prehliadač sa na {host} dostal od {first_seen} do {last_seen}, spolu {days, plural, one {# deň} few {# dni} many {# dňa} other {# dní}}. Naposledy odtiaľ pokračoval na {next_host}. Stránka, ktorá nasleduje, sa môže pri každej návšteve líšiť.",

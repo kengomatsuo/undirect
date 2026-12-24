@@ -36,7 +36,7 @@
  "calm_alert_proof_many": "我們的測試瀏覽器在 {first_seen} 至 {last_seen} 期間，也有 {days, plural, other {# 天}}看到一模一樣的文字。它是在伺服器上執行的程式，不是手機，所以這則警告不可能是在說什麼真實的事。",
  "calm_alert_proof_once": "我們的測試瀏覽器在 {first_seen} 也看到一模一樣的文字。它是在伺服器上執行的程式，不是手機，所以這則警告不可能是在說什麼真實的事。",
  "calm_addr_title": "{host} 是什麼？網頁為什麼把你的分頁帶到那裡",
- "calm_addr_description": "{host} 是一個會把分頁轉到另一個頁面的網址，轉去的通常是廣告。是你正在看的頁面把你帶過去的。它不是病毒。這裡寫了現在該怎麼做，以及怎樣防止它再出現。",
+ "calm_addr_description": "{host} 是一個會把分頁轉到另一個頁面的網址，轉去的通常是廣告。這裡寫了現在該怎麼做，以及怎樣防止它再出現。",
  "calm_addr_h1": "{host} 是什麼？",
  "calm_addr_lead": "它是一個網址，會短暫開啟，然後把你的分頁轉到另一個頁面，通常是廣告主的頁面。如果你的分頁去了那裡，那是你正在看的頁面把它帶過去的。",
  "calm_addr_proof_many": "我們的測試瀏覽器在 {first_seen} 至 {last_seen} 期間，也有 {days, plural, other {# 天}}被帶到 {host}。最近一次，它接著又去了 {next_host}。後面的頁面每次造訪都可能不一樣。",

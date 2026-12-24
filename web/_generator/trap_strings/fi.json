@@ -36,7 +36,7 @@
  "calm_alert_proof_many": "Testiselaimellemme näytettiin täsmälleen samat sanat {days, plural, one {# päivänä} other {# päivänä}} {first_seen} ja {last_seen} välisenä aikana. Se on palvelimella toimiva ohjelma eikä puhelin, joten varoitus ei voi koskea mitään todellista.",
  "calm_alert_proof_once": "Testiselaimellemme näytettiin täsmälleen samat sanat päivänä {first_seen}. Se on palvelimella toimiva ohjelma eikä puhelin, joten varoitus ei voi koskea mitään todellista.",
  "calm_addr_title": "Mikä on {host}? Miksi sivu lähetti välilehtesi sinne",
- "calm_addr_description": "{host} on verkko-osoite, joka lähettää välilehtesi eteenpäin toiselle sivulle, yleensä mainokseen. Sinut lähetti sinne sivu, jota luit. Se ei ole virus. Tästä näet, mitä tehdä nyt ja miten sen voi estää.",
+ "calm_addr_description": "{host} on verkko-osoite, joka lähettää välilehtesi eteenpäin toiselle sivulle, yleensä mainokseen. Tästä näet, mitä tehdä nyt ja miten sen voi estää.",
  "calm_addr_h1": "Mikä on {host}?",
  "calm_addr_lead": "Se on verkko-osoite, joka aukeaa hetkeksi ja lähettää sitten välilehtesi eteenpäin toiselle sivulle, yleensä mainostajan sivulle. Jos välilehtesi päätyi sinne, sen lähetti sinne sivu, jota luit.",
  "calm_addr_proof_many": "Testiselaimemme lähetettiin osoitteeseen {host} {days, plural, one {# päivänä} other {# päivänä}} {first_seen} ja {last_seen} välisenä aikana. Viimeksi se jatkoi sieltä osoitteeseen {next_host}. Seuraava sivu voi vaihtua käynnistä toiseen.",

@@ -36,7 +36,7 @@
  "calm_alert_proof_many": "Nasza testowa przeglądarka widziała te same słowa od {first_seen} do {last_seen}, łącznie przez {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}. To program na serwerze, a nie telefon, więc to ostrzeżenie nie może dotyczyć niczego prawdziwego.",
  "calm_alert_proof_once": "Nasza testowa przeglądarka zobaczyła te same słowa {first_seen}. To program na serwerze, a nie telefon, więc to ostrzeżenie nie może dotyczyć niczego prawdziwego.",
  "calm_addr_title": "Czym jest {host}? Dlaczego strona przeniosła tam twoją kartę",
- "calm_addr_description": "{host} to adres, który przekazuje twoją kartę dalej, na inną stronę, zwykle z reklamą. Wysłała cię tam strona, którą czytałeś. To nie wirus. Co zrobić teraz i jak to zatrzymać.",
+ "calm_addr_description": "{host} to adres, który przekazuje twoją kartę dalej, na inną stronę, zwykle z reklamą. Co zrobić teraz i jak to zatrzymać.",
  "calm_addr_h1": "Czym jest {host}?",
  "calm_addr_lead": "To adres internetowy, który otwiera się na chwilę, a potem przekazuje twoją kartę na inną stronę, zwykle reklamodawcy. Jeśli twoja karta tam trafiła, wysłała ją tam strona, którą czytałeś.",
  "calm_addr_proof_many": "Nasza testowa przeglądarka trafiała na {host} od {first_seen} do {last_seen}, łącznie przez {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}. Ostatnim razem przeszła stamtąd na {next_host}. Następna strona może być za każdym razem inna.",

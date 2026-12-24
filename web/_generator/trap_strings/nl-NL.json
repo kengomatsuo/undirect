@@ -36,7 +36,7 @@
  "calm_alert_proof_many": "Onze testbrowser kreeg precies deze woorden te zien op {days, plural, one {# dag} other {# dagen}} tussen {first_seen} en {last_seen}. Dat is een programma op een server, geen telefoon, dus de waarschuwing kan nergens echt over gaan.",
  "calm_alert_proof_once": "Onze testbrowser kreeg precies deze woorden te zien op {first_seen}. Dat is een programma op een server, geen telefoon, dus de waarschuwing kan nergens echt over gaan.",
  "calm_addr_title": "Wat is {host}? Waarom een pagina je tabblad daarheen stuurde",
- "calm_addr_description": "{host} is een webadres dat je tabblad doorstuurt naar een andere pagina, meestal een advertentie. Een pagina die je aan het lezen was, stuurde je daarheen. Het is geen virus. Wat je nu doet en hoe je het voortaan voorkomt.",
+ "calm_addr_description": "{host} is een webadres dat je tabblad doorstuurt naar een andere pagina, meestal een advertentie. Wat je nu doet en hoe je het voortaan voorkomt.",
  "calm_addr_h1": "Wat is {host}?",
  "calm_addr_lead": "Het is een webadres dat even opengaat en je tabblad dan doorstuurt naar een andere pagina, meestal die van een adverteerder. Is je tabblad daar terechtgekomen, dan heeft een pagina die je aan het lezen was het daarheen gestuurd.",
  "calm_addr_proof_many": "Onze testbrowser werd op {days, plural, one {# dag} other {# dagen}} tussen {first_seen} en {last_seen} naar {host} gestuurd. De laatste keer ging hij daarvandaan door naar {next_host}. Welke pagina daarna komt, kan per bezoek verschillen.",

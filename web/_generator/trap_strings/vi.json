@@ -36,7 +36,7 @@
  "calm_alert_proof_many": "Trình duyệt thử nghiệm của chúng tôi cũng gặp đúng những dòng chữ này vào {days, plural, other {# ngày}} trong khoảng từ {first_seen} đến {last_seen}. Đó là một chương trình chạy trên máy chủ, không phải điện thoại, nên cảnh báo này không thể nói về điều gì có thật.",
  "calm_alert_proof_once": "Trình duyệt thử nghiệm của chúng tôi cũng gặp đúng những dòng chữ này vào {first_seen}. Đó là một chương trình chạy trên máy chủ, không phải điện thoại, nên cảnh báo này không thể nói về điều gì có thật.",
  "calm_addr_title": "{host} là gì? Vì sao một trang đưa tab của bạn tới đó",
- "calm_addr_description": "{host} là một địa chỉ web chuyển tab của bạn sang một trang khác, thường là quảng cáo. Chính trang bạn đang đọc đã đưa bạn tới đó. Nó không phải virus. Trang này nói bạn cần làm gì bây giờ và cách ngăn nó lặp lại.",
+ "calm_addr_description": "{host} là một địa chỉ web chuyển tab của bạn sang một trang khác, thường là quảng cáo. Trang này nói bạn cần làm gì bây giờ và cách ngăn nó lặp lại.",
  "calm_addr_h1": "{host} là gì?",
  "calm_addr_lead": "Đó là một địa chỉ web mở ra trong chốc lát rồi chuyển tab của bạn sang một trang khác, thường là trang của bên quảng cáo. Nếu tab của bạn đã tới đó, thì chính trang bạn đang đọc đã đưa nó tới.",
  "calm_addr_proof_many": "Trình duyệt thử nghiệm của chúng tôi cũng bị đưa tới {host} vào {days, plural, other {# ngày}} trong khoảng từ {first_seen} đến {last_seen}. Lần gần nhất, nó bị chuyển tiếp tới {next_host}. Trang phía sau có thể thay đổi sau mỗi lần truy cập.",

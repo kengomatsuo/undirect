@@ -36,7 +36,7 @@
  "calm_alert_proof_many": "A tesztböngészőnk ugyanezeket a szavakat {days, plural, one {# napon} other {# különböző napon}} látta {first_seen} és {last_seen} között. Ez egy szerveren futó program, nem telefon, így a figyelmeztetés semmi valódira nem vonatkozhat.",
  "calm_alert_proof_once": "A tesztböngészőnk ugyanezeket a szavakat egyetlen napon látta ({first_seen}). Ez egy szerveren futó program, nem telefon, így a figyelmeztetés semmi valódira nem vonatkozhat.",
  "calm_addr_title": "Mi az a {host}? Miért küldte oda a lapját egy oldal",
- "calm_addr_description": "{host}: olyan webcím, amely továbbküldi a lapot egy másik oldalra, általában egy hirdetésre. Egy oldal küldte oda, amelyet éppen olvasott. Nem vírus. Mi a teendő most, és hogyan akadályozhatja meg.",
+ "calm_addr_description": "{host}: olyan webcím, amely továbbküldi a lapot egy másik oldalra, általában egy hirdetésre. Mi a teendő most, és hogyan akadályozhatja meg.",
  "calm_addr_h1": "Mi az a {host}?",
  "calm_addr_lead": "Ez egy webcím, amely egy pillanatra megnyílik, aztán továbbküldi a lapot egy másik oldalra, általában egy hirdetőére. Ha a lapja oda került, egy oldal küldte oda, amelyet éppen olvasott.",
  "calm_addr_proof_many": "A tesztböngészőnket {days, plural, one {# napon} other {# különböző napon}} küldték ide: {host}, {first_seen} és {last_seen} között. Legutóbb innen ide ment tovább: {next_host}. Az utána következő oldal látogatásról látogatásra változhat.",

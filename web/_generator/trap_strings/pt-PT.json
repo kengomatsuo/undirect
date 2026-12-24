@@ -36,7 +36,7 @@
  "calm_alert_proof_many": "O nosso navegador de teste viu estas mesmas palavras em {days, plural, one {# dia} many {# de dias} other {# dias}} diferentes, entre {first_seen} e {last_seen}. É um programa a correr num servidor, não um telemóvel, por isso o aviso não pode referir-se a nada real.",
  "calm_alert_proof_once": "O nosso navegador de teste viu estas mesmas palavras em {first_seen}. É um programa a correr num servidor, não um telemóvel, por isso o aviso não pode referir-se a nada real.",
  "calm_addr_title": "O que é {host}? Porque é que uma página enviou o seu separador para lá",
- "calm_addr_description": "{host} é um endereço web que reencaminha o seu separador para outra página, quase sempre um anúncio. Foi uma página que estava a ler que o enviou para lá. Não é um vírus. O que fazer agora e como o evitar.",
+ "calm_addr_description": "{host} é um endereço web que reencaminha o seu separador para outra página, quase sempre um anúncio. O que fazer agora e como o evitar.",
  "calm_addr_h1": "O que é {host}?",
  "calm_addr_lead": "É um endereço web que abre por um momento e depois reencaminha o seu separador para outra página, quase sempre a de um anunciante. Se o seu separador foi lá parar, foi uma página que estava a ler que o enviou.",
  "calm_addr_proof_many": "O nosso navegador de teste foi enviado para {host} em {days, plural, one {# dia} many {# de dias} other {# dias}} diferentes, entre {first_seen} e {last_seen}. Da última vez, seguiu dali para {next_host}. A página seguinte pode mudar de uma visita para a outra.",
