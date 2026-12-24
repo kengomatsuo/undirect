@@ -99,6 +99,7 @@ Seven followed links already exist (MacPip, iPip, MacBase, NativeShelf, Indie Ap
 |---|---|---|---|---|---|
 | OpenMacApps | submitted Dec 24, [nomination #159](https://github.com/koative/openmacapps/issues/159) | submitted Dec 24, [nomination #158](https://github.com/koative/openmacapps/issues/158) | existing Maccy and Bucketdeck website anchors are followed; app listings pending review | optional after listing | [free editorial submission](https://openmacapps.com/submit/); both public GPLv3 repositories and official Mac downloads verified |
 | Dockyard (FavTray) | submitted Dec 24, in review | submitted Dec 24, in review | reference listings CleanClip and BrowSync use rel="ugc noopener"; both app links pending | no mandatory badge | free [editorial form](https://favtray.com/mac-apps/submit), publisher estimates within 24 hours; relevant Mac audience |
+| OwnYourMac | submitted Dec 24, thank-you receipt | submitted Dec 24, thank-you receipt | reference Supaste listing links to its website rel="noopener noreferrer"; both app links pending | none required to submit | [free editorial form](https://app.youform.com/forms/9rz7z4j1), local-first Mac apps with one-time or free prices |
 
 ## Where DR goes from here
 
