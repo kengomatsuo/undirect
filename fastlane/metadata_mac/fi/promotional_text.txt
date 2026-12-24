@@ -1,1 +1,1 @@
-Ota käyttöön sivu kerrallaan työkalupalkista. Pysäyttää näkymättömät kerrokset, pop-under-ikkunat ja kesken napsautuksen vaihtuvat linkit ja listaa jokaisen osoitteen.
+Ota käyttöön sivu kerrallaan työkalupalkista. Pysäyttää näkymättömät kerrokset, pop-under-ikkunat ja kesken napsautuksen vaihtuvat linkit.

@@ -1,1 +1,1 @@
-Oldalanként kapcsolható be az eszköztár gombjával. Megállítja a láthatatlan kattintásrétegeket, a háttérablakokat és az átírt linkeket, és felsorolja a próbált címeket.
+Oldalanként kapcsolható be az eszköztár gombjával. Megállítja a láthatatlan kattintásrétegeket, a háttérablakokat és az átírt linkeket.

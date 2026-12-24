@@ -1,1 +1,1 @@
-Pro Website per Symbolleiste einschalten. Stoppt unsichtbare Ebenen, Pop-unders und mitten im Klick umgeschriebene Links, listet jede Adresse, die sich öffnen sollte.
+Pro Website per Symbolleiste einschalten. Stoppt unsichtbare Ebenen, Pop-unders und mitten im Klick umgeschriebene Links.

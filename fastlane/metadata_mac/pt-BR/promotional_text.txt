@@ -1,1 +1,1 @@
-Ative por site no botão da barra. Barra camadas invisíveis de clique, pop-unders e links reescritos no clique, e lista cada endereço que a página tentou abrir.
+Ative por site no botão da barra. Barra camadas invisíveis de clique, pop-unders e links reescritos no clique.

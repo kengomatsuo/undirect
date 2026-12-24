@@ -4,7 +4,7 @@ Jaringan popup tidak menunggu untuk diklik. Mereka memasang lapisan transparan d
 
 Undirect mengawasi akal-akalan itu dan membatalkannya. Lapisan tak terlihat hilang sebelum ketukan Anda sampai, sehingga klik mengenai apa yang Anda tuju. Tautan yang diubah di tengah klik dikembalikan, dan Anda tiba di tempat yang dimaksud. Jendela baru hanya terbuka bila situs memintanya dengan ukuran tertentu, seperti halaman masuk.
 
-Setiap tujuan yang coba dituju halaman tercatat dalam daftar, baik dihentikan maupun tidak. Anda bisa mengizinkan atau memblokir masing-masing, hanya di situs itu atau di mana saja. Tujuan tanpa aturan mengikuti bawaan yang Anda pilih.
+Daftar ini menampilkan tujuan yang terdeteksi oleh Undirect, baik yang diblokir maupun yang tidak. Anda bisa mengizinkan atau memblokir masing-masing, hanya di situs itu atau di mana saja. Tujuan tanpa aturan mengikuti bawaan yang Anda pilih.
 
 Yang diblokir di mana saja menjadi aturan pemblokir konten, sehingga permintaan tidak pernah meninggalkan perangkat Anda.
 

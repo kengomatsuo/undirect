@@ -4,7 +4,7 @@ Pop networks do not wait to be clicked. They lay a transparent layer over the pa
 
 Undirect watches for those shapes and undoes them. The invisible layer goes before your press lands, so the click reaches what you aimed at. A link rewritten mid-click is put back, and you arrive where you meant to. A new window opens only when a site asks for one at a size, the way a sign-in does.
 
-Everywhere a page tried to send you is listed, whether or not it was stopped. Each destination can be allowed or blocked, on that site alone or everywhere. A destination with no rule follows a default you set.
+The list shows the destinations Undirect detects, whether or not it blocks them. Each destination can be allowed or blocked, on that site alone or everywhere. A destination with no rule follows a default you set.
 
 What is blocked everywhere becomes a content blocking rule, so the request never leaves your device.
 

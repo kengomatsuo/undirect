@@ -4,7 +4,7 @@ A felugró ablakok hálózatai nem várják meg, hogy rájuk kattintson. Átlát
 
 Az Undirect figyeli ezeket a trükköket, és visszacsinálja őket. A láthatatlan réteg eltűnik, mielőtt az érintése odaérne, így a kattintás oda talál, ahová célzott. A kattintás közben átírt link visszakerül, és oda jut, ahová menni akart. Új ablak csak akkor nyílik, ha az oldal meghatározott méretben kéri, ahogy egy bejelentkezés teszi.
 
-Minden cél, ahová egy oldal el akart küldeni, felkerül egy listára, akár megállították, akár nem. Bármelyiket engedélyezheti vagy blokkolhatja, csak az adott oldalon vagy mindenhol. A szabály nélküli cél az Ön által választott alapértelmezést követi.
+A listán az Undirect által észlelt célok szerepelnek, akár blokkolta őket, akár nem. Bármelyiket engedélyezheti vagy blokkolhatja, csak az adott oldalon vagy mindenhol. A szabály nélküli cél az Ön által választott alapértelmezést követi.
 
 Ami mindenhol blokkolt, tartalomblokkoló szabállyá válik, így a kérés soha nem hagyja el az eszközét.
 

@@ -4,7 +4,7 @@ Mreže skočnih oglasa ne čekaju da netko klikne na njih. Prekriju stranicu pro
 
 Undirect prepoznaje te trikove i poništava ih. Nevidljivi sloj nestane prije nego što dodir stigne, pa klik pogodi ono u što ste ciljali. Poveznica promijenjena usred klika vraća se na mjesto i stižete kamo ste htjeli. Novi se prozor otvara samo kad ga web-mjesto traži u određenoj veličini, kao prozor za prijavu.
 
-Svako odredište na koje vas je stranica pokušala poslati završava na popisu, bilo da je zaustavljeno ili ne. Svako možete dopustiti ili blokirati, samo na tom mjestu ili svugdje. Odredište bez pravila slijedi zadanu postavku koju odaberete.
+Na popisu su odredišta koja Undirect otkrije, bez obzira na to jesu li blokirana. Svako možete dopustiti ili blokirati, samo na tom mjestu ili svugdje. Odredište bez pravila slijedi zadanu postavku koju odaberete.
 
 Ono što je blokirano svugdje postaje pravilo za blokiranje sadržaja, pa zahtjev nikad ne napušta vaš uređaj.
 

@@ -4,7 +4,7 @@ Các mạng quảng cáo popup không chờ bạn nhấp vào. Chúng phủ mộ
 
 Undirect để mắt đến những chiêu đó và hoàn tác chúng. Lớp vô hình biến mất trước khi cú chạm của bạn đến nơi, nên cú nhấp trúng đúng thứ bạn nhắm tới. Liên kết bị đổi giữa chừng được trả về như cũ, và bạn đến đúng nơi muốn đến. Cửa sổ mới chỉ mở khi trang yêu cầu với một kích thước cụ thể, như khung đăng nhập.
 
-Mọi đích đến mà một trang đã tìm cách đưa bạn tới đều nằm trong một danh sách, dù đã bị chặn hay chưa. Bạn có thể cho phép hoặc chặn từng đích, chỉ trên trang đó hoặc ở mọi nơi. Đích chưa có quy tắc sẽ theo mặc định bạn chọn.
+Danh sách hiển thị những đích đến Undirect phát hiện, dù có bị chặn hay không. Bạn có thể cho phép hoặc chặn từng đích, chỉ trên trang đó hoặc ở mọi nơi. Đích chưa có quy tắc sẽ theo mặc định bạn chọn.
 
 Thứ bị chặn ở mọi nơi trở thành quy tắc chặn nội dung, nên yêu cầu không bao giờ rời khỏi thiết bị của bạn.
 

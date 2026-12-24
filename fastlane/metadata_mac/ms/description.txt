@@ -4,7 +4,7 @@ Rangkaian tetingkap timbul tidak menunggu untuk diklik. Ia meletakkan lapisan lu
 
 Undirect memerhati helah ini dan membatalkannya. Lapisan tidak kelihatan itu hilang sebelum sentuhan anda tiba, jadi klik mengenai apa yang anda tuju. Pautan yang ditukar di tengah klik dikembalikan, dan anda sampai ke tempat yang dimahukan. Tetingkap baharu hanya dibuka apabila tapak meminta saiz tertentu, seperti log masuk.
 
-Setiap destinasi yang cuba dituju oleh sesuatu halaman disenaraikan, sama ada ia dihentikan atau tidak. Anda boleh membenarkan atau menyekat setiap satu, pada tapak itu sahaja atau di mana-mana. Destinasi tanpa peraturan mengikut lalai yang anda pilih.
+Senarai itu memaparkan destinasi yang dikesan oleh Undirect, sama ada disekat atau tidak. Anda boleh membenarkan atau menyekat setiap satu, pada tapak itu sahaja atau di mana-mana. Destinasi tanpa peraturan mengikut lalai yang anda pilih.
 
 Apa yang disekat di mana-mana menjadi peraturan penyekat kandungan, jadi permintaan tidak pernah meninggalkan peranti anda.
 

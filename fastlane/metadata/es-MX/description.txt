@@ -4,7 +4,7 @@ Las redes de ventanas emergentes no esperan a que las toquen. Ponen una capa tra
 
 Undirect vigila esas jugadas y las deshace. La capa invisible desaparece antes de que llegue tu clic, y este llega a lo que apuntabas. Un enlace cambiado a mitad del clic se restablece y llegas adonde querías ir. Una ventana nueva solo se abre cuando el sitio la pide con un tamaño concreto, como lo hace un inicio de sesión.
 
-Cada destino al que una página intentó llevarte aparece en una lista, se haya detenido o no. Puedes permitir o bloquear cada uno, solo en ese sitio o en todos. Un destino sin regla sigue el ajuste predeterminado que elijas.
+La lista muestra los destinos que detecta Undirect, tanto si los bloquea como si no. Puedes permitir o bloquear cada uno, solo en ese sitio o en todos. Un destino sin regla sigue el ajuste predeterminado que elijas.
 
 Lo que se bloquea en todos los sitios se convierte en una regla de bloqueo de contenido, así que la solicitud nunca sale de tu dispositivo.
 

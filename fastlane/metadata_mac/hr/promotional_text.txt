@@ -1,1 +1,1 @@
-Uključite ga po stranici s trake. Zaustavlja nevidljive slojeve, pop-undere i poveznice prepisane usred klika te popisuje svaku adresu koju je stranica htjela otvoriti.
+Uključite ga po stranici s trake. Zaustavlja nevidljive slojeve, pop-undere i poveznice prepisane usred klika.

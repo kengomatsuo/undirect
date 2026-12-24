@@ -4,7 +4,7 @@ As redes de pop-ups não esperam que cliquem nelas. Colocam uma camada transpare
 
 O Undirect reconhece estes golpes e desfaz-os. A camada invisível desaparece antes de o seu toque chegar, e o clique atinge aquilo que apontou. Uma ligação trocada a meio do clique volta ao que era e chega onde queria. Uma janela nova só abre quando o site a pede com um tamanho definido, como acontece num início de sessão.
 
-Cada destino para onde uma página tentou levá-lo entra numa lista, tenha sido travado ou não. Pode permitir ou bloquear cada um, só nesse site ou em todos. Um destino sem regra segue a predefinição que escolher.
+A lista mostra os destinos que o Undirect deteta, bloqueados ou não. Pode permitir ou bloquear cada um, só nesse site ou em todos. Um destino sem regra segue a predefinição que escolher.
 
 O que é bloqueado em todo o lado torna-se uma regra de bloqueio de conteúdo, por isso o pedido nunca sai do seu dispositivo.
 

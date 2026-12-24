@@ -4,7 +4,7 @@ Sítě vyskakovacích oken nečekají, až na ně někdo klepne. Přehodí přes
 
 Undirect tyhle triky pozná a vrátí je zpět. Neviditelná vrstva zmizí dřív, než stisk dorazí, a klepnutí zasáhne zamýšlený cíl. Odkaz změněný uprostřed klepnutí se vrátí a skončíte tam, kam klepnutí mířilo. Nové okno se otevře jen tehdy, když si ho web vyžádá v určité velikosti, jako třeba přihlášení.
 
-Každý cíl, kam vás stránka chtěla poslat, skončí v seznamu, ať už byl zastaven, nebo ne. Každý cíl můžete povolit nebo zablokovat, jen na tom webu, nebo všude. Cíl bez pravidla se řídí výchozím nastavením, které zvolíte.
+V seznamu jsou cíle, které Undirect zaznamenal, ať už je zablokoval, nebo ne. Každý cíl můžete povolit nebo zablokovat, jen na tom webu, nebo všude. Cíl bez pravidla se řídí výchozím nastavením, které zvolíte.
 
 Co je zablokované všude, se změní v pravidlo blokování obsahu, takže požadavek vaše zařízení vůbec neopustí.
 

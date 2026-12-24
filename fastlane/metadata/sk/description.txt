@@ -4,7 +4,7 @@ Siete vyskakovacích okien nečakajú, kým na ne niekto ťukne. Prehodia cez st
 
 Undirect tieto triky spozná a vráti ich späť. Neviditeľná vrstva zmizne skôr, než stlačenie dorazí, a ťuknutie zasiahne zamýšľaný cieľ. Odkaz zmenený uprostred ťuknutia sa vráti a skončíte tam, kam ťuknutie mierilo. Nové okno sa otvorí len vtedy, keď si ho web vyžiada v určitej veľkosti, ako napríklad prihlásenie.
 
-Každý cieľ, kam vás stránka chcela poslať, skončí v zozname, či už bol zastavený, alebo nie. Každý cieľ môžete povoliť alebo zablokovať, len na tom webe, alebo všade. Cieľ bez pravidla sa riadi predvoleným nastavením, ktoré zvolíte.
+Zoznam zobrazuje ciele, ktoré Undirect zistil, bez ohľadu na to, či ich zablokoval. Každý cieľ môžete povoliť alebo zablokovať, len na tom webe, alebo všade. Cieľ bez pravidla sa riadi predvoleným nastavením, ktoré zvolíte.
 
 Čo je zablokované všade, sa zmení na pravidlo blokovania obsahu, takže požiadavka vaše zariadenie vôbec neopustí.
 

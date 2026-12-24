@@ -4,7 +4,7 @@ Pop-upnetwerken wachten niet tot je ze aanklikt. Ze leggen een doorzichtige laag
 
 Undirect herkent die trucs en maakt ze ongedaan. De onzichtbare laag verdwijnt voordat je tik aankomt, zodat de klik raakt wat je bedoelde. Een link die midden in de klik is veranderd, wordt teruggezet en je komt waar je wilde zijn. Een nieuw venster opent alleen als de site het in een bepaald formaat vraagt, zoals bij inloggen.
 
-Elke bestemming waar een pagina je heen wilde sturen, komt in een lijst, of hij nu is tegengehouden of niet. Je kunt elke bestemming toestaan of blokkeren, alleen op die site of overal. Een bestemming zonder regel volgt de standaardinstelling die je kiest.
+De lijst toont de bestemmingen die Undirect detecteert, of ze nu zijn geblokkeerd of niet. Je kunt elke bestemming toestaan of blokkeren, alleen op die site of overal. Een bestemming zonder regel volgt de standaardinstelling die je kiest.
 
 Wat overal geblokkeerd wordt, wordt een regel voor contentblokkering, zodat het verzoek je apparaat nooit verlaat.
 

@@ -4,7 +4,7 @@ Rețelele de pop-up nu așteaptă să fie atinse. Pun un strat transparent peste
 
 Undirect urmărește aceste trucuri și le anulează. Stratul invizibil dispare înainte ca apăsarea să ajungă, iar clicul nimerește ce ai țintit. Un link schimbat în mijlocul clicului este pus la loc și ajungi unde voiai. O fereastră nouă se deschide doar când site-ul o cere la o dimensiune anume, cum face o autentificare.
 
-Fiecare destinație spre care o pagină a încercat să te trimită apare într-o listă, indiferent dacă a fost oprită. Poți permite sau bloca fiecare destinație, doar pe acel site sau peste tot. O destinație fără regulă urmează valoarea implicită pe care o alegi.
+Lista afișează destinațiile detectate de Undirect, indiferent dacă au fost blocate. Poți permite sau bloca fiecare destinație, doar pe acel site sau peste tot. O destinație fără regulă urmează valoarea implicită pe care o alegi.
 
 Ce este blocat peste tot devine o regulă de blocare a conținutului, așa că cererea nu iese niciodată din dispozitiv.
 

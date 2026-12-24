@@ -1,1 +1,1 @@
-Slå på per webbplats via verktygsfältet. Undirect stoppar osynliga lager, pop-unders och länkar som skrivs om under klicket och listar varje adress sidan försökte öppna.
+Slå på per webbplats via verktygsfältet. Undirect stoppar osynliga lager, pop-unders och länkar som skrivs om under klicket.

@@ -4,7 +4,7 @@ Le reti di pop-up non aspettano di essere cliccate. Stendono uno strato traspare
 
 Undirect riconosce questi schemi e li annulla. Lo strato invisibile sparisce prima che la pressione arrivi, così il clic raggiunge ciò che avevi puntato. Un link riscritto a metà clic viene rimesso a posto e arrivi dove volevi. Una nuova finestra si apre solo se il sito la chiede con una dimensione precisa, come fa un accesso.
 
-Ogni destinazione verso cui una pagina ha provato a portarti finisce in un elenco, che sia stata fermata o no. Puoi consentire o bloccare ciascuna, solo su quel sito o ovunque. Una destinazione senza regola segue l'impostazione predefinita che scegli.
+L’elenco mostra le destinazioni rilevate da Undirect, bloccate o meno. Puoi consentire o bloccare ciascuna, solo su quel sito o ovunque. Una destinazione senza regola segue l'impostazione predefinita che scegli.
 
 Ciò che viene bloccato ovunque diventa una regola di blocco dei contenuti, quindi la richiesta non lascia mai il tuo dispositivo.
 

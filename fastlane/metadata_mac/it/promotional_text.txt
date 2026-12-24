@@ -1,1 +1,1 @@
-Si attiva per sito dal pulsante in barra. Ferma strati invisibili sul tocco, pop-under e link riscritti al tocco, ed elenca gli indirizzi che la pagina voleva aprire.
+Si attiva per sito dal pulsante in barra. Ferma strati invisibili sul tocco, pop-under e link riscritti al tocco.

@@ -1,1 +1,1 @@
-Switch Undirect on for a site from the toolbar button. It stops invisible click layers, pop-unders and rewritten links, and lists every address a page tried to open.
+Switch Undirect on for a site from the toolbar button. It stops invisible click layers, pop-unders and rewritten links.

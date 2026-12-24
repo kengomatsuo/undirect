@@ -4,7 +4,7 @@ Açılır pencere ağları tıklanmayı beklemez. Sayfanın üstüne saydam bir 
 
 Undirect bu numaraları izler ve geri alır. Görünmez katman, dokunuşunuz ulaşmadan kalkar; böylece tıklama hedeflediğiniz şeye gider. Tıklamanın ortasında değiştirilen bağlantı eski haline döner ve gitmek istediğiniz yere varırsınız. Yeni bir pencere yalnızca site belirli bir boyutta istediğinde açılır, tıpkı bir oturum açma penceresi gibi.
 
-Bir sayfanın sizi yönlendirmeye çalıştığı her hedef, durdurulsun ya da durdurulmasın, bir listede yer alır. Her birine, yalnızca o sitede veya her yerde izin verebilir ya da onu engelleyebilirsiniz. Kuralı olmayan bir hedef, seçtiğiniz varsayılana uyar.
+Liste, Undirect’in tespit ettiği hedefleri, engellensinler ya da engellenmesinler, gösterir. Her birine, yalnızca o sitede veya her yerde izin verebilir ya da onu engelleyebilirsiniz. Kuralı olmayan bir hedef, seçtiğiniz varsayılana uyar.
 
 Her yerde engellenen, bir içerik engelleme kuralına dönüşür; böylece istek cihazınızdan hiç çıkmaz.
 

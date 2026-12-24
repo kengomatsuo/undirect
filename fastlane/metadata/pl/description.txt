@@ -4,7 +4,7 @@ Sieci reklam wyskakujących nie czekają, aż ktoś w nie kliknie. Kładą na st
 
 Undirect wypatruje takich zagrywek i je cofa. Niewidzialna warstwa znika, zanim dotrze twoje naciśnięcie, więc kliknięcie trafia tam, gdzie miało. Link zmieniony w trakcie kliknięcia wraca na miejsce, a ty trafiasz we właściwe miejsce. Nowe okno otwiera się tylko wtedy, gdy strona prosi o nie w określonym rozmiarze, jak okno logowania.
 
-Każdy cel, do którego strona próbowała cię wysłać, trafia na listę, niezależnie od tego, czy go zatrzymano. Na każdy cel możesz zezwolić albo go zablokować: tylko na tej witrynie lub wszędzie. Cel bez reguły podlega ustawieniu domyślnemu, które wybierasz.
+Lista pokazuje cele wykryte przez Undirect, niezależnie od tego, czy zostały zablokowane. Na każdy cel możesz zezwolić albo go zablokować: tylko na tej witrynie lub wszędzie. Cel bez reguły podlega ustawieniu domyślnemu, które wybierasz.
 
 To, co zablokowane wszędzie, staje się regułą blokowania treści, więc żądanie nigdy nie opuszcza urządzenia.
 

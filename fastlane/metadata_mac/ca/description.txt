@@ -4,7 +4,7 @@ Les xarxes de finestres emergents no esperen que les toquin. Posen una capa tran
 
 L'Undirect vigila aquestes maniobres i les desfà. La capa invisible desapareix abans que arribi la teva pulsació, i el toc arriba allà on apuntaves. Un enllaç reescrit enmig del toc es restaura i arribes on volies anar. Una finestra nova només s'obre quan el lloc la demana amb una mida concreta, com fa un inici de sessió.
 
-Cada destí al qual una pàgina ha intentat portar-te apareix en una llista, tant si s'ha aturat com si no. Pots permetre o bloquejar cada destí, només en aquell lloc o a tot arreu. Un destí sense regla segueix el valor per defecte que triïs.
+La llista mostra les destinacions que Undirect detecta, tant si les ha blocat com si no. Pots permetre o bloquejar cada destí, només en aquell lloc o a tot arreu. Un destí sense regla segueix el valor per defecte que triïs.
 
 El que es bloqueja a tot arreu esdevé una regla de bloqueig de contingut, de manera que la petició no surt mai del teu dispositiu.
 
