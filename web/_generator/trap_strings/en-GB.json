@@ -81,7 +81,7 @@
  "calm_facts_next": "Then went to",
  "calm_facts_note": "Our test browser is Chrome, set up as an iPhone and run on a server every day. It visits the same ordinary sites, taps them and writes down where each tap sends the tab. We name the trick and the address, never the site: the ad is usually not the site's own work, and the same site can be clean the next day. Every day is in the <log>daily log</log>.",
  "calm_stop_h": "How to stop it next time",
- "calm_stop_safari": "Start with two free settings in Safari. Open Settings, tap Apps, tap Safari, then turn on Block Pop-ups and Fraudulent Website Warning. Block Pop-ups stops a window that a page opens without a tap. Fraudulent Website Warning shows Safari's own warning before a page known to be fake can open, though new addresses appear every day.",
+ "calm_stop_safari": "Start with two free settings in Safari. Open Settings, search for Safari and open its settings, then turn on Block Pop-ups and Fraudulent Website Warning. Block Pop-ups stops a window that a page opens without a tap. Fraudulent Website Warning shows Safari's own warning before a page known to be fake can open, though new addresses appear every day.",
  "calm_stop_undirect": "We make Undirect, a Safari extension for iPhone, iPad and Mac. It costs {price}, paid once. You turn it on for a site from the page menu in Safari's address bar, or set it to guard every site.",
  "calm_stop_limits": "It does not hide ads on the page, so it works beside an ad blocker. It does not work in web apps saved to the Home Screen, or in the browser inside another app, such as Instagram or Gmail.",
  "calm_mac_h": "On a Mac",

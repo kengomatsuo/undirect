@@ -6,7 +6,8 @@ JSON-LD and its llms.txt line from it.
 
 Every fact about Safari or another product was read from the page linked beside it:
   Apple, "Block pop-ups in Safari on iPhone" (Settings > Apps > Safari > Block Pop-ups), read
-    2026-11-07 and again 2026-11-20 (iOS 27 edition, same steps).
+    2026-11-07, 2026-11-20, and 2026-12-24 (iOS 18 and later). The CMA browser market
+    report figures 8.11 and 8.12 document the Settings layout on iOS 17 and iOS 18.
   Apple, "Block pop-up ads and windows in Safari" (102524): the iPhone and Mac settings,
     Fraudulent Website Warning, fake close buttons, Shift at launch, adware steps, notifications.
   Apple, Safari User Guide for Mac: "Allow or block pop-ups" (Allow, Block, Block and Notify,
@@ -32,6 +33,8 @@ ONEBLOCKER_PRICING = "https://support.1blocker.com/en/articles/9311943-1blocker-
 
 SAFARI_GUIDE = "https://support.apple.com/guide/iphone/block-pop-ups-ipha49a83ae8/ios"
 SAFARI_ARTICLE = "https://support.apple.com/en-us/102524"
+SAFARI_SETTINGS_HISTORY = "https://assets.publishing.service.gov.uk/media/67d1abd1a005e6f9841a1d94/Final_decision_report1.pdf#page=410"
+MOBILE_SAFARI_SETTINGS = "Settings, Safari on iOS and iPadOS 17; Settings, Apps, Safari on 18 and later"
 MAC_POPUPS = "https://support.apple.com/guide/safari/block-pop-ups-sfri40696/mac"
 MAC_TABS = "https://support.apple.com/guide/safari/tabs-ibrw1045/mac"
 IPHONE_TABS = "https://support.apple.com/guide/iphone/open-and-close-tabs-iph489b9313f/ios"
@@ -85,10 +88,10 @@ def stop_safari_redirects(price, badge):
 </ul>
 <p><a href="/fr-fr/what-is/" lang="fr" hreflang="fr-FR">En français : redirections et fausses alertes dans Safari</a>.</p></section>
 <section><h2>Turn on Safari's Block Pop-ups</h2>
-<p>Open Settings, tap Apps, tap Safari, and switch on Block Pop-ups. That is the path in Apple's iPhone guide, and its editions for earlier iOS versions give the same steps. Apple's article on pop-ups also warns that some of them draw a fake close button, so when in doubt close the tab instead of tapping the X. Sources: {ext(SAFARI_GUIDE, "iPhone User Guide")} and {ext(SAFARI_ARTICLE, "Apple Support article 102524")}.</p>
+<p>Open Safari’s settings ({MOBILE_SAFARI_SETTINGS}), then turn on Block Pop-ups and Fraudulent Website Warning. You can also search for Safari in Settings. Apple's article on pop-ups also warns that some of them draw a fake close button, so when in doubt close the tab instead of tapping the X. Sources: {ext(SAFARI_GUIDE, "iPhone User Guide")}, {ext(SAFARI_ARTICLE, "Apple Support article 102524")} and {ext(SAFARI_SETTINGS_HISTORY, "the documented Settings layouts on iOS 17 and 18")}. </p>
 <p>Setting up Safari on a child’s iPhone or iPad? The <a href="/parents/">printable Safari guide for parents and carers</a> walks through four free settings.</p></section>
 <section><h2>What that setting does not stop</h2>
-<p>Apple describes the switch in a few lines and leaves its limits unlisted. These four things are not pop-up windows opened by a script, which is why a phone with Block Pop-ups on can still end up somewhere you did not choose:</p>
+<p>Apple describes the switch in a few lines and leaves its limits unlisted. These four situations can get past the switch, which is why a phone with Block Pop-ups on can still end up somewhere you did not choose:</p>
 <ul>
 <li>A page that sends the tab you are reading to a different address.</li>
 <li>An invisible layer that catches your tap and opens something with it.</li>
@@ -117,16 +120,16 @@ def stop_safari_redirects(price, badge):
 
 def popups_still_open(price, badge):
     settings = table(["Where it is", "What it stops", "What still gets past"], [
-        ("Block Pop-ups", "iPhone and iPad: Settings, Apps, Safari",
+        ("Block Pop-ups", MOBILE_SAFARI_SETTINGS,
          "A window a page opens without a tap", "A tab opened on your tap, a redirect, a swapped link"),
         ("Pop-up Windows", "Mac: Safari, Settings, Websites, at the bottom of the list",
          "The same, set per website: Allow, Block, or Block and Notify",
          "The same. Apple adds that blocking pop-ups \"might also block some content you want to see\""),
-        ("Fraudulent Website Warning", "iPhone and iPad: Settings, Apps, Safari. Mac: Safari, Settings, Security",
+        ("Fraudulent Website Warning", f"{MOBILE_SAFARI_SETTINGS}. Mac: Safari, Settings, Security",
          "Warns you when you visit a fraudulent website", "It warns about a page; it does not stop a tab opening"),
         ("Hide Distracting Items", "iPhone: the page menu at the left of the address bar",
          "Menus and other parts of a page that you pick, one by one", "Anything you have not picked on that page"),
-        ("Extensions", "iPhone and iPad: Settings, Apps, Safari, Extensions. Mac: Safari, Settings, Extensions",
+        ("Extensions", f"{MOBILE_SAFARI_SETTINGS}, then Extensions. Mac: Safari, Settings, Extensions",
          "An extension you do not recognise, once you turn it off", "Nothing on its own: it is a list to check"),
     ], first_col="Setting")
     return {
@@ -182,9 +185,9 @@ def stop_new_tabs(price, badge):
 <li>Old tabs that come back when Safari starts are Safari restoring your last session.</li>
 </ul></section>
 <section><h2>On iPhone and iPad</h2>
-<p>Open Settings, tap Apps, then Safari, and turn on Block Pop-ups. That stops a page opening a window without a tap.</p>
+<p>Open Safari’s settings ({MOBILE_SAFARI_SETTINGS}) and turn on Block Pop-ups. That stops a page opening a window without a tap.</p>
 <p>In the same screen, tap Extensions and read the list. Apple's guide asks you to check the extensions you have installed and make sure you know what they do, so turn off any you do not recognise. To turn one off for a single site, tap the page menu at the left of the address bar in Safari, then Manage Extensions.</p>
-<p>Open Links, also under Settings, Apps, Safari, decides what happens to a link you open in a new tab. Apple describes In Background as the way to stay on the current page when you do that. It is a choice about your own links and blocks nothing. Sources: {ext(SAFARI_GUIDE, "Block pop-ups")}, {ext(IPHONE_EXTENSIONS, "Get extensions")} and {ext(IPHONE_TABS, "Open and close tabs")}, Apple's iPhone User Guide.</p></section>
+<p>Open Links, also in Safari’s settings, decides what happens to a link you open in a new tab. Apple describes In Background as the way to stay on the current page when you do that. It is a choice about your own links and blocks nothing. Sources: {ext(SAFARI_GUIDE, "Block pop-ups")}, {ext(IPHONE_EXTENSIONS, "Get extensions")} and {ext(IPHONE_TABS, "Open and close tabs")}, Apple's iPhone User Guide.</p></section>
 <section><h2>On a Mac</h2>
 <p>In Safari, choose Safari, then Settings, then Websites, and click Pop-up Windows at the bottom of the list on the left. Set "When visiting other websites" to Block, or to Block and Notify if you would like to see what was stopped and open it yourself. A site listed under Configured Websites keeps its own setting.</p>
 <p>The Tabs pane has two settings that change where a new tab shows up without stopping it. "Open pages in tabs instead of windows" chooses between a tab and a window. "When a new tab or window opens, make it active" brings the new one to the front; with it off, the new tab stays behind the page you are reading.</p>
@@ -255,7 +258,7 @@ def blockers_compared(price, badge):
 <p>A free extension that stops a site opening new tabs once you switch it on there, and does nothing elsewhere ({ext(TAB_BLOCKER, "App Store")}).</p>
 <p>Good for: a site where you never want a new tab. It stops every new tab on that site, the links you meant to open in one included.</p></section>
 <section id="safari"><h2>Safari's own settings</h2>
-<p>Block Pop-ups on iPhone and iPad (Settings, Apps, Safari) and Pop-up Windows on a Mac (Safari, Settings, Websites) stop windows a page opens without your tap, and Fraudulent Website Warning flags known fraudulent sites. Turn them on; they cost nothing. A window opened on your tap counts as one you asked for, which is how most ad pages get past them: <a href="/safari-popups-still-open/">why Safari still opens ads with Block Pop-ups on</a>.</p></section>
+<p>Block Pop-ups on iPhone and iPad ({MOBILE_SAFARI_SETTINGS}) and Pop-up Windows on a Mac (Safari, Settings, Websites) stop windows a page opens without your tap, and Fraudulent Website Warning flags known fraudulent sites. Turn them on; they cost nothing. A window opened on your tap counts as one you asked for, which is how most ad pages get past them: <a href="/safari-popups-still-open/">why Safari still opens ads with Block Pop-ups on</a>.</p></section>
 <section><h2>A name you may see that is not a blocker</h2>
 <p>RedirectWeb comes up in searches for a Safari redirect blocker. Its listing describes a URL router that sends links where your rules say, for example Google Maps links to Apple Maps ({ext(REDIRECTWEB, "App Store")}).</p></section>
 <section><h2>Stop the ad pages that ride your taps</h2>
