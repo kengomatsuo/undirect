@@ -297,8 +297,6 @@ def calm_body(e, t, code, links):
     if not a and e.get("next_alert"):
         head.append(f'<p>{render(t["calm_addr_next_alert"], code, {"alert": e["next_alert"]["href"]}, next_words=e["next_alert"]["words"])}</p>')
     now = ["calm_now_close", "calm_now_stuck"] + (["calm_alert_now_dont"] if a else ["calm_addr_now_back", "calm_addr_now_next"])
-    addr_q = "" if a else (f'<section><h2>{r("calm_addr_virus_h")}</h2>{P("calm_addr_virus")}</section>'
-                          f'<section><h2>{r("calm_addr_again_h")}</h2>{P("calm_addr_again")}</section>')
     tricks = [x for x in TRICKS_ORDER if x in e["tricks"]]
     why = P(pre + "why") + "".join(P(f"trick_{x}_why") for x in tricks)
     stop = "".join(P(f"trick_{x}_safari") + P(f"trick_{x}_undirect") for x in tricks)
@@ -309,7 +307,6 @@ def calm_body(e, t, code, links):
 <div class="prose">
 <section><h2>{r("calm_now_h")}</h2><ol>{"".join(f"<li>{r(k)}</li>" for k in now)}</ol></section>
 <p><a href="{links["recovery"]}">{r("calm_did_h")}</a></p>
-{addr_q}
 <section><h2>{r("calm_why_h")}</h2>{why}</section>
 <section><h2>{r("calm_facts_h")}</h2>{facts_html(e, t, code)}<p class="note">{r("calm_facts_note")}</p></section>
 <section><h2><a href="{links["prevention"]}">{r("calm_stop_h")}</a></h2>{stop}</section>
@@ -319,15 +316,9 @@ def calm_body(e, t, code, links):
 
 
 def calm_ld(e, t, url, lang, person):
-    strip = lambda key: re.sub(r"<[^>]+>", "", t[key])
     return {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": calm_title(e, t, lang), "description": calm_description(e, t), "url": url,
          "inLanguage": lang, "author": person, "datePublished": e["first"], "dateModified": e["last"]},
-        {"@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": strip("calm_now_h"), "acceptedAnswer": {"@type": "Answer", "text": strip("calm_now_close")}},
-        ] + ([] if e["type"] == "alert" else [
-            {"@type": "Question", "name": strip("calm_addr_virus_h").replace("{host}", e["host"]),
-             "acceptedAnswer": {"@type": "Answer", "text": strip("calm_addr_virus")}}])},
     ]}
 
 
