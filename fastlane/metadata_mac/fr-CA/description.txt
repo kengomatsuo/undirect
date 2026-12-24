@@ -12,4 +12,4 @@ CONFIDENTIEL PAR CONCEPTION
 Aucun compte, aucune analyse, aucun serveur. La liste des destinations reste dans votre navigateur, et l'app la lit grâce à un conteneur sur le même appareil. Rien ne sort de l'appareil, sauf si vous touchez Signaler : un signalement prérempli s'ouvre, et c'est vous qui l'envoyez.
 
 CONFIGURATION REQUISE
-Undirect est une extension Safari. Activez-la dans Safari, puis appuyez sur son bouton de la barre d'outils sur chaque site à protéger.
+Sur un site, appuyez sur le bouton Undirect de Safari pour le protéger. iPhone / iPad: Dans Safari, ouvrez le menu de la page, choisissez Gérer les extensions et activez Undirect.

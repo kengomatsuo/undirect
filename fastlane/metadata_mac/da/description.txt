@@ -12,4 +12,4 @@ PRIVAT FRA GRUNDEN
 Ingen konto, ingen analyse, ingen server. Listen over mål ligger i din browser, og appen læser den gennem en container på den samme enhed. Intet forlader enheden, medmindre du trykker på Rapportér: så åbnes en udfyldt rapport, som du selv sender.
 
 KRAV
-Undirect er en Safari-udvidelse. Slå den til i Safari, og tryk på dens knap i værktøjslinjen på hvert websted, du vil beskytte.
+Tryk på Undirect-knappen i Safari på et websted for at slå beskyttelsen til der. iPhone / iPad: Åbn sidemenuen i Safari, vælg Administrer udvidelser, og slå Undirect til.

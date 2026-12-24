@@ -12,4 +12,4 @@ RIÊNG TƯ TỪ GỐC
 Không tài khoản, không phân tích, không máy chủ. Danh sách đích đến nằm trong trình duyệt của bạn, và ứng dụng đọc nó qua một vùng chứa trên cùng thiết bị. Không có gì rời khỏi thiết bị trừ khi bạn nhấn Báo cáo, thao tác này mở một báo cáo điền sẵn để bạn tự gửi.
 
 YÊU CẦU
-Undirect là tiện ích mở rộng của Safari. Hãy bật nó trong Safari rồi nhấn nút của nó trên thanh công cụ ở mỗi trang bạn muốn bảo vệ.
+Nhấn nút Undirect trong Safari để bảo vệ trang đang mở. iPhone / iPad: Trong Safari, mở menu trang, chọn Quản lý tiện ích mở rộng và bật Undirect.

@@ -1,1 +1,1 @@
-Zapněte ho pro každý web tlačítkem na liště. Zastaví neviditelné vrstvy, okna pod stránkou a odkazy přepsané při klepnutí.
+Zastaví neviditelné vrstvy, okna pod stránkou a odkazy přepsané při klepnutí.

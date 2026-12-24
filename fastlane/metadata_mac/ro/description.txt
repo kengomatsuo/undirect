@@ -12,4 +12,4 @@ CONFIDENȚIAL DE LA BAZĂ
 Fără cont, fără analiză, fără server. Lista destinațiilor stă în browserul tău, iar aplicația o citește printr-un container de pe același dispozitiv. Nimic nu părăsește dispozitivul decât dacă apeși Raportează: se deschide un raport completat în prealabil, pe care îl trimiți tu.
 
 CERINȚE
-Undirect este o extensie Safari. Activeaz-o în Safari și apasă butonul ei din bara de instrumente pe fiecare site pe care vrei să-l protejezi.
+Pe un site, apasă butonul Undirect din Safari ca să-l protejezi. iPhone / iPad: În Safari, deschide meniul paginii, alege Gestionează extensiile și activează Undirect.

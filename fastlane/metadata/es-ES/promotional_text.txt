@@ -1,1 +1,1 @@
-Actívalo sitio por sitio desde el botón de la barra. Frena capas invisibles, pop-unders y enlaces reescritos en pleno clic.
+Frena capas invisibles, pop-unders y enlaces reescritos en pleno clic.

@@ -12,4 +12,4 @@ ADATVÉDELEM ALAPOKTÓL FOGVA
 Nincs fiók, nincs elemzés, nincs szerver. A célok listája a böngészőjében van, az app pedig ugyanazon az eszközön lévő tárolón át olvassa. Semmi nem hagyja el az eszközt, hacsak nem érinti meg a Jelentés gombot: ekkor előre kitöltött bejelentés nyílik, amelyet Ön küld el.
 
 KÖVETELMÉNYEK
-Az Undirect Safari-bővítmény. Kapcsolja be a Safariban, majd minden védeni kívánt oldalon nyomja meg az eszköztáron lévő gombját.
+Nyomja meg a Safariban az Undirect gombját az adott oldalon, és bekapcsol a védelem. iPhone / iPad: A Safariban nyisd meg az oldal menüjét, válaszd a Bővítmények kezelése lehetőséget, és kapcsold be az Undirectet.

@@ -12,4 +12,4 @@ PRYWATNOŚĆ W ZAŁOŻENIACH
 Bez konta, bez analityki, bez serwera. Lista celów leży w twojej przeglądarce, a aplikacja czyta ją przez kontener na tym samym urządzeniu. Nic nie opuszcza urządzenia, chyba że naciśniesz Zgłoś problem: otworzy się wypełniony formularz zgłoszenia, a wysłanie zależy od ciebie.
 
 WYMAGANIA
-Undirect to rozszerzenie Safari. Włącz je w Safari, a potem na każdej stronie, którą chcesz chronić, naciśnij jego przycisk na pasku narzędzi.
+Naciśnij przycisk Undirect w Safari, by chronić daną witrynę. iPhone / iPad: W Safari otwórz menu strony, wybierz Zarządzaj rozszerzeniami i włącz Undirect.

@@ -1,1 +1,1 @@
-Siteye göre araç çubuğundan açın. Undirect görünmez katmanları, pop-under'ları ve tıklarken değiştirilen bağlantıları durdurur.
+Undirect görünmez katmanları, pop-under'ları ve tıklarken değiştirilen bağlantıları durdurur.

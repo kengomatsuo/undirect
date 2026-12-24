@@ -12,4 +12,4 @@ PRIVASI DARI AWAL
 Tiada akaun, tiada analitik, tiada pelayan. Senarai destinasi berada dalam pelayar anda, dan aplikasi membacanya melalui folder kongsi pada peranti yang sama. Tiada apa meninggalkan peranti kecuali anda menekan Laporkan, yang membuka laporan terisi awal untuk anda hantar sendiri.
 
 KEPERLUAN
-Undirect ialah sambungan Safari. Hidupkannya dalam Safari dan tekan butangnya pada bar alat di setiap tapak yang anda mahu lindungi.
+Pada sesuatu tapak, tekan butang Undirect dalam Safari untuk melindunginya. iPhone / iPad: Dalam Safari, buka menu halaman, pilih Urus Sambungan dan hidupkan Undirect.

@@ -12,4 +12,4 @@ PRIVÉ VAN BINNENUIT
 Geen account, geen analyse, geen server. De lijst met bestemmingen staat in je browser en de app leest hem via een container op hetzelfde apparaat. Er verlaat niets het apparaat, tenzij je op Melden tikt: dan opent een ingevulde melding die je zelf verstuurt.
 
 VEREISTEN
-Undirect is een Safari-extensie. Zet hem aan in Safari en tik op elke site die je wilt beschermen op de knop in de werkbalk.
+Druk op de Undirect-knop in Safari om die site te beveiligen. iPhone / iPad: Open in Safari het paginamenu, kies 'Beheer extensies' en zet Undirect aan.

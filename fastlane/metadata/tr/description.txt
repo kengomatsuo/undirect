@@ -12,4 +12,4 @@ TASARIMIYLA GİZLİ
 Hesap yok, analiz yok, sunucu yok. Hedef listesi tarayıcınızda durur ve uygulama onu aynı cihazdaki bir kapsayıcı üzerinden okur. Bildir'e basmadıkça hiçbir şey cihazdan çıkmaz; basarsanız önceden doldurulmuş bir bildirim açılır ve onu siz gönderirsiniz.
 
 GEREKSİNİMLER
-Undirect bir Safari uzantısıdır. Safari'de açın ve korumak istediğiniz her sitede araç çubuğundaki düğmesine basın.
+Safari'deki Undirect düğmesine basmak o siteyi korumaya alır. iPhone / iPad: Safari'de sayfa menüsünü açın, Uzantıları Yönet'i seçin ve Undirect'i açın.

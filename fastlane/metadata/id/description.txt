@@ -12,4 +12,4 @@ PRIVAT SEJAK AWAL
 Tanpa akun, tanpa analitik, tanpa server. Daftar tujuan tersimpan di peramban Anda, dan app membacanya lewat wadah di perangkat yang sama. Tidak ada yang keluar dari perangkat kecuali Anda menekan Laporkan, yang membuka laporan terisi awal untuk Anda kirim sendiri.
 
 PERSYARATAN
-Undirect adalah ekstensi Safari. Aktifkan di Safari, lalu tekan tombolnya di bilah alat pada setiap situs yang ingin dilindungi.
+Tekan tombol Undirect di Safari untuk mengaktifkan pelindung di situs itu. iPhone / iPad: Di Safari, buka menu halaman, pilih Kelola Ekstensi, lalu nyalakan Undirect.

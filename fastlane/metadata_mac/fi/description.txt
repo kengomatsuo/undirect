@@ -12,4 +12,4 @@ YKSITYISYYS LÄHTÖKOHTANA
 Ei tiliä, ei analytiikkaa, ei palvelinta. Kohteiden lista pysyy selaimessasi, ja appi lukee sen samalla laitteella olevan säilön kautta. Mikään ei poistu laitteelta, ellet paina Ilmoita: silloin aukeaa esitäytetty ilmoitus, jonka lähetät itse.
 
 VAATIMUKSET
-Undirect on Safari-laajennus. Kytke se päälle Safarissa ja paina sen painiketta työkalupalkissa jokaisella sivustolla, jota haluat suojata.
+Paina sivustolla Safarin Undirect-painiketta, niin suojaus kytkeytyy päälle. iPhone / iPad: Avaa Safarissa sivuvalikko, valitse Hallitse laajennuksia ja laita Undirect päälle.

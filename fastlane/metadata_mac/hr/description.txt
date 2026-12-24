@@ -12,4 +12,4 @@ PRIVATNOST U TEMELJU
 Bez računa, bez analitike, bez poslužitelja. Popis odredišta ostaje u vašem pregledniku, a aplikacija ga čita preko spremnika na istom uređaju. Ništa ne napušta uređaj osim ako ne dodirnete Prijavi problem: otvara se unaprijed ispunjen obrazac koji šaljete sami.
 
 ZAHTJEVI
-Undirect je proširenje za Safari. Uključite ga u Safariju, a zatim na svakom mjestu koje želite zaštititi pritisnite njegov gumb na alatnoj traci.
+Na web-mjestu pritisnite gumb Undirect u Safariju da zaštitite to mjesto. iPhone / iPad: U Safariju otvorite izbornik stranice, odaberite Upravljanje proširenjima i uključite Undirect.

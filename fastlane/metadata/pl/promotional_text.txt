@@ -1,1 +1,1 @@
-Przycisk na pasku włącza go dla strony. Zatrzymuje ukryte nakładki, pop-undery i linki podmieniane podczas klikania.
+Zatrzymuje ukryte nakładki, pop-undery i linki podmieniane podczas klikania.

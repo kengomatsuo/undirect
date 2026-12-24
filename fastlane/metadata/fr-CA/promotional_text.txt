@@ -1,1 +1,1 @@
-Activez-le site par site depuis la barre. Il bloque couches invisibles, pop-unders et liens réécrits en plein clic.
+Undirect bloque couches invisibles, pop-unders et liens réécrits en plein clic.

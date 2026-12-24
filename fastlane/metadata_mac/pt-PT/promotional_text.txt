@@ -1,1 +1,1 @@
-Ative por site no botão da barra. O Undirect trava camadas invisíveis, pop-unders e ligações reescritas a meio do clique.
+O Undirect trava camadas invisíveis, pop-unders e ligações reescritas a meio do clique.

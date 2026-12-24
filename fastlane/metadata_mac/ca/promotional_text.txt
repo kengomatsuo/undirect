@@ -1,1 +1,1 @@
-Activa'l lloc per lloc amb el botó de la barra. Atura capes invisibles, pop-unders i enllaços reescrits en ple clic.
+Atura capes invisibles, pop-unders i enllaços reescrits en ple clic.

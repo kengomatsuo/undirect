@@ -12,4 +12,4 @@ PRIVAT DE SÈRIE
 Sense compte, sense analítiques, sense servidor. La llista de destins viu al teu navegador i l'app la llegeix a través d'un contenidor del mateix dispositiu. Res no surt del dispositiu tret que premis Informa, que obre una incidència emplenada perquè l'enviïs tu.
 
 REQUISITS
-L'Undirect és una extensió del Safari. Activa-la al Safari i prem-ne el botó de la barra d'eines a cada lloc que vulguis protegir.
+En un lloc, prem el botó de l'Undirect al Safari per protegir-lo. iPhone / iPad: Al Safari, obre el menú de la pàgina, tria Gestiona les extensions i activa Undirect.

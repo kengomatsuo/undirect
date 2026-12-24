@@ -12,4 +12,4 @@ SÚKROMIE AKO ZÁKLAD
 Žiadny účet, žiadna analytika, žiadny server. Zoznam cieľov zostáva vo vašom prehliadači a aplikácia ho číta cez kontajner na rovnakom zariadení. Nič neopustí zariadenie, ak neťuknete na Nahlásiť problém: otvorí sa predvyplnené hlásenie, ktoré odošlete sami.
 
 POŽIADAVKY
-Undirect je rozšírenie Safari. Zapnite ho v Safari a na každom webe, ktorý chcete chrániť, stlačte jeho tlačidlo na paneli nástrojov.
+Na webe stlačte v Safari tlačidlo Undirect a ochrana sa zapne. iPhone / iPad: V Safari otvorte ponuku stránky, vyberte Spravovať rozšírenia a zapnite Undirect.

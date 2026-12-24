@@ -1,1 +1,1 @@
-Bật cho từng trang bằng nút trên thanh công cụ. Undirect chặn lớp vô hình, cửa sổ pop-under và liên kết bị đổi giữa chừng.
+Undirect chặn lớp vô hình, cửa sổ pop-under và liên kết bị đổi giữa chừng.

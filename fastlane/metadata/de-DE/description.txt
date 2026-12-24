@@ -12,4 +12,4 @@ PRIVAT VON GRUND AUF
 Kein Konto, keine Analyse, kein Server. Die Liste der Ziele liegt in Ihrem Browser, und die App liest sie über einen Container auf demselben Gerät. Nichts verlässt das Gerät, außer Sie tippen auf „Melden“. Dann öffnet sich ein vorbereitetes Issue, das Sie selbst absenden.
 
 VORAUSSETZUNG
-Undirect ist eine Safari-Erweiterung. Schalten Sie sie in Safari ein und tippen Sie auf jeder Website, die geschützt werden soll, auf die Symbolleisten-Taste.
+Ein Tipp auf das Undirect-Symbol schaltet den Schutz für diese Website ein. iPhone / iPad: Öffne in Safari das Seitenmenü, wähle „Erweiterungen verwalten“ und schalte Undirect ein.

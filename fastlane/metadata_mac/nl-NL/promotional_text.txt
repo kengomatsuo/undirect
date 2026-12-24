@@ -1,1 +1,1 @@
-Zet per site aan met de werkbalkknop. Stopt onzichtbare kliklagen, pop-unders en links die tijdens het klikken veranderen.
+Stopt onzichtbare kliklagen, pop-unders en links die tijdens het klikken veranderen.

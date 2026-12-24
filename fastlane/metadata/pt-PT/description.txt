@@ -12,4 +12,4 @@ PRIVADO POR CONCEÇÃO
 Sem conta, sem análises, sem servidor. A lista de destinos fica no seu navegador, e a app lê-a através de um contentor no mesmo dispositivo. Nada sai do dispositivo, a não ser que toque em Comunicar, que abre um relatório preenchido para enviar por si.
 
 REQUISITOS
-O Undirect é uma extensão do Safari. Ative-a no Safari e toque no respetivo botão da barra de ferramentas em cada site que queira proteger.
+Num site, prima o botão do Undirect no Safari para o proteger. iPhone / iPad: No Safari, abra o menu da página, escolha Gerir extensões e ative o Undirect.

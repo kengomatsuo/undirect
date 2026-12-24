@@ -1,1 +1,1 @@
-Hidupkan per laman dengan butang bar alat. Menghentikan lapisan klik tak kelihatan, pop-under dan pautan diubah semasa klik.
+Menghentikan lapisan klik tak kelihatan, pop-under dan pautan diubah semasa klik.

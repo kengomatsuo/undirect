@@ -12,4 +12,4 @@ ZASEBNOST V TEMELJU
 Brez računa, brez analitike, brez strežnika. Seznam ciljev ostane v vašem brskalniku, aplikacija pa ga bere prek vsebnika na isti napravi. Nič ne zapusti naprave, razen če tapnete Sporoči težavo: odpre se vnaprej izpolnjeno poročilo, ki ga pošljete sami.
 
 ZAHTEVE
-Undirect je razširitev za Safari. Vklopite jo v Safariju, nato pa na vsakem mestu, ki ga želite zaščititi, pritisnite njen gumb v orodni vrstici.
+Na spletnem mestu pritisnite gumb Undirect v Safariju, da zaščitite to mesto. iPhone / iPad: V Safariju odprite meni strani, izberite Upravljanje razširitev in vklopite Undirect.

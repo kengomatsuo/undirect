@@ -1,1 +1,1 @@
-Slå det til pr. websted med værktøjslinjens knap. Stopper usynlige lag, pop-unders og links, der skiftes midt i klikket.
+Stopper usynlige lag, pop-unders og links, der skiftes midt i klikket.

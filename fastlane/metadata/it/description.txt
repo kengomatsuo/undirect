@@ -12,4 +12,4 @@ PRIVATA PER COSTRUZIONE
 Nessun account, nessuna analisi, nessun server. L'elenco delle destinazioni resta nel tuo browser e l'app lo legge tramite un contenitore sullo stesso dispositivo. Niente esce dal dispositivo, a meno che tu non tocchi Segnala: si apre una segnalazione precompilata, e sei tu a inviarla.
 
 REQUISITI
-Undirect è un'estensione di Safari. Attivala in Safari, poi tocca il suo pulsante nella barra degli strumenti su ogni sito da proteggere.
+Premi il pulsante Undirect in Safari su quel sito. iPhone / iPad: In Safari, apri il menu della pagina, scegli Gestisci estensioni e attiva Undirect.

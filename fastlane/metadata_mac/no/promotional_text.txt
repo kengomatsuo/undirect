@@ -1,1 +1,1 @@
-Slå på per nettsted med verktøylinjeknappen. Stopper usynlige klikklag, pop-unders og lenker som skrives om midt i klikket.
+Stopper usynlige klikklag, pop-unders og lenker som skrives om midt i klikket.
