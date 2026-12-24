@@ -57,7 +57,7 @@
  "pain3_q": "Redirects your ad blocker misses",
  "pain3_a": "Ad blockers work from lists of ad addresses, and a redirect hides behind a link that looks normal. Keep your blocker: Undirect runs beside it and stops the redirect itself.",
  "pain4_q": "Fake “iPhone at risk” pages",
- "pain4_a": "That page comes from the website, and your iPhone is fine. Undirect stops it when your tap set it off, and with Safari {safari_navigation_version} or later it also stops a page that sends you there on its own, as it loads or while you scroll.",
+ "pain4_a": "That warning may be an attempt to scam you. Undirect stops it when your tap set it off, and with Safari {safari_navigation_version} or later it also stops a page that sends you there on its own, as it loads or while you scroll.",
  "pain5_q": "Back taking you to the ad again",
  "pain5_a": "When Undirect stops a tab, you stay on the page you were reading. With Safari {safari_navigation_version} or later, a page that answers Back with another site stays put, and the copies a page stacks up to trap Back are cut to one.",
  "q6": "Why am I still getting pop-ups on Safari?",

@@ -57,7 +57,7 @@
  "pain3_q": "Redireccions que el bloquejador d’anuncis no veu",
  "pain3_a": "Els bloquejadors d’anuncis treballen amb llistes d’adreces publicitàries, i una redirecció s’amaga darrere d’un enllaç que sembla normal. Conserva el teu bloquejador: l’Undirect funciona al seu costat i atura la redirecció pel seu compte.",
  "pain4_q": "Pàgines falses de «el teu iPhone està en perill»",
- "pain4_a": "Aquesta pàgina ve del web, i el teu iPhone està bé. L’Undirect l’atura quan l’ha provocat el teu toc, i amb Safari {safari_navigation_version} o posterior també atura una pàgina que t’hi envia tota sola, mentre es carrega o mentre et desplaces.",
+ "pain4_a": "Aquell avís pot ser un intent d’estafa. L’Undirect l’atura quan l’ha provocat el teu toc, i amb Safari {safari_navigation_version} o posterior també atura una pàgina que t’hi envia tota sola, mentre es carrega o mentre et desplaces.",
  "pain5_q": "Tirar enrere i tornar a l’anunci",
  "pain5_a": "Quan l’Undirect atura una pestanya, et quedes a la pàgina que llegies. Amb Safari {safari_navigation_version} o posterior, una pàgina que respon al botó Enrere amb un altre web es queda on és, i les còpies que una pàgina apila per atrapar el botó Enrere es redueixen a una.",
  "q6": "Per què em continuen sortint finestres emergents al Safari?",

@@ -57,7 +57,7 @@
  "pain3_q": "Preusmeritve, ki jih blokator oglasov spregleda",
  "pain3_a": "Blokatorji oglasov delajo s seznami oglasnih naslovov, preusmeritev pa se skriva za povezavo, ki je videti običajna. Blokator obdržite: Undirect teče poleg njega in sam ustavi preusmeritev.",
  "pain4_q": "Lažne strani „Vaš iPhone je ogrožen“",
- "pain4_a": "To stran prikaže spletno mesto, vaš iPhone pa je v redu. Undirect jo ustavi, če jo je sprožil vaš dotik, v Safariju {safari_navigation_version} ali novejšem pa ustavi tudi stran, ki vas tja pošlje sama od sebe, med nalaganjem ali med drsenjem.",
+ "pain4_a": "To opozorilo je lahko poskus prevare. Undirect jo ustavi, če jo je sprožil vaš dotik, v Safariju {safari_navigation_version} ali novejšem pa ustavi tudi stran, ki vas tja pošlje sama od sebe, med nalaganjem ali med drsenjem.",
  "pain5_q": "Nazaj, ki vas spet pelje na oglas",
  "pain5_a": "Ko Undirect ustavi zavihek, ostanete na strani, ki ste jo brali. V Safariju {safari_navigation_version} ali novejšem stran, ki na Nazaj odgovori z drugim spletnim mestom, ostane, kjer je, kopije, ki jih stran nakopiči, da bi ujela gumb Nazaj, pa se skrčijo na eno.",
  "q6": "Zakaj se mi v Safariju še vedno pojavljajo pojavna okna?",

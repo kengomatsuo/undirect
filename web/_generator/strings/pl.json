@@ -57,7 +57,7 @@
  "pain3_q": "Przekierowania, które przepuszcza adblock",
  "pain3_a": "Adblocki działają na listach adresów reklam, a przekierowanie chowa się za linkiem, który wygląda normalnie. Zostaw swojego adblocka: Undirect działa obok niego i sam zatrzymuje przekierowanie.",
  "pain4_q": "Fałszywe strony „Twój iPhone jest zagrożony”",
- "pain4_a": "Ta strona pochodzi z witryny, a twój iPhone jest w porządku. Undirect ją zatrzymuje, gdy uruchomiło ją twoje naciśnięcie, a w Safari {safari_navigation_version} lub nowszym zatrzymuje też stronę, która sama cię tam wysyła, podczas wczytywania albo przewijania.",
+ "pain4_a": "To ostrzeżenie może być próbą oszustwa. Undirect ją zatrzymuje, gdy uruchomiło ją twoje naciśnięcie, a w Safari {safari_navigation_version} lub nowszym zatrzymuje też stronę, która sama cię tam wysyła, podczas wczytywania albo przewijania.",
  "pain5_q": "Cofanie, które znów prowadzi do reklamy",
  "pain5_a": "Gdy Undirect zatrzyma kartę, zostajesz na czytanej stronie. W Safari {safari_navigation_version} lub nowszym strona, która na Wstecz odpowiada inną witryną, zostaje na miejscu, a kopie, które strona piętrzy, żeby uwięzić Wstecz, są ścinane do jednej.",
  "q6": "Dlaczego w Safari nadal wyskakują mi okienka?",

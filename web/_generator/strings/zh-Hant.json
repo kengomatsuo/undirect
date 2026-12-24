@@ -57,7 +57,7 @@
  "pain3_q": "廣告阻擋程式漏掉的轉址",
  "pain3_a": "廣告阻擋器靠廣告位址清單運作，而跳轉藏在看起來很正常的連結後面。你的阻擋器照用就好：Undirect 和它一起執行，直接擋下跳轉本身。",
  "pain4_q": "假的「你的 iPhone 有風險」頁面",
- "pain4_a": "那個頁面來自網站，你的 iPhone 沒事。如果是你的輕點觸發了它，Undirect 會擋下；在 Safari {safari_navigation_version} 或更新版本中，頁面在載入時或你捲動時自己把你帶過去，也會被擋下。",
+ "pain4_a": "這則警告可能是騙局。如果是你的輕點觸發了它，Undirect 會擋下；在 Safari {safari_navigation_version} 或更新版本中，頁面在載入時或你捲動時自己把你帶過去，也會被擋下。",
  "pain5_q": "按上一頁又回到廣告",
  "pain5_a": "Undirect 擋下分頁時，你會留在正在看的頁面上。在 Safari {safari_navigation_version} 或更新版本中，用別的網站回應「上一頁」的網頁會原地不動，網頁為困住「上一頁」而堆起的多份副本也會合併成一份。",
  "q6": "為什麼 Safari 還是有彈出式廣告？",

@@ -57,7 +57,7 @@
  "pain3_q": "Des redirections que votre bloqueur de pub laisse passer",
  "pain3_a": "Les bloqueurs de pub fonctionnent avec des listes d’adresses publicitaires, et une redirection se cache derrière un lien qui a l’air normal. Gardez votre bloqueur : Undirect fonctionne à côté et arrête lui-même la redirection.",
  "pain4_q": "De fausses pages « Votre iPhone est en danger »",
- "pain4_a": "Cette page vient du site web, et votre iPhone n’a rien. Undirect l’arrête quand c’est votre appui qui l’a déclenchée, et avec Safari {safari_navigation_version} ou version ultérieure il arrête aussi une page qui vous y envoie d’elle-même, pendant son chargement ou pendant le défilement.",
+ "pain4_a": "Cette alerte peut être une tentative d’arnaque. Undirect l’arrête quand c’est votre appui qui l’a déclenchée, et avec Safari {safari_navigation_version} ou version ultérieure il arrête aussi une page qui vous y envoie d’elle-même, pendant son chargement ou pendant le défilement.",
  "pain5_q": "Le retour en arrière qui rouvre la pub",
  "pain5_a": "Quand Undirect arrête un onglet, vous restez sur la page que vous lisiez. Avec Safari {safari_navigation_version} ou version ultérieure, une page qui répond au bouton Retour par un autre site reste où elle est, et les copies qu’une page empile pour piéger le bouton Retour sont ramenées à une seule.",
  "q6": "Pourquoi j’ai encore des pop-up sur Safari ?",

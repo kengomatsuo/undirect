@@ -57,7 +57,7 @@
  "pain3_q": "Uudelleenohjaukset, jotka mainosesto päästää läpi",
  "pain3_a": "Mainosestot toimivat mainososoitteiden listoilla, ja uudelleenohjaus piiloutuu tavalliselta näyttävän linkin taakse. Pidä estosi: Undirect toimii sen rinnalla ja pysäyttää uudelleenohjauksen itse.",
  "pain4_q": "Feikkisivut, joissa lukee ”iPhonesi on vaarassa”",
- "pain4_a": "Sivu tulee verkkosivustolta, ja iPhonesi on kunnossa. Undirect pysäyttää sen, kun napautuksesi laukaisi sen, ja Safari {safari_navigation_version}:ssa ja uudemmissa versioissa se pysäyttää myös sivun, joka lähettää sinut sinne itsestään, latautuessaan tai kun vierität.",
+ "pain4_a": "Varoitus voi olla huijausyritys. Undirect pysäyttää sen, kun napautuksesi laukaisi sen, ja Safari {safari_navigation_version}:ssa ja uudemmissa versioissa se pysäyttää myös sivun, joka lähettää sinut sinne itsestään, latautuessaan tai kun vierität.",
  "pain5_q": "Takaisin vie taas mainokseen",
  "pain5_a": "Kun Undirect pysäyttää välilehden, pysyt sivulla, jota luit. Safari {safari_navigation_version}:ssa ja uudemmissa versioissa sivu, joka vastaa Takaisin-painikkeeseen toisella sivustolla, pysyy paikallaan, ja kopiot, joita sivu pinoaa ansoittaakseen Takaisin-painikkeen, karsitaan yhteen.",
  "q6": "Miksi Safarissa tulee yhä ponnahdusikkunoita?",

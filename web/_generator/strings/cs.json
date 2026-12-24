@@ -57,7 +57,7 @@
  "pain3_q": "Přesměrování, která blokátor reklam propustí",
  "pain3_a": "Blokátory reklam pracují se seznamy reklamních adres a přesměrování se schovává za odkazem, který vypadá normálně. Blokátor si nechte: Undirect běží vedle něj a přesměrování zastaví sám.",
  "pain4_q": "Falešné stránky „Váš iPhone je v ohrožení“",
- "pain4_a": "Ta stránka pochází z webu a s vaším iPhonem je všechno v pořádku. Undirect ji zastaví, když ji spustilo vaše klepnutí, a v Safari {safari_navigation_version} a novějším zastaví i stránku, která vás tam pošle sama od sebe, při načítání nebo během posouvání.",
+ "pain4_a": "Toto varování může být pokusem o podvod. Undirect ji zastaví, když ji spustilo vaše klepnutí, a v Safari {safari_navigation_version} a novějším zastaví i stránku, která vás tam pošle sama od sebe, při načítání nebo během posouvání.",
  "pain5_q": "Zpět, které vás vrátí na reklamu",
  "pain5_a": "Když Undirect kartu zastaví, zůstanete na stránce, kterou jste četli. V Safari {safari_navigation_version} a novějším zůstane na místě stránka, která na tlačítko Zpět odpoví jiným webem, a kopie, které stránka nahromadí, aby tlačítko Zpět uvěznila, se zkrátí na jednu.",
  "q6": "Proč se mi v Safari pořád otevírají vyskakovací okna?",

@@ -57,7 +57,7 @@
  "pain3_q": "Omdirigeringar som din adblock missar",
  "pain3_a": "Annonsblockerare jobbar med listor över reklamadresser, och en omdirigering gömmer sig bakom en länk som ser vanlig ut. Behåll din blockerare: Undirect körs bredvid den och stoppar själva omdirigeringen.",
  "pain4_q": "Fejkade ”Din iPhone är i fara”-sidor",
- "pain4_a": "Sidan kommer från webbplatsen, och din iPhone är okej. Undirect stoppar den när ditt tryck satte igång den, och i Safari {safari_navigation_version} eller senare stoppar den också en sida som skickar dig dit på egen hand, medan den laddas eller medan du scrollar.",
+ "pain4_a": "Varningen kan vara ett bedrägeriförsök. Undirect stoppar den när ditt tryck satte igång den, och i Safari {safari_navigation_version} eller senare stoppar den också en sida som skickar dig dit på egen hand, medan den laddas eller medan du scrollar.",
  "pain5_q": "Tillbaka som skickar dig till reklamen igen",
  "pain5_a": "När Undirect stoppar en flik stannar du kvar på sidan du läste. I Safari {safari_navigation_version} eller senare står en sida som svarar på bakåtknappen med en annan webbplats kvar, och kopiorna som en sida staplar för att fånga bakåtknappen kortas ner till en.",
  "q6": "Varför får jag fortfarande popups i Safari?",

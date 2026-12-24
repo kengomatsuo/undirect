@@ -57,7 +57,7 @@
  "pain3_q": "Omdirigeringer, din adblocker overser",
  "pain3_a": "Adblockere arbejder ud fra lister over reklameadresser, og en omdirigering gemmer sig bag et link, der ser normalt ud. Behold din adblocker: Undirect kører ved siden af og stopper selve omdirigeringen.",
  "pain4_q": "Falske »Din iPhone er i fare«-sider",
- "pain4_a": "Den side kommer fra webstedet, og din iPhone fejler intet. Undirect stopper den, når dit tryk satte den i gang, og med Safari {safari_navigation_version} eller nyere stopper det også en side, der sender dig derhen af sig selv, mens den indlæses, eller mens du scroller.",
+ "pain4_a": "Advarslen kan være et svindelforsøg. Undirect stopper den, når dit tryk satte den i gang, og med Safari {safari_navigation_version} eller nyere stopper det også en side, der sender dig derhen af sig selv, mens den indlæses, eller mens du scroller.",
  "pain5_q": "Tilbage, der sender dig til reklamen igen",
  "pain5_a": "Når Undirect stopper en fane, bliver du på den side, du læste. Med Safari {safari_navigation_version} eller nyere bliver en side, der svarer på Tilbage med et andet websted, hvor den er, og de kopier, en side stabler op for at fange Tilbage-knappen, skæres ned til én.",
  "q6": "Hvorfor får jeg stadig pop op-vinduer i Safari?",

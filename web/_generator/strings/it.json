@@ -57,7 +57,7 @@
  "pain3_q": "Redirect che sfuggono al tuo adblock",
  "pain3_a": "Gli ad blocker lavorano con elenchi di indirizzi pubblicitari, e un reindirizzamento si nasconde dietro un link che sembra normale. Tieni il tuo ad blocker: Undirect funziona accanto a lui e ferma direttamente il reindirizzamento.",
  "pain4_q": "Pagine finte con “iPhone a rischio”",
- "pain4_a": "Quella pagina arriva dal sito web, e il tuo iPhone sta bene. Undirect la ferma quando a farla partire è stato il tuo tocco, e con Safari {safari_navigation_version} o successivo ferma anche una pagina che ti ci manda da sola, mentre si carica o mentre scorri.",
+ "pain4_a": "Quell’avviso potrebbe essere un tentativo di truffa. Undirect la ferma quando a farla partire è stato il tuo tocco, e con Safari {safari_navigation_version} o successivo ferma anche una pagina che ti ci manda da sola, mentre si carica o mentre scorri.",
  "pain5_q": "Indietro che ti riporta alla pubblicità",
  "pain5_a": "Quando Undirect ferma una scheda, resti sulla pagina che stavi leggendo. Con Safari {safari_navigation_version} o successivo, una pagina che risponde al pulsante Indietro con un altro sito resta dov’è, e le copie che una pagina accumula per intrappolare il pulsante Indietro si riducono a una.",
  "q6": "Perché in Safari mi escono ancora i popup?",

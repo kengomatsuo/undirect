@@ -57,7 +57,7 @@
  "pain3_q": "Redirecționări pe care adblockerul le scapă",
  "pain3_a": "Ad blockerele lucrează cu liste de adrese de reclame, iar o redirecționare se ascunde în spatele unui link care pare normal. Păstrează-ți ad blockerul: Undirect rulează lângă el și oprește chiar redirecționarea.",
  "pain4_q": "Pagini false cu „iPhone-ul tău e în pericol”",
- "pain4_a": "Pagina aceea vine de la site, iar iPhone-ul tău e în regulă. Undirect o oprește când a declanșat-o atingerea ta, iar în Safari {safari_navigation_version} sau mai nou oprește și o pagină care te trimite acolo de la sine, la încărcare sau în timp ce derulezi.",
+ "pain4_a": "Avertismentul poate fi o tentativă de înșelătorie. Undirect o oprește când a declanșat-o atingerea ta, iar în Safari {safari_navigation_version} sau mai nou oprește și o pagină care te trimite acolo de la sine, la încărcare sau în timp ce derulezi.",
  "pain5_q": "Înapoi care te duce iar la reclamă",
  "pain5_a": "Când Undirect oprește o filă, rămâi pe pagina pe care o citeai. În Safari {safari_navigation_version} sau mai nou, o pagină care răspunde la Înapoi cu alt site rămâne pe loc, iar copiile pe care o pagină le adună ca să prindă butonul Înapoi în capcană sunt reduse la una.",
  "q6": "De ce încă îmi apar pop-up-uri în Safari?",

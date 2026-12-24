@@ -57,7 +57,7 @@
  "pain3_q": "Redirecionamentos que o bloqueador de anúncio deixa passar",
  "pain3_a": "Bloqueadores de anúncio trabalham com listas de endereços de anúncio, e um redirecionamento se esconde atrás de um link que parece normal. Mantenha o seu bloqueador: o Undirect roda junto com ele e barra o redirecionamento em si.",
  "pain4_q": "Páginas falsas de “seu iPhone está em risco”",
- "pain4_a": "Essa página vem do site, e o seu iPhone está bem. O Undirect barra quando foi o seu toque que a disparou, e no Safari {safari_navigation_version} ou posterior também barra uma página que leva você até lá sozinha, enquanto carrega ou enquanto você rola.",
+ "pain4_a": "Esse aviso pode ser uma tentativa de golpe. O Undirect barra quando foi o seu toque que a disparou, e no Safari {safari_navigation_version} ou posterior também barra uma página que leva você até lá sozinha, enquanto carrega ou enquanto você rola.",
  "pain5_q": "Voltar e cair no anúncio de novo",
  "pain5_a": "Quando o Undirect barra uma aba, você continua na página que estava lendo. No Safari {safari_navigation_version} ou posterior, uma página que responde ao Voltar com outro site fica onde está, e as cópias que uma página empilha para prender o Voltar viram uma só.",
  "q6": "Por que ainda aparecem pop-ups no Safari?",

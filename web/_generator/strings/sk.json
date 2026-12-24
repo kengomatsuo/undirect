@@ -57,7 +57,7 @@
  "pain3_q": "Presmerovania, ktoré blokovač reklám prepustí",
  "pain3_a": "Blokovače reklám pracujú so zoznamami reklamných adries a presmerovanie sa skrýva za odkazom, ktorý vyzerá normálne. Blokovač si nechajte: Undirect beží vedľa neho a zastaví samotné presmerovanie.",
  "pain4_q": "Falošné stránky „Váš iPhone je v ohrození“",
- "pain4_a": "Túto stránku zobrazuje web a váš iPhone je v poriadku. Undirect ju zastaví, ak ju spustilo vaše ťuknutie, a v Safari {safari_navigation_version} alebo novšom zastaví aj stránku, ktorá vás tam pošle sama od seba, pri načítaní alebo počas posúvania.",
+ "pain4_a": "Toto upozornenie môže byť pokusom o podvod. Undirect ju zastaví, ak ju spustilo vaše ťuknutie, a v Safari {safari_navigation_version} alebo novšom zastaví aj stránku, ktorá vás tam pošle sama od seba, pri načítaní alebo počas posúvania.",
  "pain5_q": "Späť, ktoré vás vráti na reklamu",
  "pain5_a": "Keď Undirect zastaví kartu, zostanete na stránke, ktorú ste čítali. V Safari {safari_navigation_version} alebo novšom stránka, ktorá na Späť odpovie iným webom, zostane na mieste a kópie, ktoré stránka nahromadí, aby Späť uväznila, sa zredukujú na jednu.",
  "q6": "Prečo mi v Safari stále vyskakujú pop-upy?",

@@ -57,7 +57,7 @@
  "pain3_q": "Redirecciones que se le escapan a tu bloqueador de anuncios",
  "pain3_a": "Los bloqueadores de anuncios trabajan con listas de direcciones de anuncios, y una redirección se esconde tras un enlace que parece normal. Quédate con tu bloqueador: Undirect funciona a su lado y detiene la redirección por sí mismo.",
  "pain4_q": "Páginas falsas de «tu iPhone está en peligro»",
- "pain4_a": "Esa página viene de la web, y tu iPhone está bien. Undirect la detiene cuando la ha provocado tu toque, y con Safari {safari_navigation_version} o posterior también detiene una página que te manda allí por su cuenta, mientras carga o mientras te desplazas.",
+ "pain4_a": "Ese aviso puede ser un intento de estafa. Undirect la detiene cuando la ha provocado tu toque, y con Safari {safari_navigation_version} o posterior también detiene una página que te manda allí por su cuenta, mientras carga o mientras te desplazas.",
  "pain5_q": "Volver atrás y caer otra vez en el anuncio",
  "pain5_a": "Cuando Undirect detiene una pestaña, te quedas en la página que estabas leyendo. Con Safari {safari_navigation_version} o posterior, una página que responde al botón Atrás con otro sitio se queda donde está, y las copias que una página apila para atrapar el botón Atrás se reducen a una.",
  "q6": "¿Por qué me siguen saliendo ventanas emergentes en Safari?",

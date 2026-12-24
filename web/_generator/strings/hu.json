@@ -57,7 +57,7 @@
  "pain3_q": "Átirányítások, amelyeket a reklámblokkoló nem fog meg",
  "pain3_a": "A reklámblokkolók reklámcímek listáival dolgoznak, az átirányítás pedig egy normálisnak látszó link mögé bújik. Tartsa meg a blokkolóját: az Undirect mellette fut, és magát az átirányítást állítja meg.",
  "pain4_q": "Kamu „Az iPhone-ja veszélyben van” oldalak",
- "pain4_a": "Ez az oldal a weboldaltól jön, az iPhone-jával minden rendben. Az Undirect megállítja, ha az Ön érintése indította el, és a Safari {safari_navigation_version} vagy újabb verziójában azt az oldalt is megállítja, amely magától küldi oda, betöltés vagy görgetés közben.",
+ "pain4_a": "A figyelmeztetés csalási kísérlet lehet. Az Undirect megállítja, ha az Ön érintése indította el, és a Safari {safari_navigation_version} vagy újabb verziójában azt az oldalt is megállítja, amely magától küldi oda, betöltés vagy görgetés közben.",
  "pain5_q": "A Vissza, ami újra a reklámra visz",
  "pain5_a": "Amikor az Undirect megállít egy lapot, Ön azon az oldalon marad, amelyet olvasott. A Safari {safari_navigation_version} vagy újabb verziójában az az oldal, amely a Vissza gombra egy másik webhellyel felel, a helyén marad, és azok a másolatok, amelyeket egy oldal a Vissza gomb csapdába ejtésére halmoz fel, egyre csökkennek.",
  "q6": "Miért jönnek még mindig felugró ablakok a Safariban?",

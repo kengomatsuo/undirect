@@ -57,7 +57,7 @@
  "pain3_q": "Redirect yang lolos dari adblock",
  "pain3_a": "Pemblokir iklan bekerja dari daftar alamat iklan, sedangkan pengalihan bersembunyi di balik tautan yang tampak biasa. Tetap pakai pemblokir Anda: Undirect berjalan di sampingnya dan menghentikan pengalihannya sendiri.",
  "pain4_q": "Halaman palsu “iPhone Anda dalam bahaya”",
- "pain4_a": "Halaman itu berasal dari situsnya, dan iPhone Anda baik-baik saja. Undirect menghentikannya bila ketukan Anda yang memicunya, dan di Safari {safari_navigation_version} atau yang lebih baru Undirect juga menghentikan halaman yang mengirim Anda ke sana dengan sendirinya, saat dimuat atau saat Anda menggulir.",
+ "pain4_a": "Peringatan itu mungkin merupakan upaya penipuan. Undirect menghentikannya bila ketukan Anda yang memicunya, dan di Safari {safari_navigation_version} atau yang lebih baru Undirect juga menghentikan halaman yang mengirim Anda ke sana dengan sendirinya, saat dimuat atau saat Anda menggulir.",
  "pain5_q": "Tombol back yang balik ke iklan lagi",
  "pain5_a": "Saat Undirect menghentikan sebuah tab, Anda tetap di halaman yang sedang dibaca. Di Safari {safari_navigation_version} atau yang lebih baru, halaman yang menjawab tombol Kembali dengan situs lain tetap di tempatnya, dan salinan yang ditumpuk halaman untuk menjebak tombol Kembali dipangkas menjadi satu.",
  "q6": "Kenapa masih muncul pop-up di Safari?",

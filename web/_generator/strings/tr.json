@@ -57,7 +57,7 @@
  "pain3_q": "Reklam engelleyicinin kaçırdığı yönlendirmeler",
  "pain3_a": "Reklam engelleyiciler reklam adresi listeleriyle çalışır; yönlendirme ise normal görünen bir bağlantının arkasına saklanır. Engelleyicinizi bırakmayın: Undirect onun yanında çalışır ve yönlendirmenin kendisini durdurur.",
  "pain4_q": "Sahte “iPhone’unuz risk altında” sayfaları",
- "pain4_a": "O sayfa web sitesinden geliyor; iPhone’unuzda bir sorun yok. Undirect, onu dokunuşunuz tetiklediyse durdurur; Safari {safari_navigation_version} veya sonraki sürümlerde sizi oraya yüklenirken ya da siz kaydırırken kendiliğinden gönderen bir sayfayı da durdurur.",
+ "pain4_a": "Bu uyarı bir dolandırıcılık girişimi olabilir. Undirect, onu dokunuşunuz tetiklediyse durdurur; Safari {safari_navigation_version} veya sonraki sürümlerde sizi oraya yüklenirken ya da siz kaydırırken kendiliğinden gönderen bir sayfayı da durdurur.",
  "pain5_q": "Geri’ye basınca yine gelen reklam",
  "pain5_a": "Undirect bir sekmeyi durdurduğunda okuduğunuz sayfada kalırsınız. Safari {safari_navigation_version} veya sonraki sürümlerde Geri’ye başka bir siteyle karşılık veren sayfa olduğu yerde kalır ve bir sayfanın Geri’yi tuzağa düşürmek için üst üste yığdığı kopyalar bire indirilir.",
  "q6": "Safari’de neden hâlâ açılır pencereler çıkıyor?",

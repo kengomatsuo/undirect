@@ -57,7 +57,7 @@
  "pain3_q": "广告拦截漏掉的跳转",
  "pain3_a": "广告拦截器靠广告地址列表工作，而跳转藏在一个看起来很正常的链接后面。你的拦截器照用就好：Undirect 和它一起运行，直接拦下跳转本身。",
  "pain4_q": "假的“你的 iPhone 有风险”页面",
- "pain4_a": "那个页面来自网站，你的 iPhone 没事。如果是你的点按触发了它，Undirect 会拦下；在 Safari {safari_navigation_version} 或更高版本中，页面在加载时或你滚动时自己把你带过去，也会被拦下。",
+ "pain4_a": "这条警告可能是骗局。如果是你的点按触发了它，Undirect 会拦下；在 Safari {safari_navigation_version} 或更高版本中，页面在加载时或你滚动时自己把你带过去，也会被拦下。",
  "pain5_q": "一点返回又回到广告",
  "pain5_a": "Undirect 拦下标签页时，你会留在正在看的页面上。在 Safari {safari_navigation_version} 或更高版本中，用别的网站回应“返回”的网页会原地不动，网页为困住“返回”而堆起的多份副本也会合并成一份。",
  "q6": "为什么 Safari 还是有弹窗？",

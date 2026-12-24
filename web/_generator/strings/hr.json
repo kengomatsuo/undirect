@@ -57,7 +57,7 @@
  "pain3_q": "Preusmjeravanja koja adblocker propusti",
  "pain3_a": "Blokatori reklama rade s popisima reklamnih adresa, a preusmjeravanje se skriva iza poveznice koja izgleda normalno. Zadržite svoj blokator: Undirect radi uz njega i sam zaustavlja preusmjeravanje.",
  "pain4_q": "Lažne stranice „Vaš iPhone je u opasnosti“",
- "pain4_a": "Tu stranicu otvara web-mjesto koje ste posjetili, a vaš iPhone je u redu. Undirect je zaustavlja kad ju je pokrenuo vaš dodir, a u Safariju {safari_navigation_version} ili novijem zaustavlja i stranicu koja vas onamo pošalje sama od sebe, tijekom učitavanja ili pomicanja.",
+ "pain4_a": "To upozorenje može biti pokušaj prijevare. Undirect je zaustavlja kad ju je pokrenuo vaš dodir, a u Safariju {safari_navigation_version} ili novijem zaustavlja i stranicu koja vas onamo pošalje sama od sebe, tijekom učitavanja ili pomicanja.",
  "pain5_q": "Natrag koje vas opet vodi na reklamu",
  "pain5_a": "Kad Undirect zaustavi karticu, ostajete na stranici koju ste čitali. U Safariju {safari_navigation_version} ili novijem stranica koja na tipku Natrag odgovori drugim web-mjestom ostaje gdje jest, a kopije koje stranica nagomila da zarobi tipku Natrag svode se na jednu.",
  "q6": "Zašto mi u Safariju i dalje iskaču skočni prozori?",

@@ -57,7 +57,7 @@
  "pain3_q": "Videresendinger adblockeren din ikke fanger",
  "pain3_a": "Reklameblokkere jobber ut fra lister over reklameadresser, og en videresending gjemmer seg bak en lenke som ser vanlig ut. Behold blokkeren din: Undirect kjører ved siden av og stopper selve videresendingen.",
  "pain4_q": "Falske «iPhonen din er i fare»-sider",
- "pain4_a": "Den siden kommer fra nettstedet, og iPhonen din er i orden. Undirect stopper den når trykket ditt utløste den, og med Safari {safari_navigation_version} eller nyere stopper den også en side som sender deg dit av seg selv, mens den lastes eller mens du ruller.",
+ "pain4_a": "Advarselen kan være et svindelforsøk. Undirect stopper den når trykket ditt utløste den, og med Safari {safari_navigation_version} eller nyere stopper den også en side som sender deg dit av seg selv, mens den lastes eller mens du ruller.",
  "pain5_q": "Tilbake som sender deg til reklamen igjen",
  "pain5_a": "Når Undirect stopper en fane, blir du værende på siden du leste. Med Safari {safari_navigation_version} eller nyere blir en side som svarer på Tilbake med et annet nettsted, stående der den er, og kopiene en side stabler opp for å fange Tilbake, kuttes ned til én.",
  "q6": "Hvorfor får jeg fortsatt popups i Safari?",
