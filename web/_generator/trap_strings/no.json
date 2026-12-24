@@ -35,7 +35,7 @@
  "calm_alert_lead": "Advarselen kom ikke fra iPhonen din. En iPhone får ikke virus av at du besøker en side.",
  "calm_alert_proof_many": "Testnettleseren vår fikk se nøyaktig de samme ordene på {days, plural, one {# dag} other {# dager}} mellom {first_seen} og {last_seen}. Den er et program på en server, ikke en telefon, så advarselen kan ikke handle om noe virkelig.",
  "calm_alert_proof_once": "Testnettleseren vår fikk se nøyaktig de samme ordene den {first_seen}. Den er et program på en server, ikke en telefon, så advarselen kan ikke handle om noe virkelig.",
- "calm_addr_title": "Hva er {host}? Derfor sendte en side fanen din dit",
+ "calm_addr_title": "Hva er {host}?",
  "calm_addr_description": "{host} er en nettadresse som sender fanen din videre til en annen side, som regel en annonse. Her ser du hva du gjør nå, og hvordan du stopper det.",
  "calm_addr_h1": "Hva er {host}?",
  "calm_addr_lead": "Det er en nettadresse som åpner seg et øyeblikk og så sender fanen din videre til en annen side, som regel til en annonsør. Hvis fanen din havnet der, var det en side du leste, som sendte den dit.",

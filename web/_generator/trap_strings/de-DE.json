@@ -35,7 +35,7 @@
  "calm_alert_lead": "Die Warnung kam nicht von Ihrem iPhone. Ein iPhone bekommt keinen Virus, nur weil Sie eine Seite besuchen.",
  "calm_alert_proof_many": "Unser Testbrowser bekam genau diese Worte an {days, plural, one {# Tag} other {# Tagen}} zwischen {first_seen} und {last_seen} angezeigt. Er ist ein Programm auf einem Server und kein Telefon, also kann die Warnung nichts Echtes betreffen.",
  "calm_alert_proof_once": "Unser Testbrowser bekam genau diese Worte am {first_seen} angezeigt. Er ist ein Programm auf einem Server und kein Telefon, also kann die Warnung nichts Echtes betreffen.",
- "calm_addr_title": "Was ist {host}? Warum eine Seite Ihren Tab dorthin geschickt hat",
+ "calm_addr_title": "Was ist {host}?",
  "calm_addr_description": "{host} ist eine Webadresse, die Ihren Tab an eine andere Seite weiterschickt, meist an eine Werbung. Was Sie jetzt tun und wie Sie es künftig verhindern.",
  "calm_addr_h1": "Was ist {host}?",
  "calm_addr_lead": "Das ist eine Webadresse, die sich kurz öffnet und Ihren Tab dann an eine andere Seite weiterschickt, meist an die eines Werbekunden. Wenn Ihr Tab dort gelandet ist, hat ihn eine Seite dorthin geschickt, die Sie gerade lasen.",

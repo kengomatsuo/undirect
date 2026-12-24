@@ -35,7 +35,7 @@
  "calm_alert_lead": "Nepochází z vašeho iPhonu. Návštěvou stránky iPhone virus nedostane.",
  "calm_alert_proof_many": "Náš testovací prohlížeč viděl stejná slova od {first_seen} do {last_seen}, celkem {days, plural, one {# den} few {# dny} many {# dne} other {# dní}}. Je to program na serveru, ne telefon, takže varování se nemůže týkat ničeho skutečného.",
  "calm_alert_proof_once": "Náš testovací prohlížeč viděl stejná slova {first_seen}. Je to program na serveru, ne telefon, takže varování se nemůže týkat ničeho skutečného.",
- "calm_addr_title": "Co je {host}? Proč tam stránka poslala váš panel",
+ "calm_addr_title": "Co je {host}?",
  "calm_addr_description": "{host} je webová adresa, která váš panel pošle dál na jinou stránku, obvykle reklamní. Co dělat teď a jak tomu zabránit.",
  "calm_addr_h1": "Co je {host}?",
  "calm_addr_lead": "Je to webová adresa, která se na okamžik otevře a pak pošle váš panel dál na jinou stránku, obvykle inzerenta. Pokud se tam váš panel dostal, poslala ho tam stránka, kterou jste četli.",

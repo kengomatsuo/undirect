@@ -35,7 +35,7 @@
  "calm_alert_lead": "Varningen kom inte från din iPhone. En iPhone får inte virus av att du besöker en sida.",
  "calm_alert_proof_many": "Vår testwebbläsare fick se exakt samma ord {days, plural, one {# dag} other {# dagar}} mellan {first_seen} och {last_seen}. Den är ett program på en server, inte en telefon, så varningen kan inte handla om något verkligt.",
  "calm_alert_proof_once": "Vår testwebbläsare fick se exakt samma ord den {first_seen}. Den är ett program på en server, inte en telefon, så varningen kan inte handla om något verkligt.",
- "calm_addr_title": "Vad är {host}? Därför skickade en sida din flik dit",
+ "calm_addr_title": "Vad är {host}?",
  "calm_addr_description": "{host} är en webbadress som skickar din flik vidare till en annan sida, oftast en annons. Här ser du vad du gör nu och hur du stoppar det.",
  "calm_addr_h1": "Vad är {host}?",
  "calm_addr_lead": "Det är en webbadress som öppnas en kort stund och sedan skickar din flik vidare till en annan sida, oftast en annonsörs. Om din flik hamnade där var det en sida du läste som skickade den dit.",
