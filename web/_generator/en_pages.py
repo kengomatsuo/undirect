@@ -165,7 +165,7 @@ def popups_still_open(price, badge):
 <p>Undirect watches the tap. On a site where you switch it on, it removes an invisible layer before your tap lands, puts back a link that changed while you pressed, and lets a new tab open only where your press pointed. If a redirect rides your tap, the tab is sent back and that address is blocked in Safari, so the next try never loads. The popup lists the destinations Undirect detects, blocked or not. It costs {cost(price)}, with no subscription, for iPhone, iPad and Mac.</p>
 <p>It pairs with a content blocker such as 1Blocker, AdGuard or Ghostery, which stops known ad and tracker addresses from loading. The two cover different things: 1Blocker's own listing says "not all ads can be blocked", and the ones that get through are the ones Undirect is built for.</p>
 <div class="cta-row">{badge}</div>
-<p>Compare <a href="/safari-popup-blockers/">seven pop-up and redirect blockers with prices</a>, or <a href="/demo/">try Undirect on the demo sites</a>, made-up pages that misbehave on purpose.</p></section>""",
+<p><a href="/watch/">Watch how Undirect stops an unwanted tab</a>, then <a href="/demo/">try Undirect on the demo sites</a>, made-up pages that misbehave on purpose. You can also compare <a href="/safari-popup-blockers/">seven pop-up and redirect blockers with prices</a>.</p></section>""",
     }
 
 
@@ -195,7 +195,7 @@ def stop_new_tabs(price, badge):
 <p>Undirect lets a new tab open only where your press pointed, so a tab aimed at an ad is stopped even when your own tap set it off, while the links you meant to open still work. If a sign-in you need is blocked, follow the steps to <a href="/stop-safari-redirects/#allow-sign-in">allow that sign-in destination</a>. It also removes the invisible layers that catch taps, sends back a redirect that rides one, and lists the destinations it detects. It costs {cost(price)} for iPhone, iPad and Mac.</p>
 <p>Two free extensions handle tabs more bluntly: {ext(TAB_BLOCKER, "Tab Blocker")} stops every new tab on a site you switch it on for, and {ext(TABGUARD, "TabGuard")} blocks tabs a script opens on its own, while its Smart Mode lets through a tab opened by your click.</p>
 <div class="cta-row">{badge}</div>
-<p>Seven options, with prices, are on <a href="/safari-popup-blockers/">Safari pop-up and redirect blockers compared</a>. You can try an unwanted tab and a sign-in window in the <a href="/tap-test/">Tap Test</a>.</p></section>""",
+<p>Seven options, with prices, are on <a href="/safari-popup-blockers/">Safari pop-up and redirect blockers compared</a>. <a href="/watch/">Watch Undirect keep a guarded site on the page you chose</a>, then try an unwanted tab and a sign-in window in the <a href="/tap-test/">Tap Test</a>.</p></section>""",
     }
 
 

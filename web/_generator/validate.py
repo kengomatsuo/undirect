@@ -216,6 +216,11 @@ for lang, href in pages["index.html"].alts.items():
     for target in homepage_links:
         if target not in destinations:
             err(f"{rel}: missing main-content link to {target.removeprefix(BASE)}")
+for slug in ("stop-safari-redirects", "safari-popups-still-open", "stop-safari-new-tabs"):
+    url = f"{BASE}/{slug}/"
+    rel = f"{slug}/index.html"
+    if rel not in pages or watch_url not in {urljoin(url, link) for link in pages[rel].main_links}:
+        err(f"{rel}: missing main-content link to /watch/")
 
 sm = ElementTree.parse(dist / "sitemap.xml")
 sitemap_ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
