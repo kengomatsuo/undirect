@@ -29,6 +29,7 @@ import ai_facts
 import ai_files
 import en_pages
 import indexnow
+from locale_canonical import preferred_locale
 import trap_pages
 
 HERE = Path(__file__).resolve().parent
@@ -138,7 +139,6 @@ def esc(s):
 class Locale:
     def __init__(self, entry):
         self.code = entry["code"]
-        self.canonical_code = entry.get("canonical", self.code)
         self.name = entry["name"]
         self.rtl = entry["rtl"]
         self.is_root = self.code == ROOT_CODE
@@ -158,7 +158,7 @@ class Locale:
         return self.url(page)[len(BASE):]
 
     def canonical_url(self, page=""):
-        return locales_by_code[self.canonical_code].url(page)
+        return locales_by_code[preferred_locale(self.code, page)].url(page)
 
 
 def sentence_case(line, turkish=False):

@@ -14,14 +14,13 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urldefrag, urljoin, urlparse
 from xml.etree import ElementTree
+from locale_canonical import preferred_locale
 
 BASE = "https://undirect.matsuokengo.com"
 PREVIEW_FIELDS = ("og:title", "og:type", "og:description", "og:url", "og:image", "twitter:card")
 dist = Path(sys.argv[1] if len(sys.argv) > 1 else subprocess.check_output(
     ["bash", str(Path(__file__).resolve().parents[2] / "build-dir.sh")], text=True).strip() + "/site")
 errors = []
-canonical_locales = {entry["code"]: entry["canonical"] for entry in
-                     json.loads(Path(__file__).with_name("locales.json").read_text()) if "canonical" in entry}
 
 
 def err(msg):
@@ -136,11 +135,13 @@ for rel, pg in pages.items():
                 err(f"{rel}: duplicate {label} within {pg.lang} (also on {first})")
     if pg.h1 != 1:
         err(f"{rel}: {pg.h1} h1")
-    canonical_locale = canonical_locales.get(pg.lang)
-    expected = pg.alts.get(canonical_locale) if canonical_locale else BASE + url
+    page_path = rel.removeprefix((pg.lang or "").lower() + "/").removesuffix("index.html")
+    canonical_locale = preferred_locale(pg.lang, page_path)
+    is_alternate = canonical_locale != pg.lang
+    expected = pg.alts.get(canonical_locale) if is_alternate else BASE + url
     if not expected or pg.canonical != expected:
         err(f"{rel}: canonical {pg.canonical} != {expected}")
-    if canonical_locale and expected:
+    if is_alternate and expected:
         target = pages.get(resolve(urlparse(expected).path).relative_to(dist).as_posix())
         if (target is None or target.canonical != expected or target.lang != canonical_locale
                 or (pg.title, pg.desc, pg.main_text) != (target.title, target.desc, target.main_text)):

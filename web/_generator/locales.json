@@ -64,6 +64,8 @@
  },
  {
   "code": "es-MX",
+  "canonical": "es-ES",
+  "canonical-pages": ["what-is/"],
   "name": "Español (México)",
   "rtl": false
  },
@@ -74,6 +76,8 @@
  },
  {
   "code": "fr-CA",
+  "canonical": "fr-FR",
+  "canonical-pages": ["support/", "what-is/"],
   "name": "Français (Canada)",
   "rtl": false
  },
