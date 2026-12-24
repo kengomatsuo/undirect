@@ -1,1 +1,1 @@
-Switch Undirect on for a site from the toolbar button. It stops invisible click layers, pop-unders and rewritten links.
+Turn on Undirect for a site to stop unwanted Safari pop-ups, ad tabs and redirects.
