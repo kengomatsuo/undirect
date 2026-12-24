@@ -111,6 +111,10 @@ December 24 publisher remediation: LaunchFree was asked through its [listing-edi
 
 | MacSoftPark | submitted Dec 24, free catalog suggestion | submitted Dec 24 in same pitch | [Dark Light listing](https://macsoftpark.net/dark-light/) links to the developer site with nofollow noopener; publication pending | optional | [free editorial suggestions](https://macsoftpark.net/suggest-an-app/); 1,252 app detail sitemap entries, no prior listings |
 
+| MacUpdate | form submitted Dec 24, acceptance unconfirmed; support asked to confirm | free standard review queue confirmation Dec 24 | product website provided; link publication and qualification pending | none | [editorial submission](https://www.macupdate.com/help/submit-app); versions Undirect 1.1.3 and Cutling 2.0.2, no fast-track purchase |
+
+Both apps are already listed by Indie Apps; no duplicate submission.
+
 ## Where DR goes from here
 
 New followed links tonight: Twelve Tools (both apps) and dev.to (two articles). Ahrefs counts a link once it recrawls the page, usually within days to a few weeks, and DR is recalculated on its own schedule. The November 21 check found DR thresholds of 10 for Turbo0, 1000saas, 1000tools and devhub, and 20 for saashunt and boostdomainrating. Those numeric floors have since been exceeded. Current placements must meet publisher and search-engine link policies.
