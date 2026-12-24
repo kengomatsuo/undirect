@@ -436,7 +436,13 @@ def home_page(loc, locales, s, t):
     feats = "\n".join(
         f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[icon]}</svg><h3>{esc(s[f"feat{i}_t"])}</h3><p>{esc(s[f"feat{i}_b"])}</p></li>'
         for i, (icon, _, _) in enumerate(FEATURES, 1))
-    watch_link = f'<p><a href="/{WATCH_PAGE}">Watch with a scene description</a></p>' if loc.code.startswith("en-") else ""
+    english_home = loc.code.startswith("en-")
+    watch_link = f'<p><a href="/{WATCH_PAGE}">Watch with a scene description</a></p>' if english_home else ""
+    guide_links = (
+        '<p>See how to <a href="/stop-safari-redirects/">stop Safari redirects</a> or '
+        '<a href="/safari-popups-still-open/">fix pop-ups that still open</a>.</p>\n'
+        if english_home else ""
+    )
     body = f"""<section class="hero"><div class="wrap">
 <div>
 <p class="eyebrow">{esc(s['subtitle'])}</p>
@@ -451,7 +457,7 @@ def home_page(loc, locales, s, t):
 {pains_html(t)}<section class="section sunken"><div class="wrap"><div class="problem">
 <p>{esc(s['problem1'])}</p>
 <p>{esc(s['problem2'])}</p>
-</div></div></section>
+{guide_links}</div></div></section>
 
 <section class="section"><div class="wrap">
 <h2>{esc(t['video_title'])}</h2>
