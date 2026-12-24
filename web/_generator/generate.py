@@ -748,7 +748,7 @@ def sitemap(locales):
             out.append("</url>")
     english_pages = ["demo/", "game/", "parents/", WATCH_PAGE]
     calm = [l for l in locales if l.code in TRAP_T]
-    for page, modified in [("what-is/", None)] + [(trap_pages.page_path(e), e["last"]) for e in TRAP_ENTRIES]:
+    for page, modified in [("what-is/", None)] + [(trap_pages.page_path(e), e["modified"]) for e in TRAP_ENTRIES]:
         for l in calm:
             out.append(f"<url><loc>{l.url(page)}</loc>")
             if modified:

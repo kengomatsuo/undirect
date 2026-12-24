@@ -23,6 +23,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 LOG_DIR = HERE / "log"
 STRINGS = HERE / "trap_strings"
+INCIDENT_COPY_UPDATED = "2026-12-24"
 KINDS = {"news": "kind_news", "recipe": "kind_recipe", "comic": "kind_comic", "film": "kind_film",
          "app download": "kind_apps", "file host": "kind_files"}
 TRICKS = ["no_tap", "tap_new_tab", "tap_same_tab", "link_swap", "back", "tab_under"]
@@ -122,6 +123,7 @@ def entries():
     for e in by_slug.values():
         dates = sorted({x["date"] for x in e["seen"]} | {x["date"] for x in e.get("hops", [])})
         e["first"], e["last"], e["days"] = dates[0], dates[-1], len(dates)
+        e["modified"] = max(e["last"], INCIDENT_COPY_UPDATED)
         e["kinds"] = sorted({x["kind"] for x in e["seen"] if x.get("kind")})
         e["tricks"] = [t for t in TRICKS if any(x.get("trick") == t for x in e["seen"])]
         nxt = []
@@ -318,7 +320,7 @@ def calm_body(e, t, code, links):
 def calm_ld(e, t, url, lang, person):
     return {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": calm_title(e, t, lang), "description": calm_description(e, t), "url": url,
-         "inLanguage": lang, "author": person, "datePublished": e["first"], "dateModified": e["last"]},
+         "inLanguage": lang, "author": person, "datePublished": e["first"], "dateModified": e["modified"]},
     ]}
 
 
