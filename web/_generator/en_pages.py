@@ -127,12 +127,15 @@ def popups_still_open(price, badge):
          "An extension you do not recognise, once you turn it off", "Nothing on its own: it is a list to check"),
     ], first_col="Setting")
     return {
-        "title": "Why Safari still opens ads with Block Pop-ups on",
-        "description": "Why ads still open in Safari with Block Pop-ups on, and which settings can stop unwanted tabs and redirects on iPhone, iPad and Mac.",
-        "h1": "Block Pop-ups is on, and Safari still opens ad pages",
-        "sub": "The switch is working. The ad pages that get past it come in by other routes, and most of them ride on a tap you made yourself.",
+        "title": "How to stop persistent pop-up ads in Safari",
+        "description": "Close Safari pop-up ads safely and find the right fix when they keep opening with Block Pop-ups on. Includes steps for iPhone, iPad and Mac.",
+        "h1": "How to stop pop-up ads in Safari when Block Pop-ups is on",
+        "sub": "Close the ad from Safari’s tab overview. If it keeps coming back, check Safari’s settings and whether it appears after a tap, on one site, or across multiple sites.",
         "wide": True,
-        "body": f"""<section><h2>Why Block Pop-ups lets them through</h2>
+        "body": f"""<section><h2>Close the ad safely</h2>
+<p>Use Safari’s tab controls to close the ad, or use the address bar to go to a different site. Some ads draw a fake close button inside the page. On iPhone or iPad, tap the top edge of the screen to bring back the address bar if it has disappeared. See {ext(SAFARI_ARTICLE, "Apple’s guide to persistent pop-ups")}.</p>
+<p>If a tap opens an ad tab or sends the current tab away, use the <a href="/stop-safari-redirects/">Safari redirect guide</a> to match the fix to what happened. If ads open across unrelated sites on a Mac, check Safari’s extensions and installed apps using the Mac steps below.</p></section>
+<section><h2>Why Block Pop-ups lets them through</h2>
 <p>Safari's pop-up blocker, like the one in every current browser, stops a window that a page opens on its own. A window opened in direct response to your tap is allowed, because an ordinary link that opens in a new tab works the same way. Mozilla's reference for web developers puts the rule plainly: pop-up windows "must be opened in direct response to user input" ({ext(MDN_OPEN, "MDN, Window.open()")}).</p>
 <p>Ad scripts are written around that rule. We took one pop network's script apart in September 2026, and it did nothing until a real press landed somewhere on the page. Then it spent that press on its own tab, and Safari saw a tab you had asked for.</p>
 <p>So the ad pages that reach you with the switch on arrive in one of these ways:</p>
@@ -155,8 +158,6 @@ def popups_still_open(price, badge):
 <li>To stop Safari reopening last session's windows and tabs, quit it, then hold Shift while you open it again.</li>
 </ul>
 <p>Pop-ups on the Lock Screen or in Notification Center are something else: they are notifications from a website you once clicked Allow on. Apple's {ext(SAFARI_ARTICLE, "article on pop-ups")} links to the steps for managing them on a Mac.</p></section>
-<section><h2>How to close one safely</h2>
-<p>Apple warns that some pop-up ads draw a fake close button. If you are not sure, leave the ad alone and close the tab, or type a new address in the search field and go somewhere else. On iPhone, tap the top of the screen if the search field has gone.</p></section>
 <section><h2>What stops the rest</h2>
 <p>Undirect watches the tap. On a site where you switch it on, it removes an invisible layer before your tap lands, puts back a link that changed while you pressed, and lets a new tab open only where your press pointed. If a redirect rides your tap, the tab is sent back and that address is blocked in Safari, so the next try never loads. The popup lists the destinations Undirect detects, blocked or not. It costs {cost(price)}, with no subscription, for iPhone, iPad and Mac.</p>
 <p>It pairs with a content blocker such as 1Blocker, AdGuard or Ghostery, which stops known ad and tracker addresses from loading. The two cover different things: 1Blocker's own listing says "not all ads can be blocked", and the ones that get through are the ones Undirect is built for.</p>
@@ -303,8 +304,8 @@ PAGES = {
     "stop-safari-redirects/": dict(label="Stop Safari redirects", published="2026-11-07", modified="2026-12-23",
                                    note="what Safari's Block Pop-ups setting covers, what it misses, and what covers the rest",
                                    build=stop_safari_redirects),
-    "safari-popups-still-open/": dict(label="Pop-ups still opening", published="2026-11-20", modified="2026-12-22",
-                                      note="why ad pages still open with Block Pop-ups on, what each Safari setting covers on iPhone, iPad and Mac, and what stops the rest",
+    "safari-popups-still-open/": dict(label="Pop-ups still opening", published="2026-11-20", modified="2026-12-24",
+                                      note="how to close Safari pop-up ads safely, why they keep opening, and which fixes to try on iPhone, iPad and Mac",
                                       build=popups_still_open),
     "stop-safari-new-tabs/": dict(label="Stop new tabs", published="2026-11-20", modified="2026-12-22",
                                   note="how to stop Safari opening new tabs by itself on iPhone, iPad and Mac, by what is opening them",
