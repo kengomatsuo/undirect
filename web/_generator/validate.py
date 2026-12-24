@@ -30,6 +30,8 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links, self.assets, self.alts, self.ld = [], [], {}, []
+        self.main_links = []
+        self.in_main = False
         self.videos, self.sources = [], []
         self.canonical = self.title = self.desc = self.lang = None
         self.h1 = 0
@@ -41,8 +43,12 @@ class Page(HTMLParser):
         a = dict(a)
         if tag == "html":
             self.lang = a.get("lang")
+        if tag == "main":
+            self.in_main = True
         if tag == "a" and a.get("href"):
             self.links.append(a["href"])
+            if self.in_main:
+                self.main_links.append(a["href"])
         if tag in ("img", "script", "source", "video"):
             self.assets.extend(a[name] for name in ("src", "poster") if a.get(name))
         if tag == "video":
@@ -80,6 +86,8 @@ class Page(HTMLParser):
             self.ld.append(d)
 
     def handle_endtag(self, tag):
+        if tag == "main":
+            self.in_main = False
         self._in = None
 
 
@@ -183,8 +191,18 @@ else:
     for field, asset in (("contentUrl", watch.sources[0]), ("thumbnailUrl", watch.videos[0].get("poster"))):
         if not asset or video.get(field) != urljoin(watch_url, asset):
             err(f"watch/: VideoObject {field} differs from the player")
-if watch_url not in {urljoin(BASE + "/", link) for link in pages["index.html"].links}:
-    err("watch/: missing link from the homepage")
+homepage_links = (watch_url, BASE + "/stop-safari-redirects/", BASE + "/safari-popups-still-open/")
+for lang, href in pages["index.html"].alts.items():
+    if not lang.startswith("en-"):
+        continue
+    rel = resolve(urlparse(href).path).relative_to(dist).as_posix()
+    home = pages.get(rel)
+    if home is None:
+        continue  # hreflang validation already reports the missing page.
+    destinations = {urljoin(href, link) for link in home.main_links}
+    for target in homepage_links:
+        if target not in destinations:
+            err(f"{rel}: missing main-content link to {target.removeprefix(BASE)}")
 
 sm = ElementTree.parse(dist / "sitemap.xml")
 sitemap_ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
