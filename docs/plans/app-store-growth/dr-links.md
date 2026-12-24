@@ -105,6 +105,8 @@ Seven followed links already exist (MacPip, iPip, MacBase, NativeShelf, Indie Ap
 
 | Apple Scoop Spotlight | Free editorial selection pool confirmed, January 1 issue and three editions; requested iPhone screenshots sent and filed Dec 24 | separate free Spotlight suggestion accepted Dec 24, recent Stay-Put update | publication and links depend on independent editorial selection | none | [free Spotlight](https://applescoop.org/spotlight/); no paid sponsorship |
 
+| 9to5Mac Indie App Spotlight | submitted Dec 24 to editor Michael Burkhardt | same editorial submission, both apps described | independent editorial review; publication and links pending | none | [direct invitation](https://9to5mac.com/2026/05/23/indie-app-spotlight-poppy-proactive-ai-assistant-digital-management-organization/); sent copy verified, no paid placement |
+
 ## Where DR goes from here
 
 New followed links tonight: Twelve Tools (both apps) and dev.to (two articles). Ahrefs counts a link once it recrawls the page, usually within days to a few weeks, and DR is recalculated on its own schedule. The November 21 check found DR thresholds of 10 for Turbo0, 1000saas, 1000tools and devhub, and 20 for saashunt and boostdomainrating. Those numeric floors have since been exceeded. Current placements must meet publisher and search-engine link policies.
