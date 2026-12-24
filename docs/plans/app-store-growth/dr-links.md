@@ -93,6 +93,14 @@ Seven followed links already exist (MacPip, iPip, MacBase, NativeShelf, Indie Ap
 | Screened 2026-11-21 ~23:10-23:45 WIB (new angles: Safari-extension directories, Product Hunt-listed launch platforms, German and French roundups, Vantaige's 684-row DR table), skipped | AlphaShot (free followed link needs its homepage badge plus a DNS TXT record on matsuokengo.com, which sits on Cloudflare with no CLI or login on this Mac: owner step), SaaSCity's own listings and Similarlabs (nofollow on live pages), My First Push (dofollow is the $5-19 boost), LaunchRanked (badge-gated like the others; product links unread), LaunchBoosts (AI tools only), Addonbiz (local business classifieds), and Vantaige's other free-dofollow rows are AI-tool directories; Apple no longer runs a Safari Extensions Gallery outside the App Store | | | | |
 | SourceForge, Fazier, Microlaunch, StartupBase | not submitted | not submitted | free tiers give nofollow or no link; the followed link is the paid tier (each site's own pricing page, 2026-11-20) | | skipped: money |
 
+## December 24 nominations
+
+| Directory | Undirect | Cutling | Followed? | Badge needed | Notes |
+|---|---|---|---|---|---|
+| OpenMacApps | submitted Dec 24, [nomination #159](https://github.com/koative/openmacapps/issues/159) | submitted Dec 24, [nomination #158](https://github.com/koative/openmacapps/issues/158) | existing Maccy and Bucketdeck website anchors are followed; app listings pending review | optional after listing | [free editorial submission](https://openmacapps.com/submit/); both public GPLv3 repositories and official Mac downloads verified |
+
 ## Where DR goes from here
 
 New followed links tonight: Twelve Tools (both apps) and dev.to (two articles). Ahrefs counts a link once it recrawls the page, usually within days to a few weeks, and DR is recalculated on its own schedule. The next step that moves DR needs DR 10 first: Turbo0 (draft saved) and 1000saas, 1000tools, devhub open at DR 10; saashunt and boostdomainrating at DR 20. Re-read DR on ahrefs.com/website-authority-checker and retry those as each floor passes.
+
+December 24 update: authenticated Ahrefs measured DR 27 for matsuokengo.com and both app targets. Turbo0’s free plan still conditions followed links on a reciprocal link. Current distribution priorities favor independent editorial placements with relevant audiences; no paid boost or new reciprocal link was added. OpenMacApps nominations are open and await review.
