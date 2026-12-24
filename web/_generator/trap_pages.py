@@ -260,7 +260,7 @@ def calm_description(e, t):
     return (t["calm_alert_description"] if e["type"] == "alert" else t["calm_addr_description"].replace("{host}", e["host"]))
 
 
-def facts_html(e, t, code):
+def facts_html(e, t, next_reports):
     label = lambda k: t.get(KINDS.get(k, ""), k)
     rows = []
     if e["type"] == "alert":
@@ -275,12 +275,17 @@ def facts_html(e, t, code):
     if e["tricks"]:
         rows.append((t["calm_facts_trick"], esc(", ".join(t[f"trick_{x}"] for x in e["tricks"]))))
     if e["next"]:
-        rows.append((t["calm_facts_next"], " ".join(f'<bdi dir="ltr"><code>{esc(n)}</code></bdi>' for n in e["next"])))
+        destinations = []
+        for host in e["next"]:
+            host_label = f'<bdi dir="ltr"><code>{esc(host)}</code></bdi>'
+            href = next_reports.get(host)
+            destinations.append(f'<a href="{esc(href)}">{host_label}</a>' if href else host_label)
+        rows.append((t["calm_facts_next"], " ".join(destinations)))
     trs = "\n".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rows)
     return f'<div class="table-wrap"><table class="facts"><tbody>\n{trs}\n</tbody></table></div>'
 
 
-def calm_body(e, t, code, links):
+def calm_body(e, t, code, links, next_reports):
     """One incident's evidence and immediate action, with the shared recovery guide linked below."""
     a = e["type"] == "alert"
     v = {"host": e["host"] or "", "words": e["words"] or "", "first_seen": e["first"], "last_seen": e["last"],
@@ -310,7 +315,7 @@ def calm_body(e, t, code, links):
 <section><h2>{r("calm_now_h")}</h2><ol>{"".join(f"<li>{r(k)}</li>" for k in now)}</ol></section>
 <p><a href="{links["recovery"]}">{r("calm_did_h")}</a></p>
 <section><h2>{r("calm_why_h")}</h2>{why}</section>
-<section><h2>{r("calm_facts_h")}</h2>{facts_html(e, t, code)}<p class="note">{r("calm_facts_note")}</p></section>
+<section><h2>{r("calm_facts_h")}</h2>{facts_html(e, t, next_reports)}<p class="note">{r("calm_facts_note")}</p></section>
 <section><h2><a href="{links["prevention"]}">{r("calm_stop_h")}</a></h2>{stop}</section>
 <p class="byline">{r(pre + "byline")}</p>
 </div>

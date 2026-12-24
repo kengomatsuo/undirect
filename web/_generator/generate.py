@@ -623,7 +623,9 @@ def calm_page(e, loc, locales, t, tt):
         e = {**e, "next_alert": {**e["next_alert"], "href": loc.href(f"what-is/{e['next_alert']['slug']}/")}}
     directory = loc.href("what-is/")
     links = {"log": "/log/", "recovery": f"{directory}#recovery", "prevention": f"{directory}#prevention"}
-    body = trap_pages.calm_body(e, tt, loc.code, links)
+    next_reports = {entry["host"]: loc.canonical_url(trap_pages.page_path(entry)).removeprefix(BASE)
+                    for entry in TRAP_ENTRIES if entry["type"] == "address" and entry["host"] in e["next"]}
+    body = trap_pages.calm_body(e, tt, loc.code, links, next_reports)
     ld = trap_pages.calm_ld(e, tt, loc.canonical_url(page), loc.code, person())
     ld["@graph"].append(breadcrumb(loc, t, page, trap_pages.calm_title(e, tt, loc.code)))
     return document(loc, locales, t, page, title, trap_pages.calm_description(e, tt), ld, body,
