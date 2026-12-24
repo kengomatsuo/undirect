@@ -81,12 +81,11 @@ def stop_safari_redirects(price, badge):
 <li><strong>The current tab jumps to an ad when you tap Play or a link.</strong> Close that tab from Safari’s tab overview if it keeps sending you back to the ad. Open a fresh tab and type the address of the site you meant to visit.</li>
 <li><strong>An extra ad tab appears.</strong> Close the extra tab in Safari. Leave Block Pop-ups on and check the original tab before trying again.</li>
 <li><strong>The current tab redirects as it loads or after you press the Back button.</strong> Close it, then type the address you meant to visit in a fresh tab. If this happens on one site, avoid reopening the bad tab. Undirect can stop that kind of cross-site redirect on Safari {SAFARI_NAVIGATION_MINIMUM} or later.</li>
-<li><strong>A sign-in window you requested is missing.</strong> Check Safari’s site settings on Mac. If Undirect blocked the sign-in, confirm the destination and choose <strong>Allow here</strong> in Undirect to save that permission for the current site.</li>
+<li><strong>A sign-in window you requested is missing.</strong> <a href="#allow-sign-in">Check what blocked the sign-in and allow it on that site</a>.</li>
 </ul>
 <p><a href="/fr-fr/what-is/" lang="fr" hreflang="fr-FR">En français : redirections et fausses alertes dans Safari</a>.</p></section>
 <section><h2>Turn on Safari's Block Pop-ups</h2>
 <p>Open Settings, tap Apps, tap Safari, and switch on Block Pop-ups. That is the path in Apple's iPhone guide, and its editions for earlier iOS versions give the same steps. Apple's article on pop-ups also warns that some of them draw a fake close button, so when in doubt close the tab instead of tapping the X. Sources: {ext(SAFARI_GUIDE, "iPhone User Guide")} and {ext(SAFARI_ARTICLE, "Apple Support article 102524")}.</p>
-<p>On a Mac, open Safari Settings, choose Websites, then Pop-up Windows to set the rule for the site you have open. {ext(MAC_POPUPS, "Apple's Mac guide")}</p>
 <p>Setting up Safari on a child’s iPhone or iPad? The <a href="/parents/">printable Safari guide for parents and carers</a> walks through four free settings.</p></section>
 <section><h2>What that setting does not stop</h2>
 <p>Apple describes the switch in a few lines and leaves its limits unlisted. These four things are not pop-up windows opened by a script, which is why a phone with Block Pop-ups on can still end up somewhere you did not choose:</p>
@@ -102,6 +101,10 @@ def stop_safari_redirects(price, badge):
 <p>Open Undirect in Safari to turn it on for your current site. It runs on iOS and iPadOS 17 or later. Stopping an unwanted cross-site redirect that happens without a click or after pressing Back requires Safari {SAFARI_NAVIGATION_MINIMUM} or later on iPhone, iPad or Mac.{price_line}</p>
 <div class="cta-row">{badge}</div>
 <p><a href="/safari-popup-blockers/">Compare Safari pop-up and redirect blockers</a>.</p></section>
+<section id="allow-sign-in"><h2>Allow a sign-in window in Safari</h2>
+<p>Stay on the original website after pressing Sign in. Open Undirect from Safari’s page menu on iPhone or iPad, or from the toolbar on Mac. If the destination is marked Blocked, check that its address belongs to the sign-in provider you expected. In the menu beside that destination, choose <strong>Allowed on this site</strong>, then try signing in again. That choice applies to this destination from the current site.</p>
+<p>If Safari itself blocked the window on Mac, open Safari Settings, choose Websites, then Pop-up Windows. With <strong>Block and Notify</strong>, you can show that blocked window from the address bar. To keep allowing pop-ups from that website, choose <strong>Allow</strong> beside its name. {ext(MAC_POPUPS, "Apple’s guide to website pop-up settings")}</p>
+</section>
 <section><h2>Try an unwanted tab and a sign-in window</h2>
 <p><a href="/watch/">Watch an unwanted Safari tab open and see how to guard the site</a>.</p>
 <ol>
@@ -189,7 +192,7 @@ def stop_new_tabs(price, badge):
 <section><h2>Tabs a page opens when you tap</h2>
 <p>No setting above stops this one. Browsers allow a window opened in direct response to your tap ({ext(MDN_OPEN, "MDN, Window.open()")}), since a link that opens in a new tab works the same way. A page that waits for your tap can open its ad tab, and Block Pop-ups lets it through.</p>
 <p>It takes a Safari extension that knows where your tap was aimed.</p>
-<p>Undirect lets a new tab open only where your press pointed, so a tab aimed at an ad is stopped even when your own tap set it off, while the links you meant to open still work. If a sign-in you need is blocked, find the destination in Undirect and choose <strong>Allow here</strong>. It also removes the invisible layers that catch taps, sends back a redirect that rides one, and lists the destinations it detects. It costs {cost(price)} for iPhone, iPad and Mac.</p>
+<p>Undirect lets a new tab open only where your press pointed, so a tab aimed at an ad is stopped even when your own tap set it off, while the links you meant to open still work. If a sign-in you need is blocked, follow the steps to <a href="/stop-safari-redirects/#allow-sign-in">allow that sign-in destination</a>. It also removes the invisible layers that catch taps, sends back a redirect that rides one, and lists the destinations it detects. It costs {cost(price)} for iPhone, iPad and Mac.</p>
 <p>Two free extensions handle tabs more bluntly: {ext(TAB_BLOCKER, "Tab Blocker")} stops every new tab on a site you switch it on for, and {ext(TABGUARD, "TabGuard")} blocks tabs a script opens on its own, while its Smart Mode lets through a tab opened by your click.</p>
 <div class="cta-row">{badge}</div>
 <p>Seven options, with prices, are on <a href="/safari-popup-blockers/">Safari pop-up and redirect blockers compared</a>. You can try an unwanted tab and a sign-in window in the <a href="/tap-test/">Tap Test</a>.</p></section>""",
@@ -229,7 +232,7 @@ def blockers_compared(price, badge):
 </ul>
 <p>A content blocker and Undirect do different jobs, so most people who are tired of ad pages run one of each. Safari's own settings are free and worth switching on whatever else you use.</p></section>
 <section id="undirect"><h2>Undirect</h2>
-<p>We make Undirect, a Safari extension for iPhone, iPad and Mac built for the ad pages that come in through your own tap. On a site where you switch it on, it removes an invisible layer before your tap lands, puts back a link rewritten between the press and the release, and lets a new tab open only where your press pointed. Undirect looks for signs a window is part of a sign-in. If it blocks a sign-in you wanted, find its destination and choose <strong>Allow here</strong>.</p>
+<p>We make Undirect, a Safari extension for iPhone, iPad and Mac built for the ad pages that come in through your own tap. On a site where you switch it on, it removes an invisible layer before your tap lands, puts back a link rewritten between the press and the release, and lets a new tab open only where your press pointed. Undirect looks for signs a window is part of a sign-in. If it blocks a sign-in you wanted, follow the steps to <a href="/stop-safari-redirects/#allow-sign-in">allow that sign-in destination</a>.</p>
 <p>If a redirect rides your tap, the tab is sent back and that address is blocked in Safari, so the next attempt never loads. The popup lists the destinations Undirect detects, blocked or not. You can allow or block each one on that site or everywhere.</p>
 <p>It costs {cost(price)}: no subscription, no in-app purchase, and one purchase covers iPhone, iPad and Mac. It runs without an account, analytics or a server, and the {ext(SOURCE, "source code")} is public. It works beside whatever content blocker you already use.</p>
 <div class="cta-row">{badge}</div>
@@ -301,16 +304,16 @@ def compare(price, badge):
 
 # slug -> footer label, what the page holds (for llms.txt), first published, last changed, builder
 PAGES = {
-    "stop-safari-redirects/": dict(label="Stop Safari redirects", published="2026-11-07", modified="2026-12-23",
+    "stop-safari-redirects/": dict(label="Stop Safari redirects", published="2026-11-07", modified="2026-12-24",
                                    note="what Safari's Block Pop-ups setting covers, what it misses, and what covers the rest",
                                    build=stop_safari_redirects),
     "safari-popups-still-open/": dict(label="Pop-ups still opening", published="2026-11-20", modified="2026-12-24",
                                       note="how to close Safari pop-up ads safely, why they keep opening, and which fixes to try on iPhone, iPad and Mac",
                                       build=popups_still_open),
-    "stop-safari-new-tabs/": dict(label="Stop new tabs", published="2026-11-20", modified="2026-12-22",
+    "stop-safari-new-tabs/": dict(label="Stop new tabs", published="2026-11-20", modified="2026-12-24",
                                   note="how to stop Safari opening new tabs by itself on iPhone, iPad and Mac, by what is opening them",
                                   build=stop_new_tabs),
-    "safari-popup-blockers/": dict(label="Pop-up blockers compared", published="2026-11-20", modified="2026-12-22",
+    "safari-popup-blockers/": dict(label="Pop-up blockers compared", published="2026-11-20", modified="2026-12-24",
                                    note="Undirect, 1Blocker, AdGuard, Ghostery, TabGuard, Tab Blocker and Safari's settings, with prices, what each stops and which fits which problem",
                                    build=blockers_compared),
     "compare/": dict(label="Undirect vs 1Blocker and AdGuard", published="2026-11-07", modified="2026-12-22",
