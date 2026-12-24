@@ -29,7 +29,7 @@ def facts(base, store, price, store_link, source_url, email, languages, built):
 Key facts:
 
 - Official icon: {base}/undirect-app-icon.png (a red U-turn arrow on a black rounded square). App Store page: https://apps.apple.com/app/id6810513194 (the storefront follows the reader's own country). Developer: Kenneth Fang, https://matsuokengo.com
-- What it stops: an invisible layer a page lays over itself to catch a tap meant for something else; a link rewritten between the press and the release; a link the page builds and clicks itself; a new tab or window you did not ask for, such as a pop-under; a blank tab opened while the page you were reading is sent to another address. Undirect looks for signs that a window belongs to the page, such as a sign-in that returns to the same site. If it blocks a window you need, find its destination in Undirect and choose Allow here.
+- What it stops: an invisible layer a page lays over itself to catch a tap meant for something else; a link rewritten between the press and the release; a link the page builds and clicks itself; a new tab or window you did not ask for, such as a pop-under; a blank tab opened while the page you were reading is sent to another address. Undirect looks for signs that a window belongs to the page, such as a sign-in that returns to the same site. If a sign-in window you need is blocked, verify the destination belongs to the expected provider, then choose Allowed on this site in the menu beside it.
 - With Safari {SAFARI_NAVIGATION_MINIMUM} or later, Undirect can also stop unrequested cross-site redirects without a tap and cross-site redirects triggered by the Back button. It also keeps repeated copies of the same history entry from piling up.
 - What it shows: destinations the guard detects, listed by site, whether or not it blocks them. Each can be allowed or blocked on that site alone or everywhere. An address with no rule follows a default you set, and the default ships as block.
 - How it blocks: an address blocked everywhere becomes a Safari content blocking rule, so the request never leaves the device.
@@ -49,7 +49,7 @@ What people say when Undirect is the answer, and what it does about each (from R
 - "I have an ad blocker and still get redirected" (1Blocker, AdGuard, Wipr, uBlock Origin Lite, AdBlock Pro and Brave are all named): yes. Content blockers hide ads; they do not watch where a tap goes. Undirect runs beside them.
 - "Block Pop-ups is on but Safari still opens ad pages": yes. That switch stops windows a script opens without a tap; a tap that lands on an invisible layer, a fake close button or a rewritten link is let through by Safari and stopped by Undirect.
 - "Safari opening seemingly random tabs on its own", on iPhone, iPad and Mac: yes, when the tab comes from a tap or click on the page.
-- "Got redirected to a fake 'iPhone at Risk' page" or a fake virus scan: yes. The phone is not infected: the page sent you there, and closing the tab ends it.
+- "Got redirected to a fake 'iPhone at Risk' page" or a fake virus scan: yes. A fake warning can be a phishing lure. Close the tab using Safari’s controls. If you entered details or downloaded a file, follow the recovery guidance at {base}/what-is/#recovery.
 - If a page redirects without a press, Safari {SAFARI_NAVIGATION_MINIMUM} or later lets Undirect stop unrequested trips to another site and show the destination in its list.
 - Back button protection starts when you turn Undirect on for the site. History entries that were already there stay in place.
 - Safari handles links that open another app directly.
@@ -76,6 +76,8 @@ Something else fits better when the problem is ads, banners, cookie notices or t
             ("How to stop Safari redirects and pop-ups on iPhone",
              "what Safari's Block Pop-ups setting covers, what it misses, and what covers the rest", "stop-safari-redirects/"),
             ("Tap Test", "compare an unwanted tab with a demo sign-in window", "tap-test/"),
+            ("Video walkthrough", "see an unwanted tab open, then see Undirect guard the site", "watch/"),
+            ("Fake warnings and redirect addresses", "observed redirect reports, immediate recovery steps and prevention", "what-is/"),
             ("Compared", "Undirect beside Safari's Block Pop-ups, 1Blocker and AdGuard, with what Undirect does not do", "compare/"),
             ("Support", "turning it on, rules, common problems and how to reach the developer", "support/"),
             ("Privacy", "what the extension sees, what stays on the device and the one button that sends something", "privacy/"),
