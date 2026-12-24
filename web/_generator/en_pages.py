@@ -171,8 +171,8 @@ def popups_still_open(price, badge):
 
 def stop_new_tabs(price, badge):
     return {
-        "title": "How to stop Safari opening new tabs by itself on iPhone, iPad and Mac",
-        "description": "Find out whether a page, an extension or Safari itself is opening the tabs, change the right settings on iPhone, iPad and Mac, and stop the tabs a page opens when you tap.",
+        "title": "Stop Safari opening new tabs on iPhone and Mac",
+        "description": "Find out why Safari opens new tabs by itself or when you tap a link. Change the right setting on iPhone, iPad and Mac, and stop unwanted tabs.",
         "h1": "How to stop Safari opening new tabs by itself",
         "sub": "On iPhone, iPad and Mac. The fix depends on what is opening the tabs, and when they appear tells you that.",
         "body": f"""<section><h2>What is opening the tabs</h2>
@@ -218,7 +218,7 @@ def blockers_compared(price, badge):
          "Blocks a window that was not opened by your tap", "iPhone, iPad, Mac"),
     ], first_col="Option")
     return {
-        "title": "Safari pop-up and redirect blockers compared, with prices",
+        "title": "Compare Safari pop-up and redirect blockers",
         "description": "Compare seven Safari pop-up and redirect blockers by which tabs, redirects and ads they stop, what they cost and where they run.",
         "h1": "Safari pop-up and redirect blockers compared",
         "sub": "Most ad pages that get past Safari today ride on a tap you made. Here are seven tools, what each one actually stops, and which to use for the problem you have.",
@@ -280,8 +280,8 @@ def compare(price, badge):
     ]
     head = ["Undirect", ext(ONEBLOCKER, "1Blocker"), ext(ADGUARD, "AdGuard"), "Safari Block Pop-ups"]
     return {
-        "title": "Undirect vs 1Blocker vs AdGuard: what each stops in Safari",
-        "description": "1Blocker and AdGuard block ads by filter list. Undirect stops the ad pages that ride your tap. What each one stops in Safari on iPhone, iPad and Mac, and why many people run two.",
+        "title": "Undirect vs 1Blocker vs AdGuard for Safari",
+        "description": "Compare how Undirect, 1Blocker and AdGuard stop ad tabs, redirects and ads in Safari on iPhone, iPad and Mac, and when to combine them.",
         "h1": "Undirect vs 1Blocker vs AdGuard",
         "sub": "1Blocker and AdGuard stop ads they know about. Undirect stops the page that takes your tap: the layer you cannot see, the link that changes under your finger, the tab you did not open.",
         "wide": True,
