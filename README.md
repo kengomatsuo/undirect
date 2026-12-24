@@ -15,9 +15,12 @@
 <a href="https://www.producthunt.com/products/undirect?utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-undirect"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1310867&theme=light" alt="Undirect on Product Hunt" height="48"></a>
 </p>
 
-A Safari extension for macOS and iOS. It stops a page from taking your click to
-open a window or send you somewhere you did not ask for.
+Undirect is a Safari extension for iPhone, iPad and Mac that stops unwanted
+pop-ups, ad tabs and redirects. Allow a destination for a particular site when
+you know you need it, for example during sign-in.
 
+See the [official Undirect website](https://undirect.matsuokengo.com/) for
+compatibility and the [Safari setup guide](https://undirect.matsuokengo.com/stop-safari-redirects/).
 Get it on the [App Store](https://apps.apple.com/app/apple-store/id6810513194?pt=127609326&ct=github-readme&mt=8), one purchase for Mac, iPhone and iPad.
 
 ## What it stops
@@ -25,8 +28,8 @@ Get it on the [App Store](https://apps.apple.com/app/apple-store/id6810513194?pt
 Pop networks do not wait for you to click their ad. They lay a transparent screen
 over the page and let you click it by accident, or they build a link and click it
 themselves, or they open a blank tab and rewrite the address of the one you were
-reading. Undirect watches for those shapes, clears them, and blocks the host so
-the next attempt never loads.
+reading. Undirect watches for those shapes, clears them, and can block detected
+destinations. Some same-tab redirect protections require Safari 26.2.
 
 Where a site has its own way to turn ads off, Undirect uses it instead of
 fighting the page. lunarx.to is the first of those.
@@ -48,7 +51,8 @@ Build and run the `Undirect-macOS` scheme once. Then in Safari:
 2. Settings, Extensions, turn on Undirect.
 3. Give it access to every site. It has nothing to look at otherwise.
 
-The iOS targets build and are wired up. They have not been run on a device yet.
+For a local iPhone or iPad build, select the `Undirect-iOS` scheme and enable
+Undirect in Safari’s extension settings after installation.
 
 ## Tests
 
