@@ -417,6 +417,7 @@ def film_player(title):
 def home_page(loc, locales, s, t):
     ld_store = store_url("web-schema")
     title = f"{s['name']} | {s['subtitle']}"
+    description = t.get("meta_home", s["promo"])
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": BASE + "/#site", "name": "Undirect",
          # Without alternates Google is unsure of the name and shows the parent "matsuokengo.com".
@@ -427,7 +428,7 @@ def home_page(loc, locales, s, t):
         {"@type": "MobileApplication", "@id": BASE + "/#app", "name": s["name"],
          "alternateName": "Undirect", "applicationCategory": "UtilitiesApplication",
          "applicationSubCategory": "Safari extension",
-         "operatingSystem": "iOS, iPadOS, macOS", "description": s["promo"], "inLanguage": loc.code,
+         "operatingSystem": "iOS, iPadOS, macOS", "description": description, "inLanguage": loc.code,
          "url": loc.canonical_url(),
          "image": {"@type": "ImageObject", "url": BASE + "/undirect-app-icon.png", "width": 512, "height": 512,
                    "caption": "Undirect app icon"},
@@ -502,7 +503,7 @@ def home_page(loc, locales, s, t):
 <p>{esc(s['req'])}</p>
 <div class="cta-row">{cta_text}</div>
 </div></section>"""
-    return document(loc, locales, t, "", title, s["promo"], ld, body)
+    return document(loc, locales, t, "", title, description, ld, body)
 
 
 def email_link(text):
@@ -829,10 +830,12 @@ def main():
     for l in locales:
         all_s[l.code] = build_strings(l, app_catalog)
         t = load_site_strings(l.code)
-        miss, extra = en_keys - set(t), set(t) - en_keys
+        miss, extra = en_keys - set(t), set(t) - en_keys - {"meta_home"}
         if miss or extra:
             problems.append(f"{l.code}: missing {sorted(miss)} extra {sorted(extra)}")
         for k, v in t.items():
+            if k == "meta_home" and not v.strip():
+                problems.append(f"{l.code}.{k}: empty description")
             if "—" in v or "–" in v or "·" in v:
                 problems.append(f"{l.code}.{k}: em dash, en dash or middot")
             if k in ("p6", "s_contact") and "{email}" not in v:
