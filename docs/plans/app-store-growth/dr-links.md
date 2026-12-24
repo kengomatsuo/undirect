@@ -103,7 +103,7 @@ Seven followed links already exist (MacPip, iPip, MacBase, NativeShelf, Indie Ap
 
 | Mac Apps Library | submitted Dec 24, “You’re in the queue”, estimated August 15 | submitted Dec 24, “You’re in the queue”, estimated August 16 | [Paste listing](https://www.macappslibrary.com/apps/paste) has a direct developer link rel="noopener noreferrer"; new app links pending editorial review | no badge required | [free submission](https://www.macappslibrary.com/submit), 701/702 apps ahead at submission, around 33–34 weeks; no paid fast-track |
 
-| Apple Scoop Spotlight | Free editorial selection pool confirmed, January 1 issue and three editions; requested iPhone screenshots sent and filed Dec 24 | — | publication and links depend on independent editorial selection | none | [free Spotlight](https://applescoop.org/spotlight/); no paid sponsorship |
+| Apple Scoop Spotlight | Free editorial selection pool confirmed, January 1 issue and three editions; requested iPhone screenshots sent and filed Dec 24 | separate free Spotlight suggestion accepted Dec 24, recent Stay-Put update | publication and links depend on independent editorial selection | none | [free Spotlight](https://applescoop.org/spotlight/); no paid sponsorship |
 
 ## Where DR goes from here
 
