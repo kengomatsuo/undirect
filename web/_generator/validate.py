@@ -32,6 +32,7 @@ class Page(HTMLParser):
         super().__init__()
         self.links, self.assets, self.alts, self.ld = [], [], {}, []
         self.main_links = []
+        self.ids = set()
         self.main_text = []
         self.in_main = False
         self.videos, self.sources = [], []
@@ -43,6 +44,8 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, a):
         a = dict(a)
+        if a.get("id"):
+            self.ids.add(a["id"])
         if tag == "html":
             self.lang = a.get("lang")
         if tag == "main":
@@ -206,13 +209,20 @@ else:
             err(f"watch/: VideoObject {field} differs from the player")
 homepage_links = (watch_url, BASE + "/stop-safari-redirects/", BASE + "/safari-popups-still-open/")
 for lang, href in pages["index.html"].alts.items():
-    if not lang.startswith("en-"):
+    if lang == "x-default":
         continue
     rel = resolve(urlparse(href).path).relative_to(dist).as_posix()
     home = pages.get(rel)
-    if home is None:
+    support_rel = resolve(urlparse(urljoin(href, "support/")).path).relative_to(dist).as_posix()
+    support = pages.get(support_rel)
+    if home is None or support is None:
         continue  # hreflang validation already reports the missing page.
     destinations = {urljoin(href, link) for link in home.main_links}
+    target = support.canonical + "#setup"
+    if target not in destinations or "setup" not in support.ids:
+        err(f"{rel}: missing main-content link to canonical support setup")
+    if not lang.startswith("en-"):
+        continue
     for target in homepage_links:
         if target not in destinations:
             err(f"{rel}: missing main-content link to {target.removeprefix(BASE)}")

@@ -500,7 +500,7 @@ def home_page(loc, locales, s, t):
 
 <section class="section sunken cta-band"><div class="wrap">
 <h2>{esc(s['req_h'])}</h2>
-<p>{esc(s['req'])}</p>
+<p>{esc(s['req'])} <a href="{loc.canonical_url('support/').removeprefix(BASE)}#setup">{esc(t['q2'])}</a></p>
 <div class="cta-row">{cta_text}</div>
 </div></section>"""
     return document(loc, locales, t, "", title, description, ld, body)
@@ -526,7 +526,7 @@ def support_page(loc, locales, s, t):
 <section><h2>{esc(t['s_contact_h'])}</h2>
 <p>{email_link(t['s_contact'])}</p>
 <p>{esc(t['s_report'])}</p></section>
-<section><h2>{esc(t['s_common_h'])}</h2>
+<section id="setup"><h2>{esc(t['s_common_h'])}</h2>
 <div class="faq">
 {faq}
 </div></section>
