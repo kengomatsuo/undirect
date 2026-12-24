@@ -109,6 +109,8 @@ Seven followed links already exist (MacPip, iPip, MacBase, NativeShelf, Indie Ap
 
 December 24 publisher remediation: LaunchFree was asked through its [listing-edit channel](https://launchfree.io/faq.html) to correct Cutling 2.0 copy while retaining the official link. SafariExt was asked through its [correction contact](https://safariext.com/about) to correct extension-detail canonicals, including [Undirect](https://safariext.com/extension/undirect-tab-and-popup-blocker). Both sent copies verified; publisher changes pending.
 
+| MacSoftPark | submitted Dec 24, free catalog suggestion | submitted Dec 24 in same pitch | [Dark Light listing](https://macsoftpark.net/dark-light/) links to the developer site with nofollow noopener; publication pending | optional | [free editorial suggestions](https://macsoftpark.net/suggest-an-app/); 1,252 app detail sitemap entries, no prior listings |
+
 ## Where DR goes from here
 
 New followed links tonight: Twelve Tools (both apps) and dev.to (two articles). Ahrefs counts a link once it recrawls the page, usually within days to a few weeks, and DR is recalculated on its own schedule. The November 21 check found DR thresholds of 10 for Turbo0, 1000saas, 1000tools and devhub, and 20 for saashunt and boostdomainrating. Those numeric floors have since been exceeded. Current placements must meet publisher and search-engine link policies.
