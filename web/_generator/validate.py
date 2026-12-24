@@ -2,7 +2,7 @@
 """Check a built site: python3 web/_generator/validate.py [site folder, default <build-dir.sh>/site]
 
 Internal links and assets resolve, hreflang is reciprocal and matches the sitemap,
-canonical points at the page itself, one h1 per page, titles and descriptions are
+canonical points at the page itself or an identical regional original, one h1 per page, titles and descriptions are
 present and unique within a language, share previews match their canonical URLs,
 JSON-LD parses and sitemap pages permit indexing.
 Exits 1 on any failure."""
@@ -20,6 +20,8 @@ PREVIEW_FIELDS = ("og:title", "og:type", "og:description", "og:url", "og:image",
 dist = Path(sys.argv[1] if len(sys.argv) > 1 else subprocess.check_output(
     ["bash", str(Path(__file__).resolve().parents[2] / "build-dir.sh")], text=True).strip() + "/site")
 errors = []
+canonical_locales = {entry["code"]: entry["canonical"] for entry in
+                     json.loads(Path(__file__).with_name("locales.json").read_text()) if "canonical" in entry}
 
 
 def err(msg):
@@ -31,6 +33,7 @@ class Page(HTMLParser):
         super().__init__()
         self.links, self.assets, self.alts, self.ld = [], [], {}, []
         self.main_links = []
+        self.main_text = []
         self.in_main = False
         self.videos, self.sources = [], []
         self.canonical = self.title = self.desc = self.lang = None
@@ -80,6 +83,8 @@ class Page(HTMLParser):
             self._in = "ld"
 
     def handle_data(self, d):
+        if self.in_main and d.strip():
+            self.main_text.append(" ".join(d.split()))
         if self._in == "title":
             self.title = (self.title or "") + d
         elif self._in == "ld":
@@ -131,13 +136,20 @@ for rel, pg in pages.items():
                 err(f"{rel}: duplicate {label} within {pg.lang} (also on {first})")
     if pg.h1 != 1:
         err(f"{rel}: {pg.h1} h1")
-    if pg.canonical != BASE + url:
-        err(f"{rel}: canonical {pg.canonical} != {BASE + url}")
+    canonical_locale = canonical_locales.get(pg.lang)
+    expected = pg.alts.get(canonical_locale) if canonical_locale else BASE + url
+    if not expected or pg.canonical != expected:
+        err(f"{rel}: canonical {pg.canonical} != {expected}")
+    if canonical_locale and expected:
+        target = pages.get(resolve(urlparse(expected).path).relative_to(dist).as_posix())
+        if (target is None or target.canonical != expected or target.lang != canonical_locale
+                or (pg.title, pg.desc, pg.main_text) != (target.title, target.desc, target.main_text)):
+            err(f"{rel}: canonical {expected} must be an identical page in {canonical_locale}")
     for field in PREVIEW_FIELDS:
         values = pg.preview.get(field, [])
         if len(values) != 1 or not values[0]:
             err(f"{rel}: expected one nonempty {field}")
-    if pg.preview.get("og:url", []) != [BASE + url]:
+    if pg.preview.get("og:url", []) != [pg.canonical]:
         err(f"{rel}: share preview URL differs from canonical")
     if not pg.lang:
         err(f"{rel}: no lang")
@@ -152,9 +164,9 @@ for rel, pg in pages.items():
                 err(f"{rel}: hreflang {code} -> missing {href}")
             else:
                 back = pages.get(target.relative_to(dist).as_posix())
-                if back and back.alts.get(pg.lang) != pg.canonical:
+                if back and back.alts.get(pg.lang) != BASE + url:
                     err(f"{rel}: hreflang not reciprocal with {href}")
-    if pg.alts.get(pg.lang) != pg.canonical:
+    if pg.alts.get(pg.lang) != BASE + url:
         err(f"{rel}: self hreflang {pg.lang} missing")
     for block in pg.ld:
         try:
@@ -234,8 +246,8 @@ for rel in pages:
     if rel == "404.html":
         continue
     u = BASE + "/" + rel.removesuffix("index.html")
-    if u not in locs:
-        err(f"sitemap: {u} absent")
+    if (u in locs) != (pages[rel].canonical == u):
+        err(f"sitemap: {u} membership differs from canonical")
 robots = (dist / "robots.txt").read_text()
 if "Sitemap: " + BASE + "/sitemap.xml" not in robots:
     err("robots.txt: no sitemap line")

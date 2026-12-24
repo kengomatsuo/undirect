@@ -138,6 +138,7 @@ def esc(s):
 class Locale:
     def __init__(self, entry):
         self.code = entry["code"]
+        self.canonical_code = entry.get("canonical", self.code)
         self.name = entry["name"]
         self.rtl = entry["rtl"]
         self.is_root = self.code == ROOT_CODE
@@ -155,6 +156,9 @@ class Locale:
 
     def href(self, page=""):
         return self.url(page)[len(BASE):]
+
+    def canonical_url(self, page=""):
+        return locales_by_code[self.canonical_code].url(page)
 
 
 def sentence_case(line, turkish=False):
@@ -218,7 +222,7 @@ def load_site_strings(code, seen=()):
 # ---------------------------------------------------------------- html parts
 
 def head(loc, locales, t, page, title, description, ld, extra="", en_only=False):
-    canon = loc.url(page)
+    canon = loc.canonical_url(page)
     alts = []
     for l in ([loc] if en_only else locales):
         alts.append(f'<link rel="alternate" hreflang="{"en" if en_only else l.hreflang}" href="{l.url(page)}">')
@@ -340,8 +344,8 @@ def document(loc, locales, t, page, title, description, ld, body, extra_head="",
 
 def breadcrumb(loc, t, page, label):
     return {"@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Undirect", "item": loc.url()},
-        {"@type": "ListItem", "position": 2, "name": label, "item": loc.url(page)}]}
+        {"@type": "ListItem", "position": 1, "name": "Undirect", "item": loc.canonical_url()},
+        {"@type": "ListItem", "position": 2, "name": label, "item": loc.canonical_url(page)}]}
 
 
 def person():
@@ -424,7 +428,7 @@ def home_page(loc, locales, s, t):
          "alternateName": "Undirect", "applicationCategory": "UtilitiesApplication",
          "applicationSubCategory": "Safari extension",
          "operatingSystem": "iOS, iPadOS, macOS", "description": s["promo"], "inLanguage": loc.code,
-         "url": loc.url(),
+         "url": loc.canonical_url(),
          "image": {"@type": "ImageObject", "url": BASE + "/undirect-app-icon.png", "width": 512, "height": 512,
                    "caption": "Undirect app icon"},
          "screenshot": [BASE + "/img/iphone-popup-540.webp", BASE + "/img/mac-app-800.webp"],
@@ -509,7 +513,7 @@ def support_page(loc, locales, s, t):
     title = f"{t['nav_support']} - {s['subtitle']} | Undirect"
     qa = [(t[f"q{i}"], t[f"a{i}"]) for i in range(1, 30) if f"q{i}" in t]
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "FAQPage", "inLanguage": loc.code, "url": loc.url("support/"),
+        {"@type": "FAQPage", "inLanguage": loc.code, "url": loc.canonical_url("support/"),
          "dateModified": PAGE_MODIFIED["support/"], "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]},
         breadcrumb(loc, t, "support/", t["nav_support"]),
@@ -533,7 +537,7 @@ def support_page(loc, locales, s, t):
 def privacy_page(loc, locales, s, t):
     title = f"{t['nav_privacy']} - {s['subtitle']} | Undirect"
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "WebPage", "name": title, "url": loc.url("privacy/"), "inLanguage": loc.code,
+        {"@type": "WebPage", "name": title, "url": loc.canonical_url("privacy/"), "inLanguage": loc.code,
          "isPartOf": {"@id": BASE + "/#site"}, "dateModified": PAGE_MODIFIED["privacy/"]},
         breadcrumb(loc, t, "privacy/", t["nav_privacy"]),
     ]}
@@ -620,7 +624,7 @@ def calm_page(e, loc, locales, t, tt):
     directory = loc.href("what-is/")
     links = {"log": "/log/", "recovery": f"{directory}#recovery", "prevention": f"{directory}#prevention"}
     body = trap_pages.calm_body(e, tt, loc.code, links)
-    ld = trap_pages.calm_ld(e, tt, loc.url(page), loc.code, person())
+    ld = trap_pages.calm_ld(e, tt, loc.canonical_url(page), loc.code, person())
     ld["@graph"].append(breadcrumb(loc, t, page, trap_pages.calm_title(e, tt, loc.code)))
     return document(loc, locales, t, page, title, trap_pages.calm_description(e, tt), ld, body,
                     extra_head=trap_pages.CALM_CSS)
@@ -631,7 +635,7 @@ def calm_index(loc, locales, t, tt):
     price = f"${PRICE[0]}" if PRICE[0] and PRICE[1] == "USD" else "$1.99"
     badge = badge_html(loc, t["cta_get"], "what-is")
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "CollectionPage", "name": tt["index_h1"], "description": tt["index_sub"], "url": loc.url(page), "inLanguage": loc.code},
+        {"@type": "CollectionPage", "name": tt["index_h1"], "description": tt["index_sub"], "url": loc.canonical_url(page), "inLanguage": loc.code},
         breadcrumb(loc, t, page, tt["index_h1"])]}
     return document(loc, locales, t, page, tt["index_title"], tt["index_description"], ld,
                     trap_pages.index_body(TRAP_ENTRIES, tt, loc.href, loc.code, badge, price), extra_head=trap_pages.CALM_CSS)
@@ -640,7 +644,7 @@ def calm_index(loc, locales, t, tt):
 def tap_test_page(loc, locales, t, tt):
     page = "tap-test/"
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "WebApplication", "name": tt["tap_h1"], "description": tt["tap_description"], "url": loc.url(page),
+        {"@type": "WebApplication", "name": tt["tap_h1"], "description": tt["tap_description"], "url": loc.canonical_url(page),
          "applicationCategory": "UtilitiesApplication", "operatingSystem": "iOS, iPadOS, macOS",
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": person(), "inLanguage": "en"},
         breadcrumb(loc, t, page, tt["tap_h1"])]}
@@ -652,7 +656,7 @@ def tap_test_page(loc, locales, t, tt):
 def log_page(loc, locales, t, tt):
     page = "log/"
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Dataset", "name": tt["log_h1"], "description": tt["log_description"], "url": loc.url(page),
+        {"@type": "Dataset", "name": tt["log_h1"], "description": tt["log_description"], "url": loc.canonical_url(page),
          "creator": person(), "license": "https://creativecommons.org/licenses/by/4.0/",
          "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{BASE}/log/log.json"},
                           {"@type": "DataDownload", "encodingFormat": "application/rss+xml", "contentUrl": f"{BASE}/log/feed.xml"}]},
@@ -739,6 +743,8 @@ def sitemap(locales):
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for page in PAGES:
         for l in locales:
+            if l.url(page) != l.canonical_url(page):
+                continue
             out.append("<url>")
             out.append(f"<loc>{l.url(page)}</loc>")
             if page in PAGE_MODIFIED:
@@ -751,6 +757,8 @@ def sitemap(locales):
     calm = [l for l in locales if l.code in TRAP_T]
     for page, modified in [("what-is/", None)] + [(trap_pages.page_path(e), e["modified"]) for e in TRAP_ENTRIES]:
         for l in calm:
+            if l.url(page) != l.canonical_url(page):
+                continue
             out.append(f"<url><loc>{l.url(page)}</loc>")
             if modified:
                 out.append(f"<lastmod>{modified}</lastmod>")

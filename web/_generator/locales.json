@@ -36,11 +36,13 @@
  },
  {
   "code": "en-AU",
+  "canonical": "en-GB",
   "name": "English (Australia)",
   "rtl": false
  },
  {
   "code": "en-CA",
+  "canonical": "en-GB",
   "name": "English (Canada)",
   "rtl": false
  },
@@ -51,6 +53,7 @@
  },
  {
   "code": "en-US",
+  "canonical": "en-GB",
   "name": "English (US)",
   "rtl": false
  },
