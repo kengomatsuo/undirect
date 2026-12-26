@@ -4,7 +4,7 @@
 Internal links and assets resolve, hreflang is reciprocal and matches the sitemap,
 canonical points at the page itself or an identical regional original, one h1 per page, titles and descriptions are
 present and unique within a language, share previews match their canonical URLs,
-JSON-LD parses and sitemap pages permit indexing.
+JSON-LD parses, sitemap pages permit indexing, and every home's Listed-on strip holds the kept directories as plain links.
 Exits 1 on any failure."""
 import json
 import re
@@ -270,6 +270,25 @@ if "Sitemap: " + BASE + "/sitemap.xml" not in robots:
 for need in ("404.html", "CNAME", "favicon.ico", "favicon.svg", "og.png", "site.webmanifest", "demo/index.html"):
     if not (dist / need).exists():
         err(f"missing {need}")
+
+# Every language's home carries the Listed-on strip with exactly these directories, each a plain
+# link: a directory whose checker finds its badge missing or nofollow unlists the app.
+LISTED_ON = {"producthunt.com", "nativeshelf.com", "macpip.com", "macbase.app", "macbrowse.com",
+             "macappindex.com", "ipip.fyi", "alternativeto.net", "indieappcatalog.com"}
+for href in pages["index.html"].alts.values():
+    rel = urlparse(href).path.lstrip("/") + "index.html"
+    html = resolve(rel).read_text(encoding="utf-8")
+    strip = re.search(r'<div class="directory-badges">(.*?)</div></div>', html, re.S)
+    if not strip:
+        err(f"{rel}: no Listed-on strip")
+        continue
+    anchors = re.findall(r"<a [^>]*>", strip.group(1))
+    hosts = [urlparse(re.search(r'href="([^"]+)"', a).group(1)).hostname.removeprefix("www.") for a in anchors]
+    if sorted(hosts) != sorted(LISTED_ON):
+        err(f"{rel}: Listed-on strip has {sorted(hosts)}")
+    for a in anchors:
+        if re.search(r'rel="[^"]*\b(nofollow|sponsored|ugc)\b', a):
+            err(f"{rel}: Listed-on link is not plain: {a}")
 
 print(f"{len(pages)} pages, {len(locs)} sitemap urls, {len(errors)} problems")
 for e in errors[:60]:
