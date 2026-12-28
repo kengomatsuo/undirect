@@ -4,7 +4,7 @@
 Internal links and assets resolve, hreflang is reciprocal and matches the sitemap,
 canonical points at the page itself or an identical regional original, one h1 per page, titles and descriptions are
 present and unique within a language, share previews match their canonical URLs,
-JSON-LD parses, sitemap pages permit indexing, and every home's Listed-on strip holds the kept directories as plain links.
+JSON-LD parses, sitemap pages permit indexing, and every home's Listed-on strip holds the expected directories and link attributes.
 Exits 1 on any failure."""
 import json
 import re
@@ -271,10 +271,9 @@ for need in ("404.html", "CNAME", "favicon.ico", "favicon.svg", "og.png", "site.
     if not (dist / need).exists():
         err(f"missing {need}")
 
-# Every language's home carries the Listed-on strip with exactly these directories, each a plain
-# link: a directory whose checker finds its badge missing or nofollow unlists the app.
+# Every language’s home carries the same Listed-on strip. Only Findly is qualified.
 LISTED_ON = {"producthunt.com", "nativeshelf.com", "macpip.com", "macbase.app", "macbrowse.com",
-             "macappindex.com", "ipip.fyi", "alternativeto.net", "indieappcatalog.com"}
+             "macappindex.com", "ipip.fyi", "alternativeto.net", "indieappcatalog.com", "findly.tools"}
 for href in pages["index.html"].alts.values():
     rel = urlparse(href).path.lstrip("/") + "index.html"
     html = resolve(rel).read_text(encoding="utf-8")
@@ -286,9 +285,12 @@ for href in pages["index.html"].alts.values():
     hosts = [urlparse(re.search(r'href="([^"]+)"', a).group(1)).hostname.removeprefix("www.") for a in anchors]
     if sorted(hosts) != sorted(LISTED_ON):
         err(f"{rel}: Listed-on strip has {sorted(hosts)}")
-    for a in anchors:
-        if re.search(r'rel="[^"]*\b(nofollow|sponsored|ugc)\b', a):
-            err(f"{rel}: Listed-on link is not plain: {a}")
+    for host, anchor in zip(hosts, anchors):
+        rel_match = re.search(r'rel="([^"]*)"', anchor)
+        qualifiers = set(rel_match.group(1).split()) & {"nofollow", "sponsored", "ugc"} if rel_match else set()
+        expected = {"nofollow", "sponsored"} if host == "findly.tools" else set()
+        if qualifiers != expected:
+            err(f"{rel}: wrong Listed-on link attributes for {host}: {qualifiers}")
 
 print(f"{len(pages)} pages, {len(locs)} sitemap urls, {len(errors)} problems")
 for e in errors[:60]:
