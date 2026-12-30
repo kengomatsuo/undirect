@@ -159,28 +159,21 @@
     "restoreMs": 160
   },
   "sound": {
-    "master": 0.5,
+    "master": 0.8,
     "defaultOn": true,
     "silentSwitch": "followed: plain Web Audio, no audioSession override",
+    "fuseTickEveryMs": 250,
     "voices": {
-      "dodged": {"wave": "sine", "notesHz": [659.25, 880.0], "offsetsMs": [0, 125], "attackMs": 5, "decayMs": 600, "gain": 0.35, "overtone": {"wave": "triangle", "ratio": 2, "gain": 0.15}},
-      "got": {"wave": "sine", "notesHz": [440.0, 329.63], "offsetsMs": [0, 125], "attackMs": 5, "decayMs": 600, "gain": 0.35, "overtone": {"wave": "triangle", "ratio": 2, "gain": 0.15}},
-      "slow": {"wave": "sine", "notesHz": [293.66], "offsetsMs": [0], "attackMs": 5, "decayMs": 300, "gain": 0.25},
-      "command": {"wave": "triangle", "notesHz": [1318.51], "offsetsMs": [0], "attackMs": 2, "decayMs": 60, "gain": 0.15},
-      "fuseTick": {"wave": "triangle", "notesHz": [1760.0], "offsetsMs": [0], "attackMs": 2, "decayMs": 25, "gain": 0.12, "everyMs": 250},
-      "printTick": {"wave": "noise", "bandpassHz": 3000, "q": 1.2, "attackMs": 1, "decayMs": 12, "gain": 0.25},
-      "results": {"wave": "sine", "notesHz": [659.25, 880.0, 1108.73, 1318.51], "offsetsMs": [0, 90, 180, 270], "attackMs": 5, "decayMs": 1200, "gain": 0.3},
-      "casino": {
-        "wave": "square",
-        "notesHz": [1046.5, 1318.51, 1567.98, 2093.0, 1046.5, 1318.51, 1567.98, 2093.0],
-        "stepMs": 55,
-        "attackMs": 2,
-        "decayMs": 50,
-        "gain": 0.09,
-        "coin": {"wave": "sine", "hz": 2637.02, "atMs": 440, "decayMs": 80, "gain": 0.15}
-      },
-      "prize": {"wave": "square", "notesHz": [783.99, 1046.5], "durMs": [90, 320], "vibratoHz": 6, "vibratoDepthHz": 8, "attackMs": 2, "gain": 0.09},
-      "alert": {"wave": "square", "notesHz": [880.0, 660.0, 880.0, 660.0], "stepMs": 120, "attackMs": 2, "decayMs": 110, "gain": 0.07}
+      "dodged": "a bicycle bell",
+      "got": "a mouse trap snapping",
+      "slow": "a bowl put down",
+      "command": "a mouse click",
+      "fuseTick": "one tick of a toy crank",
+      "printTick": "one stroke of a taxi meter's printer",
+      "results": "a receipt printer cutting, then a desk bell",
+      "casino": "coins on a table",
+      "prize": "a champagne cork",
+      "alert": "a smoke alarm, twice"
     },
     "toggle": {"storageKey": "tap-trap.sound", "on": "on", "off": "off"}
   },

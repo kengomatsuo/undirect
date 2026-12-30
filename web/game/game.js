@@ -83,8 +83,14 @@ function bezier(str) {
   };
 }
 
-// ---------- sound: synthesised, no files ----------
+// ---------- sound: recordings, cut by web/_generator/game-sounds/recipe.json ----------
 let ac = null, master = null;
+const buffers = {};
+try {
+  const decoder = new OfflineAudioContext(1, 1, 48000); // decodes before the first tap, when an AudioContext may not start yet
+  for (const name of Object.keys(S.sound.voices))
+    fetch(new URL(`sounds/${name}.mp3`, import.meta.url)).then((r) => r.arrayBuffer()).then((b) => decoder.decodeAudioData(b)).then((b) => { buffers[name] = b; }, () => {});
+} catch {} // a sound that did not load is silence
 function unlockAudio() {
   try {
     if (!ac) {
@@ -96,56 +102,12 @@ function unlockAudio() {
     if (ac.state === "suspended") ac.resume();
   } catch { ac = null; }
 }
-function tone(wave, hz, at, attack, decay, gain, vibrato) {
-  const o = ac.createOscillator(), g = ac.createGain();
-  o.type = wave;
-  o.frequency.value = hz;
-  g.gain.setValueAtTime(0, at);
-  g.gain.linearRampToValueAtTime(gain, at + attack / 1000);
-  g.gain.exponentialRampToValueAtTime(0.0001, at + (attack + decay) / 1000);
-  if (vibrato) {
-    const l = ac.createOscillator(), lg = ac.createGain();
-    l.frequency.value = vibrato.hz;
-    lg.gain.value = vibrato.depth;
-    l.connect(lg).connect(o.frequency);
-    l.start(at); l.stop(at + (attack + decay) / 1000 + 0.05);
-  }
-  o.connect(g).connect(master);
-  o.start(at); o.stop(at + (attack + decay) / 1000 + 0.05);
-}
 function play(name) {
-  if (!soundOn || !ac || ac.state !== "running") return;
-  const v = S.sound.voices[name];
-  if (!v) return;
-  const t0 = ac.currentTime + 0.005;
-  if (v.wave === "noise") {
-    const len = Math.ceil(ac.sampleRate * (v.attackMs + v.decayMs) / 1000) + 64;
-    const buf = ac.createBuffer(1, len, ac.sampleRate);
-    const data = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-    const src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain();
-    src.buffer = buf; bp.type = "bandpass"; bp.frequency.value = v.bandpassHz; bp.Q.value = v.q;
-    g.gain.setValueAtTime(0, t0);
-    g.gain.linearRampToValueAtTime(v.gain, t0 + v.attackMs / 1000);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + (v.attackMs + v.decayMs) / 1000);
-    src.connect(bp).connect(g).connect(master);
-    src.start(t0);
-    return;
-  }
-  if (v.durMs) { // prize fanfare: held notes with vibrato
-    let at = t0;
-    v.notesHz.forEach((hz, i) => {
-      tone(v.wave, hz, at, v.attackMs, v.durMs[i], v.gain, { hz: v.vibratoHz, depth: v.vibratoDepthHz });
-      at += v.durMs[i] / 1000;
-    });
-    return;
-  }
-  v.notesHz.forEach((hz, i) => {
-    const at = t0 + (v.offsetsMs ? v.offsetsMs[i] : i * v.stepMs) / 1000;
-    tone(v.wave, hz, at, v.attackMs, v.decayMs, v.gain);
-    if (v.overtone) tone(v.overtone.wave, hz * v.overtone.ratio, at, v.attackMs, v.decayMs, v.overtone.gain);
-  });
-  if (v.coin) tone(v.coin.wave, v.coin.hz, t0 + v.coin.atMs / 1000, v.attackMs, v.coin.decayMs, v.coin.gain);
+  if (!soundOn || !ac || ac.state !== "running" || !buffers[name]) return;
+  const src = ac.createBufferSource();
+  src.buffer = buffers[name];
+  src.connect(master);
+  src.start();
 }
 
 // ---------- haptics: Android vibrate; Safari's switch tick where it exists ----------
@@ -399,7 +361,7 @@ function startFuse() {
     const elapsed = t - start;
     rs.fuseLeft = Math.max(0, 1 - elapsed / R.fuseMs);
     setFuse(rs.fuseLeft);
-    if (elapsed >= nextTick && rs.fuseLeft > 0) { play("fuseTick"); nextTick += S.sound.voices.fuseTick.everyMs; }
+    if (elapsed >= nextTick && rs.fuseLeft > 0) { play("fuseTick"); nextTick += S.sound.fuseTickEveryMs; }
     if (elapsed >= R.fuseMs) { rs.fuseOn = false; hooks.delete(h); fuseOut(); }
   };
   hooks.add(h);

@@ -73,11 +73,7 @@ t(["Id", "Address shown", "Voice", "Headline", "Button"], Object.entries(S.desti
 }));
 
 sec("sound");
-t(["Voice", "Wave", "Notes (Hz)", "Timing", "Envelope", "Gain"], Object.entries(S.sound.voices).map(([k, v]) => [
-  k, v.wave, v.notesHz ? v.notesHz.join(", ") : `band-pass ${v.bandpassHz}, Q ${v.q}`,
-  v.offsetsMs ? `at ${v.offsetsMs.join(", ")} ms` : v.stepMs ? `every ${v.stepMs} ms` : v.durMs ? `lengths ${v.durMs.join(", ")} ms, vibrato ${v.vibratoHz} Hz ± ${v.vibratoDepthHz} Hz` : "",
-  `attack ${v.attackMs} ms${v.decayMs ? `, decay ${v.decayMs} ms` : ""}${v.overtone ? `; plus ${v.overtone.wave} at x${v.overtone.ratio}, gain ${v.overtone.gain}` : ""}${v.coin ? `; coin ${v.coin.wave} ${v.coin.hz} Hz at ${v.coin.atMs} ms, ${v.coin.decayMs} ms, gain ${v.coin.gain}` : ""}${v.everyMs ? `; every ${v.everyMs} ms` : ""}`,
-  v.gain]));
+t(["Voice", "Recording"], Object.entries(S.sound.voices));
 
 sec("haptics");
 t(["Event", "Android navigator.vibrate pattern (ms)"], Object.entries(S.haptics.android).filter(([k]) => k !== "api").map(([k, v]) => [k, `[${v.join(", ")}]`]));

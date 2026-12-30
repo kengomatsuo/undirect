@@ -1,0 +1,40 @@
+{
+ "about": "Real traps, bells and a taxi meter printing: the things the game is about. Made by the sound-design skill: scripts/cut.py. Every recording is CC0 1.0, as its page said on the day it was fetched, 2026-12-30 or, for a few, 2026-11-28.",
+ "sources": {
+  "108524": {"title": "Snap Trap.wav by bsmacbride", "by": "bsmacbride", "page": "https://freesound.org/people/bsmacbride/sounds/108524/", "licence": "CC0 1.0"},
+  "413838": {"title": "Thermal Receipt Print & Cut by twisterad3", "by": "twisterad3", "page": "https://freesound.org/people/twisterad3/sounds/413838/", "licence": "CC0 1.0"},
+  "447464": {"title": "collecting coins from a table by florianreichelt", "by": "florianreichelt", "page": "https://freesound.org/people/florianreichelt/sounds/447464/", "licence": "CC0 1.0"},
+  "528894": {"title": "Bowl Put Down On Table.wav by Jae-Aye", "by": "Jae-Aye", "page": "https://freesound.org/people/Jae-Aye/sounds/528894/", "licence": "CC0 1.0"},
+  "529242": {"title": "Taxi paper meter.wav by orelbitan", "by": "orelbitan", "page": "https://freesound.org/people/orelbitan/sounds/529242/", "licence": "CC0 1.0"},
+  "547408": {"title": "bike bell by Ian_G", "by": "Ian_G", "page": "https://freesound.org/people/Ian_G/sounds/547408/", "licence": "CC0 1.0"},
+  "708201": {"title": "Popping the cork off a champagne bottle: Loud pop, light bubbles. Slight reverb tail. Recorded with ZoomH6, with Rifle Microphone, a compressor was used to ensure no clipping. by Kate_is_yellow", "by": "Kate_is_yellow", "page": "https://freesound.org/people/Kate_is_yellow/sounds/708201/", "licence": "CC0 1.0"},
+  "774640": {"title": "Toy Crank Tick Single by loganzsound", "by": "loganzsound", "page": "https://freesound.org/people/loganzsound/sounds/774640/", "licence": "CC0 1.0"},
+  "819808": {"title": "Smoke Detector Chirp 1 by Bloofrzo", "by": "Bloofrzo", "page": "https://freesound.org/people/Bloofrzo/sounds/819808/", "licence": "CC0 1.0"},
+  "825193": {"title": "Mouse Click by planet_jvk", "by": "planet_jvk", "page": "https://freesound.org/people/planet_jvk/sounds/825193/", "licence": "CC0 1.0"},
+  "879808": {"title": "Service Bell Ding by Qvantor", "by": "Qvantor", "page": "https://freesound.org/people/Qvantor/sounds/879808/", "licence": "CC0 1.0"}
+ },
+ "sounds": {
+  "dodged": { "seconds": 0.8, "peak": 0.35, "out": ["web/game/sounds/dodged.mp3"], "pieces": [
+   ["547408", 0.04, 0.6, 0, 0] ] },
+  "got": { "seconds": 0.5, "peak": 0.45, "out": ["web/game/sounds/got.mp3"], "pieces": [
+   ["108524", 1.01, 0.4, 0, 0] ] },
+  "slow": { "seconds": 0.4, "peak": 0.25, "out": ["web/game/sounds/slow.mp3"], "pieces": [
+   ["528894", 3.11, 0.3, 0, 0] ] },
+  "command": { "seconds": 0.15, "peak": 0.2, "out": ["web/game/sounds/command.mp3"], "pieces": [
+   ["825193", 0.225, 0.12, 0, 0] ] },
+  "fuseTick": { "seconds": 0.07, "peak": 0.16, "out": ["web/game/sounds/fuseTick.mp3"], "pieces": [
+   ["774640", 0.005, 0.06, 0, 0] ] },
+  "printTick": { "seconds": 0.06, "peak": 0.2, "out": ["web/game/sounds/printTick.mp3"], "pieces": [
+   ["529242", 0.125, 0.05, 0, 0] ] },
+  "results": { "seconds": 1.6, "peak": 0.4, "out": ["web/game/sounds/results.mp3"], "pieces": [
+   ["413838", 1.0, 0.55, 0, 0],
+   ["879808", 0.12, 1.2, 0.35, -6] ] },
+  "casino": { "seconds": 1.0, "peak": 0.35, "out": ["web/game/sounds/casino.mp3"], "pieces": [
+   ["447464", 5.55, 0.9, 0, 0] ] },
+  "prize": { "seconds": 0.6, "peak": 0.35, "out": ["web/game/sounds/prize.mp3"], "pieces": [
+   ["708201", 0.81, 0.45, 0, 0] ] },
+  "alert": { "seconds": 0.55, "peak": 0.28, "out": ["web/game/sounds/alert.mp3"], "pieces": [
+   ["819808", 0.005, 0.2, 0, 0],
+   ["819808", 0.005, 0.2, 0.24, 0] ] }
+ }
+}

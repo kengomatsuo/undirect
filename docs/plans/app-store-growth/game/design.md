@@ -494,16 +494,14 @@ addresses, 4 are shown and the fifth row reads "+3 more" with their total. Rende
 
 ## Sound and haptics
 
-Sound is synthesised with Web Audio at play time; no audio files. One `AudioContext`, made or resumed
-inside the Start tap; a master gain of 0.5; each voice is oscillators (or a noise buffer through a
-band-pass) into a gain envelope. iPhone's silent switch is followed (plain Web Audio; no
-`navigator.audioSession` override). The HUD's sound button flips `localStorage["tap-trap.sound"]`
-between "on" and "off" (default on) and is read at play time.
+Every sound is a recording of a real thing, cut by `web/_generator/game-sounds/recipe.json` into
+`web/game/sounds/`. One `AudioContext`, made or resumed inside the Start tap; a master gain of 0.8.
+iPhone's silent switch is followed (plain Web Audio; no `navigator.audioSession` override). The HUD's
+sound button flips `localStorage["tap-trap.sound"]` between "on" and "off" (default on) and is read at
+play time.
 
-The game's own voice is two notes in A major (E5 and A5) rising for dodged, the same rhythm falling
-(A4 to E4) for got you, and a four-note arpeggio for the results. The traps speak in a different,
-cheap voice (square waves): a casino run with a coin, a "ta-da" fanfare for prizes, a two-tone alarm
-for scam alerts. So the page sounds tacky and the game sounds calm.
+Got you is a mouse trap snapping and dodged is a bicycle bell. The traps bring their own noise: coins
+for a casino, a champagne cork for a prize, a smoke alarm for a scam alert.
 
 <!-- values: events -->
 | Event | Sound | Haptic |
@@ -518,18 +516,18 @@ for scam alerts. So the page sounds tacky and the game sounds calm.
 
 <!-- /values -->
 <!-- values: sound and haptics -->
-| Voice | Wave | Notes (Hz) | Timing | Envelope | Gain |
-|---|---|---|---|---|---|
-| dodged | sine | 659.25, 880 | at 0, 125 ms | attack 5 ms, decay 600 ms; plus triangle at x2, gain 0.15 | 0.35 |
-| got | sine | 440, 329.63 | at 0, 125 ms | attack 5 ms, decay 600 ms; plus triangle at x2, gain 0.15 | 0.35 |
-| slow | sine | 293.66 | at 0 ms | attack 5 ms, decay 300 ms | 0.25 |
-| command | triangle | 1318.51 | at 0 ms | attack 2 ms, decay 60 ms | 0.15 |
-| fuseTick | triangle | 1760 | at 0 ms | attack 2 ms, decay 25 ms; every 250 ms | 0.12 |
-| printTick | noise | band-pass 3000, Q 1.2 |  | attack 1 ms, decay 12 ms | 0.25 |
-| results | sine | 659.25, 880, 1108.73, 1318.51 | at 0, 90, 180, 270 ms | attack 5 ms, decay 1200 ms | 0.3 |
-| casino | square | 1046.5, 1318.51, 1567.98, 2093, 1046.5, 1318.51, 1567.98, 2093 | every 55 ms | attack 2 ms, decay 50 ms; coin sine 2637.02 Hz at 440 ms, 80 ms, gain 0.15 | 0.09 |
-| prize | square | 783.99, 1046.5 | lengths 90, 320 ms, vibrato 6 Hz ± 8 Hz | attack 2 ms | 0.09 |
-| alert | square | 880, 660, 880, 660 | every 120 ms | attack 2 ms, decay 110 ms | 0.07 |
+| Voice | Recording |
+|---|---|
+| dodged | a bicycle bell |
+| got | a mouse trap snapping |
+| slow | a bowl put down |
+| command | a mouse click |
+| fuseTick | one tick of a toy crank |
+| printTick | one stroke of a taxi meter's printer |
+| results | a receipt printer cutting, then a desk bell |
+| casino | coins on a table |
+| prize | a champagne cork |
+| alert | a smoke alarm, twice |
 
 | Event | Android navigator.vibrate pattern (ms) |
 |---|---|
