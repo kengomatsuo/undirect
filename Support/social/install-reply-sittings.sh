@@ -2,7 +2,7 @@
 # Installs the LaunchAgent that runs reply-sitting.sh <platform> at the given local times every day.
 # Usage: install-reply-sittings.sh <platform> HH:MM [HH:MM ...]
 #   X:       install-reply-sittings.sh x 19:13 21:47
-#   Threads: install-reply-sittings.sh threads 07:41 16:53 23:09
+#   Threads: install-reply-sittings.sh threads 07:41 16:53
 # launchd's own processes may not read ~/Repositories (macOS answers "Operation not permitted"), so the agent only asks
 # the running tmux server, which started from the terminal and may, to open a detached session that runs the sitting.
 # A sitting still running keeps its session name, so the next start fails instead of overlapping it.

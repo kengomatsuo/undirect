@@ -45,15 +45,16 @@ globalThis.UndirectSite = (() => {
     return baseDomain(a) === baseDomain(b);
   }
 
-  // What to do about a destination, given the rules that apply on this page.
-  // A rule set for this one site beats a rule set everywhere, and both beat
-  // the default.
+  // The rule the user set for a base domain, if any. A rule set for this one
+  // site beats a rule set everywhere.
+  function ruleFor(table, base) {
+    return table?.here?.[base] || table?.everywhere?.[base];
+  }
+
+  // What to do about a destination, given the rules that apply on this page:
+  // a rule the user set beats the default.
   function decide(table, host) {
-    const base = baseDomain(host);
-    if (!table) return "block";
-    if (table.here?.[base]) return table.here[base];
-    if (table.everywhere?.[base]) return table.everywhere[base];
-    return table.policy === "allow" ? "allow" : "block";
+    return ruleFor(table, baseDomain(host)) || (table?.policy === "allow" ? "allow" : "block");
   }
 
   // Whether an address names a page on `host`'s site in its own query string.
@@ -86,5 +87,5 @@ globalThis.UndirectSite = (() => {
     return false;
   }
 
-  return { baseDomain, sameSite, decide, namesSite };
+  return { baseDomain, sameSite, ruleFor, decide, namesSite };
 })();

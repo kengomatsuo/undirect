@@ -11,6 +11,6 @@ paths:
 - `coverage()` divides by the viewport area, which is zero in a hidden tab; it returns 0 there, and any new geometry check needs the same guard.
 - `window.location` cannot be hooked, so the background page judges a same-tab redirect: a cross-site navigation just after a press aimed elsewhere is recorded, blocked and undone. The press is recorded without awaiting anything, or it lands after the navigation.
 - A user's click authorises nothing by itself, since pop networks ride real clicks: a cross-origin `window.open` needs the page's own base domain in the nearest stack frame (`lib/site.js`, which approximates the Public Suffix List).
-- Being the page's own code authorises no window either: only a window asked for at a size, whose address names a way back to the page (a sign-in or share sheet), counts as vouched.
+- The background page counts a new tab as vouched for only when it was asked for at a size and its address names a way back to the page (a sign-in or share sheet). `ruling()` in `content/bridge.js` also lets the page's own code open an empty window, or a cross-site one when the press was not aimed elsewhere.
 - A network-layer stop is invisible to the guard, so the record asks `getMatchedRules()`; Safari leaves out the rule id, so the host comes from the request URL.
 - A cross-site trip nobody pressed for is cancelled in the page through the Navigation API `navigate` event (never raised by the address bar, bookmarks or Back), decided by `judgeUnasked()` in `lib/navigation.js`, and not learned as a network block.

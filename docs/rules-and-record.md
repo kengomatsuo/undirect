@@ -72,8 +72,8 @@ Three sources, in this order:
 | Everywhere | "Allow everywhere" or "Block everywhere" | the default |
 | Default | the popup's own control, block out of the box | nothing |
 
-`UndirectSite.decide()` in `lib/site.js` is the whole of it, and both halves of
-the guard call it so they cannot disagree.
+`UndirectSite.ruleFor()` in `lib/site.js` holds the order of the first two, and
+both halves of the guard call it so they cannot disagree.
 
 Deception is not a destination and does not consult the rules. An invisible
 click catcher, a transparent layer, and a link rewritten between the press and

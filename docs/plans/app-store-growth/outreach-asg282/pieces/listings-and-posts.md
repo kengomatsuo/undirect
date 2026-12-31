@@ -23,8 +23,7 @@ Limits read 2026-11-29: iosdev.space `/api/v2/instance` (display name 40, bio 50
 every link counted as 23, four profile fields of 255) and Mastodon's `user_invite_request.rb`
 (sign-up reason 420); Bluesky's lexicon (display name 64, bio 256, post 300).
 
-The bio is the one already on Threads since Nov 25, plus the promise from the X debut post, so the
-three profiles say the same thing.
+The bio is the owner's own line, the same on every profile.
 
 ### Mastodon: sign-up and profile
 
@@ -46,13 +45,10 @@ I'm a solo developer with two Apple apps written in Swift: Undirect, an open-sou
 Monholt
 ```
 
-**Bio** · Preferences > Public profile > Bio · 179/500
+**Bio** · Preferences > Public profile > Bio · 35/500
 
 ```text
-Just me, making apps that do exactly what they say.
-Undirect: Safari opens what you tapped.
-Cutling: what you type over and over, one tap away.
-I post what I ship and what breaks.
+Apps that do exactly what they say.
 ```
 
 **Extra fields** · Preferences > Public profile > Extra fields · four rows, label and content each under 255
@@ -142,13 +138,10 @@ monholtco
 Monholt
 ```
 
-**Bio** · Profile > Edit profile > Description · 191/256
+**Bio** · Profile > Edit profile > Description · 47/256
 
 ```text
-Just me, making apps that do exactly what they say.
-Undirect: Safari opens what you tapped.
-Cutling: what you type over and over, one tap away.
-I post what I ship and what breaks.
+Apps that do exactly what they say.
 monholt.com
 ```
 

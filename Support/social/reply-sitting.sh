@@ -13,6 +13,8 @@ echo "=== $(date '+%F %T') start" >> "$LOG"
 if ! pgrep -x "Google Chrome" >/dev/null; then
   open -g -a "Google Chrome" && sleep 20
 fi
-cd "$REPO" && git pull -q --no-rebase >> "$LOG" 2>&1
+cd "$REPO" && bash "$HOME/.claude/scripts/pull.sh" >> "$LOG" 2>&1
 bun "$HOME/.claude/scripts/limit.ts" 3600 claude -p --chrome --permission-mode auto "$(cat "$BRIEF")" >> "$LOG" 2>&1
-echo "=== $(date '+%F %T') end ($?)" >> "$LOG"
+code=$?
+echo "=== $(date '+%F %T') end ($code)" >> "$LOG"
+exit $code

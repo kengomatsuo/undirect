@@ -150,7 +150,7 @@
     if (!host || withinSite(host)) return { host, verdict: "allow", quiet: true, sized: deliberate };
 
     const base = Site.baseDomain(host);
-    const explicit = table.here?.[base] ?? table.everywhere?.[base];
+    const explicit = Site.ruleFor(table, base);
     if (explicit) {
       return { host, verdict: explicit, sized: deliberate, because: "a rule says so" };
     }

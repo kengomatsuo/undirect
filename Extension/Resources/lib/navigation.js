@@ -54,7 +54,7 @@ globalThis.UndirectNavigation = (() => {
 
     if (Site.sameSite(base, tab.site)) return verdict("allow", "the same site", base, true);
 
-    const explicit = table?.here?.[base] ?? table?.everywhere?.[base];
+    const explicit = Site.ruleFor(table, base);
     if (explicit) {
       return verdict(explicit === "block" ? "steal" : "allow", "a rule says so", base, false);
     }
@@ -109,7 +109,7 @@ globalThis.UndirectNavigation = (() => {
     }
     if (Site.sameSite(base, page)) return verdict("allow", "the same site", base, true);
 
-    const explicit = table?.here?.[base] ?? table?.everywhere?.[base];
+    const explicit = Site.ruleFor(table, base);
     if (explicit) {
       return verdict(explicit === "block" ? "steal" : "allow", "a rule says so", base, false);
     }
