@@ -225,8 +225,8 @@ def head(loc, locales, t, page, title, description, ld, extra="", en_only=False)
     canon = loc.canonical_url(page)
     alts = []
     for l in ([loc] if en_only else locales):
-        alts.append(f'<link rel="alternate" hreflang="{"en" if en_only else l.hreflang}" href="{l.url(page)}">')
-    alts.append(f'<link rel="alternate" hreflang="x-default" href="{locales_by_code[ROOT_CODE].url(page)}">')
+        alts.append(f'<link rel="alternate" hreflang="{"en" if en_only else l.hreflang}" href="{l.canonical_url(page)}">')
+    alts.append(f'<link rel="alternate" hreflang="x-default" href="{locales_by_code[ROOT_CODE].canonical_url(page)}">')
     og_locale = OG_LOCALE.get(loc.code, loc.code.replace("-", "_"))
     return f"""<head>
 <meta charset="utf-8">
@@ -753,8 +753,8 @@ def sitemap(locales):
             if page in PAGE_MODIFIED:
                 out.append(f"<lastmod>{PAGE_MODIFIED[page]}</lastmod>")
             for a in locales:
-                out.append(f'<xhtml:link rel="alternate" hreflang="{a.hreflang}" href="{a.url(page)}"/>')
-            out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{locales_by_code[ROOT_CODE].url(page)}"/>')
+                out.append(f'<xhtml:link rel="alternate" hreflang="{a.hreflang}" href="{a.canonical_url(page)}"/>')
+            out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{locales_by_code[ROOT_CODE].canonical_url(page)}"/>')
             out.append("</url>")
     english_pages = ["demo/", "game/", "parents/", WATCH_PAGE]
     calm = [l for l in locales if l.code in TRAP_T]
@@ -766,8 +766,8 @@ def sitemap(locales):
             if modified:
                 out.append(f"<lastmod>{modified}</lastmod>")
             for a in calm:
-                out.append(f'<xhtml:link rel="alternate" hreflang="{a.hreflang}" href="{a.url(page)}"/>')
-            out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{locales_by_code[ROOT_CODE].url(page)}"/>')
+                out.append(f'<xhtml:link rel="alternate" hreflang="{a.hreflang}" href="{a.canonical_url(page)}"/>')
+            out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{locales_by_code[ROOT_CODE].canonical_url(page)}"/>')
             out.append("</url>")
     if TRAP_T:
         english_pages.extend(("tap-test/", "log/"))

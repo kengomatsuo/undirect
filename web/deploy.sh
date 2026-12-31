@@ -18,12 +18,7 @@ check() { build; python3 "$GEN/validate.py" "$DIST"; }
 deploy_web() {
   check
   python3 "$GEN/test_indexnow.py"
-  local indexnow_ready=0
-  if python3 "$GEN/generate.py" --output-dir "$DIST" --prepare-indexnow; then
-    indexnow_ready=1
-  else
-    echo "WARNING: could not prepare changed IndexNow URLs"
-  fi
+  python3 "$GEN/generate.py" --output-dir "$DIST" --prepare-indexnow
   # GitHub Pages served the site until GitHub suspended the account on 2026-11-29. The site is
   # now the static assets of the Worker undirect-site (web-host/wrangler.jsonc), with
   # undirect.matsuokengo.com as its Custom Domain. Piped through cat so wrangler runs non-interactive.
@@ -35,9 +30,7 @@ deploy_web() {
     bunx --no-install wrangler deploy --assets "$DIST" | cat
   )
   echo "Deployed."
-  if [ "$indexnow_ready" -eq 1 ]; then
-    python3 "$GEN/generate.py" --output-dir "$DIST" --indexnow || echo "WARNING: retry IndexNow with the retained release plan"
-  fi
+  python3 "$GEN/generate.py" --output-dir "$DIST" --indexnow
 }
 
 case "${1:-help}" in

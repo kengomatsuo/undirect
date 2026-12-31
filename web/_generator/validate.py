@@ -31,6 +31,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links, self.assets, self.alts, self.ld = [], [], {}, []
+        self.alt_codes = []
         self.main_links = []
         self.ids = set()
         self.main_text = []
@@ -64,6 +65,7 @@ class Page(HTMLParser):
             if a.get("rel") == "canonical":
                 self.canonical = a.get("href")
             elif a.get("rel") == "alternate" and a.get("hreflang"):
+                self.alt_codes.append(a["hreflang"])
                 self.alts[a["hreflang"]] = a["href"]
             elif a.get("rel") in ("stylesheet", "icon", "apple-touch-icon", "manifest"):
                 self.assets.append(a["href"])
@@ -141,7 +143,10 @@ for rel, pg in pages.items():
     page_path = rel.removeprefix((pg.lang or "").lower() + "/").removesuffix("index.html")
     canonical_locale = preferred_locale(pg.lang, page_path)
     is_alternate = canonical_locale != pg.lang
-    expected = pg.alts.get(canonical_locale) if is_alternate else BASE + url
+    expected = BASE + url
+    if is_alternate:
+        canonical_prefix = "/" if canonical_locale == "en-GB" else f"/{canonical_locale.lower()}/"
+        expected = BASE + canonical_prefix + page_path
     if not expected or pg.canonical != expected:
         err(f"{rel}: canonical {pg.canonical} != {expected}")
     if is_alternate and expected:
@@ -157,6 +162,8 @@ for rel, pg in pages.items():
         err(f"{rel}: share preview URL differs from canonical")
     if not pg.lang:
         err(f"{rel}: no lang")
+    if len(pg.alt_codes) != len(pg.alts):
+        err(f"{rel}: duplicate hreflang code")
     if "x-default" not in pg.alts:
         err(f"{rel}: no x-default")
     for code, href in pg.alts.items():
@@ -168,10 +175,12 @@ for rel, pg in pages.items():
                 err(f"{rel}: hreflang {code} -> missing {href}")
             else:
                 back = pages.get(target.relative_to(dist).as_posix())
-                if back and back.alts.get(pg.lang) != BASE + url:
-                    err(f"{rel}: hreflang not reciprocal with {href}")
-    if pg.alts.get(pg.lang) != BASE + url:
-        err(f"{rel}: self hreflang {pg.lang} missing")
+                if back is None or back.canonical != href:
+                    err(f"{rel}: hreflang {code} targets a non-canonical page {href}")
+                elif back.alts != pg.alts:
+                    err(f"{rel}: hreflang group not reciprocal with {href}")
+    if pg.alts.get(pg.lang) != expected:
+        err(f"{rel}: canonical hreflang {pg.lang} missing")
     for block in pg.ld:
         try:
             graph = json.loads(block).get("@graph", [])
@@ -208,9 +217,10 @@ else:
         if not asset or video.get(field) != urljoin(watch_url, asset):
             err(f"watch/: VideoObject {field} differs from the player")
 homepage_links = (watch_url, BASE + "/stop-safari-redirects/", BASE + "/safari-popups-still-open/")
-for lang, href in pages["index.html"].alts.items():
-    if lang == "x-default":
-        continue
+# Hreflang groups use canonical targets; exercise UI content on every actual localized home independently.
+locale_codes = [entry["code"] for entry in json.loads(Path(__file__).with_name("locales.json").read_text())]
+home_pages = {code: BASE + ("/" if code == "en-GB" else f"/{code.lower()}/") for code in locale_codes}
+for lang, href in home_pages.items():
     rel = resolve(urlparse(href).path).relative_to(dist).as_posix()
     home = pages.get(rel)
     support_rel = resolve(urlparse(urljoin(href, "support/")).path).relative_to(dist).as_posix()
@@ -252,8 +262,10 @@ for entry in sm.findall("s:url", sitemap_ns):
         continue
     if page.robots & {"noindex", "none"}:
         err(f"sitemap: {loc} forbids indexing")
-    alternates = {link.attrib["hreflang"]: link.attrib["href"]
-                  for link in entry.findall("{http://www.w3.org/1999/xhtml}link")}
+    alternate_nodes = entry.findall("{http://www.w3.org/1999/xhtml}link")
+    alternates = {link.attrib["hreflang"]: link.attrib["href"] for link in alternate_nodes}
+    if len(alternate_nodes) != len(alternates):
+        err(f"sitemap: {loc} duplicate hreflang code")
     if alternates != page.alts:
         err(f"sitemap: {loc} hreflang differs from the page")
 if len(set(locs)) != len(locs):
@@ -274,7 +286,7 @@ for need in ("404.html", "CNAME", "favicon.ico", "favicon.svg", "og.png", "site.
 # Every language’s home carries the same Listed-on strip. Only Findly is qualified.
 LISTED_ON = {"producthunt.com", "nativeshelf.com", "macpip.com", "macbase.app", "macbrowse.com",
              "macappindex.com", "ipip.fyi", "alternativeto.net", "indieappcatalog.com", "findly.tools"}
-for href in pages["index.html"].alts.values():
+for href in home_pages.values():
     rel = urlparse(href).path.lstrip("/") + "index.html"
     html = resolve(rel).read_text(encoding="utf-8")
     strip = re.search(r'<div class="directory-badges">(.*?)</div></div>', html, re.S)
