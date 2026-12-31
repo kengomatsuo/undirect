@@ -28,7 +28,7 @@ THEME = sys.argv[2] if len(sys.argv) > 2 else "dark"
 NAMES = True          # app names beside their icons on slide 2; False leaves the icons alone
 R = pathlib.Path.home() / "Repositories"
 DL = pathlib.Path.home() / "Downloads" / "monholt-debut"
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = str(pathlib.Path.home() / ".claude/scripts/headless-chrome")
 
 ASSETS = {
     "font.woff2": R / "monholt/site/public/fonts/instrument-sans-latin.woff2",

@@ -16,7 +16,7 @@ from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SRC = os.path.join(ROOT, "Extension", "Resources")
-CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+CHROME = os.environ.get("CHROME", os.path.expanduser("~/.claude/scripts/headless-chrome"))
 FILM = os.path.expanduser("~/Repositories/undirect-promo/wire/public/previews/mac-103-popup.mov")  # Safari dark, 2940x1846
 
 STATE = {

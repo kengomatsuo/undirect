@@ -10,7 +10,7 @@ for src, dst in ((H/"Cutling/fastlane/screenshots_mac/raw/en-US/01_Picker.png", 
                  (H/"undirect/.shots/mac/assets/popup.png", "u-popup.png"),
                  (H/"undirect/Support/AppStore/listing-icon.png", "u-icon.png")):
     shutil.copy(src, S / dst)
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = str(pathlib.Path.home() / ".claude/scripts/headless-chrome")
 APPS = {
  "undirect": dict(name="Undirect", now="$0.99", was="$1.99", off="50% off", icon="u-icon.png",
    c=("#7A0D17","#D9302B","#1A0306","#FFE1D8","#FF7A5E"), line="Stops Safari redirects and pop-up tabs"),

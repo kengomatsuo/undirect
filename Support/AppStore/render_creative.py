@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "creative-src")
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = os.path.expanduser("~/.claude/scripts/headless-chrome")
 NOTO = os.path.expanduser("~/Repositories/undirect/.shots/noto")
 CUTLING = os.path.expanduser("~/Repositories/Cutling")
 

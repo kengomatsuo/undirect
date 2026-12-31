@@ -22,7 +22,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SHOTS = os.path.join(ROOT, ".shots")
 APPSTORE = os.path.join(ROOT, "Support", "AppStore")
-CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+CHROME = os.environ.get("CHROME", os.path.expanduser("~/.claude/scripts/headless-chrome"))
 
 FRAMES = {1: "c1a", 2: "c2", 3: "c3", 4: "c4", 5: "c5"}
 # kind -> (profile, css w, css h, scale, panel number -> headline key)

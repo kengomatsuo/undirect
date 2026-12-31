@@ -12,7 +12,7 @@ import json, pathlib, shutil, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SET = json.loads((HERE / "set.json").read_text())
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = str(pathlib.Path.home() / ".claude/scripts/headless-chrome")
 C = SET["chart"]; BG = C["bg"]; INK = SET["ink"]
 
 
