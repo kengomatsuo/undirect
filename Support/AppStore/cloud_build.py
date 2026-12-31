@@ -57,6 +57,10 @@ def to_testers(number):
                    "--fail-on-invalid")["buildId"] for platform in ("IOS", "MAC_OS")]
     groups = [g for g in asc_api.call("GET", f"/v1/apps/{app}/betaGroups")["data"] if g["attributes"]["isInternalGroup"]]
     for g in groups:
+        # A build uploaded from this Mac reaches a group that sees all builds by itself, and Apple refuses adding it there.
+        if g["attributes"].get("hasAccessToAllBuilds") and all(asc_api.call("GET", f"/v1/builds/{b}/buildBetaDetail")["data"]["attributes"]["internalBuildState"] == "IN_BETA_TESTING" for b in builds):
+            print(f"build {number} ({len(builds)} platforms) is in TestFlight group {g['attributes']['name']}, which sees all builds", flush=True)
+            continue
         asc_api.call("POST", f"/v1/betaGroups/{g['id']}/relationships/builds",
                      {"data": [{"type": "builds", "id": b} for b in builds]})
         print(f"build {number} ({len(builds)} platforms) added to TestFlight group {g['attributes']['name']}", flush=True)
