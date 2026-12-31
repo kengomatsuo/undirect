@@ -20,8 +20,8 @@ account's workers.dev subdomain, the same site as the recorder). The trap pages'
 
 The Worker `tap-log` (`probe/worker.ts`, `probe/wrangler.jsonc`) runs every day at 02:23 UTC on a
 cron: it drives Chrome through Cloudflare Browser Run with the iPhone 15 screen and user agent
-(`probe/core.mjs`), four sites at a time on one browser so the run stays inside the free plan's
-10 browser minutes a day. Each site is opened, given time for its ads, scrolled, tapped on two
+(`probe/core.mjs`), two sites at a time on one browser, on Workers Paid with a five-minute
+CPU limit. Each site is opened, given time for its ads, scrolled, tapped on two
 blank spots and one in-site link and sent Back three times; every cross-site address a tab was sent
 to is recorded with the trick, the kind of site and where it went next. It also revisits the ad
 addresses in `web/_generator/scams.json` that carry an `entry` URL. The day goes into the D1

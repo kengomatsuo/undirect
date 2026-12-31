@@ -5,7 +5,7 @@
   "compatibility_date": "2026-11-29",
   // @cloudflare/playwright needs Node's APIs.
   "compatibility_flags": ["nodejs_compat"],
-  // Reached only through the site Worker's service binding and its own cron.
+  // The site Worker's service binding and the cron need no address; workers.dev stays on for the run by hand (POST /run with RUN_KEY).
   "workers_dev": true,
   "preview_urls": false,
   // Browser Run: the probe drives Chrome with an iPhone's screen and user agent.

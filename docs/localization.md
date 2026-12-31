@@ -1,6 +1,6 @@
 # Localization
 
-Fifty storefront languages plus English. Every locale is written from the screen,
+Fifty storefront languages, English among them. Every locale is written from the screen,
 never from the English string: `Support/i18n/brief-blind.json` describes each
 screen and moment without the source text, and each locale's draft in
 `Support/i18n/drafts/<code>.json` carries the string, a literal back-translation
