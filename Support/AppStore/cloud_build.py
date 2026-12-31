@@ -3,6 +3,7 @@
 
     python3 Support/AppStore/cloud_build.py          # start a run on origin/main, follow it, hand it to testers
     python3 Support/AppStore/cloud_build.py watch N  # follow run N to the end, then hand it to testers
+    python3 Support/AppStore/cloud_build.py testers N  # hand build N to testers, as after ./deploy.sh build, binary and mas
 
 The workflow archives iOS and macOS for App Store Connect; the builds land there
 as Xcode Cloud uploads them, numbered by the run. Push first: the run builds
@@ -64,5 +65,7 @@ def to_testers(number):
 if __name__ == "__main__":
     if sys.argv[1:2] == ["watch"]:
         watch(run_id(int(sys.argv[2])))
+    elif sys.argv[1:2] == ["testers"]:
+        to_testers(int(sys.argv[2]))
     else:
         watch(start())

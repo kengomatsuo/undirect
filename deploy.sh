@@ -126,7 +126,8 @@ mas() {
   # The archive registers its own Safari extension. A second copy can make
   # Safari swap extensions and wipe the owner's storage (2026-10-01).
   find "$BUILD_DIR" -name "Undirect.app" -type d -prune 2>/dev/null | while read -r app; do
-    pluginkit -r "$app/Contents/PlugIns/Undirect Extension.appex" 2>/dev/null
+    # pluginkit -r answers 1 for a copy it never registered, which under set -e left the archive's own copy registered.
+    pluginkit -r "$app/Contents/PlugIns/Undirect Extension.appex" 2>/dev/null || true
     # lsregister answers 1 for an app it never registered (-10814), which
     # failed the whole command after a good upload (2026-11-20).
     /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -u "$app" || true
