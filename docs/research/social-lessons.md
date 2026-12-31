@@ -34,7 +34,7 @@ Each: the rule, why, the source. Quotes are the owner's, a few words at most.
 ### Start from the buyer's pain, not the feature list
 
 7. **Posts start from how the buyer's pain feels, in their own words, not a feature tour.** "all of these are just like biographies ... You must have only thought about showing features ... never even try to start from the buyer's perspective." (7850f202 2026-11-20 15:53)
-8. **Use the niche's common words; drop words people do not search.** "stop locking on bank details ... They're not common words at all in this niche." Cutling copy leads with clipboard, copy paste, snippets, text replacement (docs/research/cutling-niche-language.md). (7850f202 2026-11-21 00:24; memory startup-link-replies-standing-go.md) **CONTRADICTS** the earlier pains-calendar rows and social-formats-2026.md's Threads example ("Where do you keep your bank number"), and the Indonesian Threads post "Capek nyari nomor rekening di Notes?": those predate this correction and must be rewritten.
+8. **Use the niche's common words; drop words people do not search.** "stop locking on bank details ... They're not common words at all in this niche." Cutling copy leads with clipboard, copy paste, snippets, text replacement (docs/research/cutling-niche-language.md). (7850f202 2026-11-21 00:24) **CONTRADICTS** the earlier pains-calendar rows and social-formats-2026.md's Threads example ("Where do you keep your bank number"), and the Indonesian Threads post "Capek nyari nomor rekening di Notes?": those predate this correction and must be rewritten.
 9. **Plain claims, never made-up quotes the reader has to decode.** The live sites carry plain pain headings ("An ad tab on every tap"); a remade film script that turned his plain lines into "some fucking riddle" was rejected. (c10b8409 brief; b390bd2c 2026-11-08 16:04)
 10. **Popular keywords beat accuracy in names and subtitles.** Asked about renaming Undirect: "WE CAN'T AFFORD TO BE ACCURATE BUT SACRIFICE VIEWS ... ADD THE AD TABS TO THE SUBTITLE". Result: name "Undirect - Tab & Popup Blocker", subtitle "Stop Safari redirects, ad tabs". (c4ca2fdd 2026-11-20 15:05; d543c67f peer 15:10)
 11. **Site words follow buyers' words too, not only the AI-facing files**, and each pain found becomes site copy, AI-file copy and the month's social plan at once. (c4ca2fdd 2026-11-20 14:30, 15:01)
@@ -49,7 +49,6 @@ Each: the rule, why, the source. Quotes are the owner's, a few words at most.
 
 ### Replies and threads
 
-17. **Keep replying to "drop your startup link" threads without asking each time (standing go, 2026-11-21).** Silence overnight angered him: "Why did you stop responding". (7850f202 2026-11-21 00:20; memory startup-link-replies-standing-go.md)
 18. **Match the thread's own reply format, one app per reply.** "They sent one link. You should have at least just put [Cutling] first and then wait several ... hours ... then [Undirect]." (7850f202 2026-11-21 00:24) Note: the voice transcript reads "Kotlin" for Cutling and "indirect" for Undirect.
 19. **No robot copying of others' first words, no "I'll be a customer" AI phrasing.** "you're just blatantly saying you're a robot copying other people exact first words now." Learn the shape from others, write your own words. (7850f202 2026-11-20 06:29, 06:51)
 
@@ -72,7 +71,7 @@ Each: the rule, why, the source. Quotes are the owner's, a few words at most.
 ### Working style
 
 33. **Work without stopping; don't wait on a yes he already gave.** "It's been 6 hours, I've been asleep. Why haven't you done anything?"; "stop stalling"; "STOP CHECKING JUST GOOOOOO". "Just fix all of them" / "go all" approves every gate, the storyboard included. (7850f202 2026-11-20 23:16; 0fd4a169 2026-11-20 07:01; memory just-fix-means-go.md)
-34. **But never act on his accounts beyond what he asked.** "I'm just asking for 2 drafts and you do all this unasked scheduling"; a YouTube edit made without asking angered him (briefs of the asg-videos chain). Posts, votes and comments need his go; the standing go covers startup-link replies only. (77e302a2 2026-11-20 03:35; 9b1a0aab, b641a045, 3888fba5, d65e2360 briefs) Destructive verbs ("erase") on his media are never assumed (9b1a0aab 2026-11-18 07:41).
+34. **But never act on his accounts beyond what he asked.** "I'm just asking for 2 drafts and you do all this unasked scheduling"; a YouTube edit made without asking angered him (briefs of the asg-videos chain). Posts, votes and comments need his go. (77e302a2 2026-11-20 03:35; 9b1a0aab, b641a045, 3888fba5, d65e2360 briefs) Destructive verbs ("erase") on his media are never assumed (9b1a0aab 2026-11-18 07:41).
 35. **Show him everything once, approve once, then run the whole calendar.** "give me everything and let me approve once and just go for the whole calendar." (7850f202 2026-11-21 01:44)
 36. **Tell him in the reply, with pictures; he cannot open .md files on his phone.** "I can't even see any of those MD files on my fucking phone." Also: when a schedule is already set, don't ask him to post it. (7850f202 2026-11-20 15:50) A "waits on you" list must show the drafts themselves, not name them (d384d51a 2026-11-18 08:28).
 37. **Do owner-side steps yourself when the tools allow**: "upload the logo yourself lazy ass"; leaving a page with a math check and closing it twice angered him. A CAPTCHA he must do stays open, named. (2b1d55a8 2026-11-20 14:14, 15:08)
@@ -103,7 +102,8 @@ docs/research/short-video-platforms.md (SV); both read 2026-11-20 in Chrome.
 
 - Hashtags: official best practice "no more than 2"; hashtags are not a ranking signal in the published For You code. House use: 0-1, only a tag people type (#buildinpublic on maker-story posts); write "Safari", "iPhone", "Mac" in plain words instead. (SF, help.x.com; github.com/xai-org/x-algorithm)
 - Ranking predicts reply, repost, quote, share, dwell and read-through ("posts that people read all the way through", Oct 2026 update); new authors get a boost; replies to accounts a viewer does not follow are filtered out of For You, so a reply is seen only inside its thread. (SF)
-- Links: Buffer found link posts from free accounts suppressed since March 2025; put the App Store or site link in our own first reply, not the main post (GUESS on the reply placement). (SF, buffer.com) **CONTRADICTS** practice: L1-L10 and the iPip posts went out with the link in the main post (social-posts.md); the "drop your link" replies must carry the link, since that is the thread's format.
+- Links: Buffer found link posts from free accounts suppressed since March 2025; put the App Store or site link in our own first reply, not the main post (GUESS on the reply placement). (SF, buffer.com) **CONTRADICTS** practice: L1-L10 and the iPip posts went out with the link in the main post (social-posts.md).
+- A post that starts with an @handle only reaches people who follow both accounts; start with the name ("Get Indie Apps (@getindieapps)..."). (7850f202 assistant 2026-11-20 13:33)
 - Text posts led engagement (3.56%) over images and video on X (Buffer 2026). (SF)
 - 280 characters on a free account; write the first 280 to stand alone. (SF)
 - Polls: 2-4 options of 25 characters, 5 minutes to 7 days; the poll asks about the buyer's life and the app comes in our reply under it. (social/pains-rewrite.md, help.x.com/en/using-x/x-polls)
@@ -197,17 +197,6 @@ docs/research/short-video-platforms.md (SV); both read 2026-11-20 in Chrome.
 - **CONTRADICTS rule 8**: cutling-voice-of-customer.md ("lead with ... the same address, bank details and replies"), its llms.txt query "save my address and bank details", social-posts.md drafts 2, 4, 17, 18, 22, 23, 25 (sent with "bank number" / "bank details" / "account number"), pains-rewrite.md CA/CC/I3, the pain films "c-bank-number.mp4" and promo-video-research.md Cutling rule 1 ("Could you send me your bank details?") all predate the owner's Nov 21 correction. Rewrite to the ranked words above. "Account details" or "account number" in a chat is the one natural form.
 
 ## 4. Replies and community threads
-
-### X "drop your startup link" threads (standing go since 2026-11-21)
-
-- Search X Latest for fresh "drop your startup link", "what are you building", "share your project", "promote your project URL" posts, under a day old, from accounts with real followers. A handful a day, spread out. (asg-social state, "X engagement"; memory startup-link-replies-standing-go.md)
-- Read the post and a few replies first; see whether the host answers each reply and in what shape. Hosts who answer each reply (@sl1ma4, @uzzy_dev1, @PitchProtocol) reward a first-person line with one concrete detail; threads of bare links (@anupamrjp, @Nehakathare) get a bare link and one line; threads where the host answers nobody get "name, one line, link card". (social-posts.md drafts 16, 17, 19, 21-25)
-- One app per reply, Cutling first, Undirect as a separate reply hours later, unless the thread asks for everything. (7850f202 2026-11-21 00:24; memory) **CONTRADICTS** what was sent on Nov 20-21: replies 18-25 each named both apps, after the session reasoned that X shows a card only for the first link and one app was being left out (7850f202 assistant 2026-11-20 10:28; owner then said "you decide, then go all"). His later word wins: one link, one app.
-- Owner's own framing that fit: "two small quality-of-life apps" (7850f202 2026-11-20 10:32).
-- Skip engagement-farm and follow-for-follow threads ("let's connect" trains, "fast payout"). (social-posts.md "More drafts", skipped list)
-- A post that starts with an @handle only reaches people who follow both accounts; start with the name ("Get Indie Apps (@getindieapps)..."). (7850f202 assistant 2026-11-20 13:33)
-- Vary every reply; never paste the same text twice; never mirror the first words of other replies. (7850f202 2026-11-20 06:51; asg-social state)
-- Log each reply URL in docs/plans/app-store-growth/social-posts.md. (memory)
 
 ### Comments on directories (MacPip, iPip, Product Hunt)
 
@@ -425,7 +414,6 @@ The `product-video` skill (~/.claude/skills/product-video/SKILL.md) holds the pi
 Each is the owner's call or waits on an outside event; none blocks writing the skill.
 
 1. **The 87-post calendar (P1-P87, three slots a day)**: he said "approve once and just go for the whole calendar" (7850f202 2026-11-21 01:44), then asked for this compilation first; the calendar is to be checked against these rules before his single go. The calendar (pains-calendar.md, ASG98) is already one app per post and mentions "bank" once; the older c-bank-number film and the drafts in social-posts.md still lead with it (rule 8).
-2. **Link placement on X**: research says link in our own first reply; every listing post so far carried it in the main post. Not measured on @monholtco. (section 2, X)
 3. **Meta AI label** on AI-voiced reels: required by Meta's rule, missing from the 10 Business Suite reels because the composer lacks it; adding it means the Instagram/Facebook apps. TikTok's label was declined by the owner. (5163fcd1)
 4. **Reddit**: dropped by him on 2026-11-21 ("never mind"); backlinks.md and undirect-105-launch.md still list Reddit replies as his to post. Board card ASG95 was opened then dropped.
 5. **Real hand-on-phone footage** for social films (research favours it; nobody has filmed it). Needs the owner or a recorded device. (storyboard-v2.md "Takes")
@@ -454,7 +442,7 @@ Each is the owner's call or waits on an outside event; none blocks writing the s
 | Safe area | Nov 21 00:46: films ignore safe areas | Nov 21 01:43: "forcing everything into the safe area" | Words and presses in the box, picture full-frame |
 | Accent colour | storyboard-v2 / RTX research: lime ON | Owner: Undirect red, Cutling green | Brand colours |
 | Discounts | "$3.99", "up to 50% / 20%/40%" | "not reducing how much the app is worth"; Black Friday only, $0.99 / $2.99 | Memory black-friday-sale-2026.md |
-| Posting permission | Nov 18: posts "up to you" | Nov 20: "STOP POSTING WITHOUT MY GO"; Nov 21: standing go for startup-link replies only | Latest: per-item or whole-calendar go; replies standing |
+| Posting permission | Nov 18: posts "up to you" | Nov 20: "STOP POSTING WITHOUT MY GO"; Nov 21: standing go for startup-link replies only | Latest: per-item or whole-calendar go; the standing go ended 18 Dec, and the owner writes every reply |
 | Gates | product-video skill: storyboard gate waits for approval | memory just-fix-means-go.md: "just fix all of them" approves every gate (6 hours lost) | His go covers the gate when given |
 | ASC campaigns | Owner: create campaigns in ASC | ASC "+" saves nothing; list fills from installs | Fix the links (done) |
 | Studio suggestions | Rule 16: use platform suggestions | Studio's chips too broad / off-topic | Use, then check each for fit |
@@ -464,7 +452,7 @@ Each is the owner's call or waits on an outside event; none blocks writing the s
 | Undirect icon file | asg-inbox-2 Gotchas: web/icon-512.png | Owner: never the flat icon | listing-icon.png |
 | Device staging | product-video skill 3D device; owner "3d model motion" | Apple marketing guidelines; storyboard-v2 full-bleed; research favours a real hand | Open (section 9.6) |
 | App Store preview content | Owner's hybrid with overlays | Apple: app content only, no hands | Built hybrid; untested |
-| X link placement | Research: link in a reply | All listing posts had it in the post | Open (9.2) |
+| X link placement | Research: link in a reply | All listing posts had it in the post | Settled: the link in our own reply |
 | Render machine | House CLAUDE.md, pains-content brief: Mac only | Owner used win-pc for renders | Open (9.13) |
 | Trusting peers | Rule 3: verify claims | Rule 48: don't stall distrusting another session | Verify fast, then act |
 
