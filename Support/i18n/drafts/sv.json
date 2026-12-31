@@ -21,6 +21,10 @@
       "s": "Öppna Safari-tillägg",
       "back": "Open Safari extensions"
     },
+    "app.setup.open_safari_button": {
+      "s": "Öppna Safari",
+      "back": "Open Safari"
+    },
     "app.welcome.heading": {
       "s": "Välkommen till Undirect",
       "back": "Welcome to Undirect"
@@ -180,6 +184,10 @@
     "app.settings.banner_toggle": {
       "s": "Notis på sidan",
       "back": "Notice on the page"
+    },
+    "app.settings.effects_toggle": {
+      "s": "Effekter på sidan",
+      "back": "Effects on the page"
     },
     "app.settings.policy_heading": {
       "s": "Mål utan regel",
@@ -350,8 +358,12 @@
       "back": "The page's own security settings block part of the script so protection is only partly active"
     },
     "ext.kind.click_catcher": {
-      "s": "Osynlig klickfälla",
-      "back": "Invisible click trap"
+      "s": "Länk lagd över sidan",
+      "back": "Link laid over the page"
+    },
+    "ext.method.click_catcher": {
+      "s": "Länk i helskärm",
+      "back": "Link in full screen"
     },
     "ext.kind.overlay": {
       "s": "Genomskinligt lager",

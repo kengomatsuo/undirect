@@ -21,6 +21,10 @@
       "s": "Safari ਐਕਸਟੈਂਸ਼ਨਾਂ ਖੋਲ੍ਹੋ",
       "back": "Open Safari extensions"
     },
+    "app.setup.open_safari_button": {
+      "s": "Safari ਖੋਲ੍ਹੋ",
+      "back": "Open Safari"
+    },
     "app.welcome.heading": {
       "s": "ਅਨਡਾਇਰੈਕਟ ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ",
       "back": "Welcome to Undirect"
@@ -180,6 +184,10 @@
     "app.settings.banner_toggle": {
       "s": "ਪੰਨੇ 'ਤੇ ਸੂਚਨਾ",
       "back": "Notice on the page"
+    },
+    "app.settings.effects_toggle": {
+      "s": "ਪੇਜ ਉੱਤੇ ਇਫੈਕਟ",
+      "back": "Effects on the page"
     },
     "app.settings.policy_heading": {
       "s": "ਨਿਯਮ ਤੋਂ ਬਿਨਾਂ ਮੰਜ਼ਿਲਾਂ",
@@ -350,8 +358,12 @@
       "back": "This page's own security settings block part of the script so protection is partial"
     },
     "ext.kind.click_catcher": {
-      "s": "ਅਦਿੱਖ ਕਲਿੱਕ ਜਾਲ",
-      "back": "Invisible click trap"
+      "s": "ਪੰਨੇ ਉੱਤੇ ਰੱਖਿਆ ਲਿੰਕ",
+      "back": "Link placed on the page"
+    },
+    "ext.method.click_catcher": {
+      "s": "ਪੂਰੀ-ਸਕ੍ਰੀਨ ਲਿੰਕ",
+      "back": "Full-screen link"
     },
     "ext.kind.overlay": {
       "s": "ਪਾਰਦਰਸ਼ੀ ਪਰਤ",

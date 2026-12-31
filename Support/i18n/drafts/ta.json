@@ -21,6 +21,10 @@
       "s": "Safari நீட்டிப்புகளைத் திற",
       "back": "Open Safari extensions"
     },
+    "app.setup.open_safari_button": {
+      "s": "Safari-ஐத் திற",
+      "back": "Open Safari"
+    },
     "app.welcome.heading": {
       "s": "அன்டைரக்டுக்கு வரவேற்கிறோம்",
       "back": "Welcome to Undirect"
@@ -180,6 +184,10 @@
     "app.settings.banner_toggle": {
       "s": "பக்கத்தில் அறிவிப்பு",
       "back": "Notice on the page"
+    },
+    "app.settings.effects_toggle": {
+      "s": "பக்கத்தில் விளைவுகள்",
+      "back": "Effects on the page"
     },
     "app.settings.policy_heading": {
       "s": "விதி இல்லாத இலக்குகள்",
@@ -350,8 +358,12 @@
       "back": "This page's own security settings block part of the script so protection is partial"
     },
     "ext.kind.click_catcher": {
-      "s": "கண்ணுக்குத் தெரியாத கிளிக் பொறி",
-      "back": "Invisible click trap"
+      "s": "பக்கத்தின் மேல் வைத்த இணைப்பு",
+      "back": "Link placed on top of the page"
+    },
+    "ext.method.click_catcher": {
+      "s": "முழுத்திரை இணைப்பு",
+      "back": "Full-screen link"
     },
     "ext.kind.overlay": {
       "s": "வெளிப்படையான அடுக்கு",

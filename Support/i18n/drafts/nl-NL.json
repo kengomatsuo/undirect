@@ -26,6 +26,11 @@
       "back": "Open Safari extensions",
       "why": "Names the exact action; works verbatim on both screens."
     },
+    "app.setup.open_safari_button": {
+      "s": "Open Safari",
+      "back": "Open Safari",
+      "why": "Same verb form as the button that opens Safari's extension settings."
+    },
     "app.welcome.heading": {
       "s": "Welkom bij Undirect",
       "back": "Welcome to Undirect",
@@ -225,6 +230,11 @@
       "s": "Melding op pagina",
       "back": "Note on page",
       "why": "Matches the vocabulary term note in the page."
+    },
+    "app.settings.effects_toggle": {
+      "s": "Effecten op de pagina",
+      "back": "Effects on the page",
+      "why": "Reads alongside the page note toggle above it, naming what is drawn on the page."
     },
     "app.settings.policy_heading": {
       "s": "Standaardbeleid voor nieuwe bestemmingen",
@@ -437,9 +447,14 @@
       "why": "Frames it as this page's own limitation, not a bug."
     },
     "ext.kind.click_catcher": {
-      "s": "Onzichtbare klikval",
-      "back": "Invisible click trap",
-      "why": "Terse noun-phrase tag matching its sibling kind tags."
+      "s": "Link over de pagina",
+      "back": "Link over the page",
+      "why": "Over de pagina says where it sits; some are drawn, so not onzichtbaar."
+    },
+    "ext.method.click_catcher": {
+      "s": "Link over het hele scherm",
+      "back": "Link over the whole screen",
+      "why": "Same over het hele scherm as the overlay subtitle, naming a link."
     },
     "ext.kind.overlay": {
       "s": "Onzichtbare laag",

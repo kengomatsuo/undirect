@@ -21,6 +21,10 @@
       "s": "Avaa Safarin laajennukset",
       "back": "Open Safari's extensions"
     },
+    "app.setup.open_safari_button": {
+      "s": "Avaa Safari",
+      "back": "Open Safari"
+    },
     "app.welcome.heading": {
       "s": "Tervetuloa Undirectiin",
       "back": "Welcome to Undirect"
@@ -180,6 +184,10 @@
     "app.settings.banner_toggle": {
       "s": "Ilmoitus sivulla",
       "back": "Notice on the page"
+    },
+    "app.settings.effects_toggle": {
+      "s": "Tehosteet sivulla",
+      "back": "Effects on the page"
     },
     "app.settings.policy_heading": {
       "s": "Kohteet ilman sääntöä",
@@ -350,8 +358,12 @@
       "back": "The page's own security policy blocks part of the script so protection is only partial"
     },
     "ext.kind.click_catcher": {
-      "s": "Näkymätön napsautuspyydys",
-      "back": "Invisible click trap"
+      "s": "Sivun päälle asetettu linkki",
+      "back": "Link placed on top of the page"
+    },
+    "ext.method.click_catcher": {
+      "s": "Koko näytön linkki",
+      "back": "Whole-screen link"
     },
     "ext.kind.overlay": {
       "s": "Läpinäkyvä kerros",

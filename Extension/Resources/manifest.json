@@ -25,6 +25,7 @@
       "js": [
         "lib/site.js",
         "lib/navigation.js",
+        "lib/cover.js",
         "sites/recipes.js",
         "content/fx.js",
         "content/guard.js"
@@ -33,14 +34,16 @@
         "<all_urls>"
       ],
       "run_at": "document_start",
-      "all_frames": true
+      "all_frames": true,
+      "match_about_blank": true
     }
   ],
   "web_accessible_resources": [
     {
       "resources": [
         "content/bridge.js",
-        "lib/site.js"
+        "lib/site.js",
+        "lib/cover.js"
       ],
       "matches": [
         "<all_urls>"

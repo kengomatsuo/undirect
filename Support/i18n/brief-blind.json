@@ -1,5 +1,5 @@
 {
-  "product": "Undirect is a Safari web extension for Mac, iPhone and iPad, with a small\ncompanion app. It stops the tricks pages use to take a click that was not meant\nfor them: an invisible layer laid over the page, a link whose destination\nchanges between the press and the release, a pop-up window or new tab opened to\nsomewhere else, and a same-tab redirect fired the moment a press lands. The\nguard only watches sites the person has switched it on for, one at a time, from\nthe Undirect button in Safari's toolbar. Every outside destination a watched\npage reaches for becomes a row the person can allow or block, for that one site\nor for every site. The Mac app lets them review and edit those rows; the\niPhone/iPad app can only show them and turn a site's watching off, because iOS\ngives a container app no way to message its own extension. The audience is\nordinary Safari users protecting their own browsing, not IT admins, so the tone\nthroughout is plain, calm and matter-of-fact: it reports what happened and what\nthe person can do next, never alarms them or explains how the trick works\ntechnically.",
+  "product": "Undirect is a Safari web extension for Mac, iPhone and iPad, with a small\ncompanion app. It stops the tricks pages use to take a click that was not meant\nfor them: a layer laid over the page, see-through or drawn\nto look like it, a link whose destination\nchanges between the press and the release, a pop-up window or new tab opened to\nsomewhere else, and a same-tab redirect fired the moment a press lands. The\nguard only watches sites the person has switched it on for, one at a time, from\nthe Undirect button in Safari's toolbar. Every outside destination a watched\npage reaches for becomes a row the person can allow or block, for that one site\nor for every site. The Mac app lets them review and edit those rows; the\niPhone/iPad app can only show them and turn a site's watching off, because iOS\ngives a container app no way to message its own extension. The audience is\nordinary Safari users protecting their own browsing, not IT admins, so the tone\nthroughout is plain, calm and matter-of-fact: it reports what happened and what\nthe person can do next, never alarms them or explains how the trick works\ntechnically.",
   "vocabulary": [
     {
       "concept": "guard",
@@ -43,7 +43,7 @@
     },
     {
       "concept": "kind",
-      "meaning": "which specific trick was used for one attempt - e.g. an invisible click-catcher, a link swapped mid-press, a pop-up window, a redirect - shown as a short label per row"
+      "meaning": "which specific trick was used for one attempt - e.g. a link laid over the page, a link swapped mid-press, a pop-up window, a redirect - shown as a short label per row"
     },
     {
       "concept": "note in the page / page note",
@@ -117,6 +117,17 @@
       "budget": "Prominent full-width button, ~24-30 chars, one line, no wrapping",
       "register": "The app's own voice describing its own state to the person who owns the device, in the same register macOS System Settings and iOS Settings use: plain, factual, second person implied rather than stated.",
       "notes": "Shared component (OpenExtensionsButton) used from two screens (SetupView and WelcomeView) - one string must fit both contexts."
+    },
+    {
+      "id": "app.setup.open_safari_button",
+      "surface": "app",
+      "file": "App/SetupView.swift",
+      "role": "button",
+      "screen": "Setup screen and Welcome sheet, the one prominent action button, on systems where the app cannot open Safari's extension settings directly",
+      "moment": "The person is on the setup screen or the first-run welcome sheet on an older system; the full-width button only opens Safari itself, and the text above it says where to turn the extension on.",
+      "says": "Name the single action this button performs: open the Safari app.",
+      "budget": "Prominent full-width button, ~24-30 chars, one line",
+      "notes": "Takes the place of app.setup.open_button where the settings pane cannot be opened; keep the same imperative or noun form as that button."
     },
     {
       "id": "app.welcome.heading",
@@ -552,6 +563,17 @@
       "says": "Label the toggle that controls whether a small banner/note is drawn directly on a web page itself when the guard stops something there - separate from and in addition to the popup's own record of it.",
       "budget": "Toggle row label, ~3 words, one line",
       "notes": "This is the app-side counterpart to the extension's setting_banner; both control the same underlying feature and should read consistently to the user, though they are separate translation units."
+    },
+    {
+      "id": "app.settings.effects_toggle",
+      "surface": "app",
+      "file": "App/SettingsView.swift",
+      "role": "toggle label",
+      "screen": "Settings screen, toggle under the page note toggle, for whether the guard draws a short effect on the page itself where it stopped something",
+      "moment": "The person is on the settings screen, in the same group as the page note toggle, and reaches a toggle for the brief visual effects drawn on the web page when the guard stops something there: a layer breaking apart, a burst where a pop-up was refused.",
+      "says": "Label the toggle that turns on or off the short visual effects drawn on the web page itself when the guard stops something.",
+      "budget": "Toggle row label, ~3 words, one line",
+      "notes": "App-side counterpart to ext.setting.effects; same underlying setting, separate translation unit, should read consistently with it and with app.settings.banner_toggle beside it."
     },
     {
       "id": "app.settings.policy_heading",
@@ -1044,10 +1066,21 @@
       "file": "Extension/Resources/popup/popup.js",
       "role": "label",
       "screen": "Popup, one of several short 'kind' tags shown inside a destination row's detail line, describing which specific trick was used",
-      "moment": "The person reads a row's small detail text and sees, among other fragments, a short label naming the specific trick that was caught - in this case, an invisible clickable element placed over the page.",
-      "says": "Name, as a short tag, the specific trick of an invisible clickable element (a link or a form) placed over the page to catch a press aimed at something else.",
+      "moment": "The person reads a row's small detail text and sees, among other fragments, a short label naming the specific trick that was caught: in this case, a link or form the page laid over itself like a screen, either see-through or drawn to look like the page's own controls (a video's poster and play button, for instance), so that a press meant for what lies beneath went to it instead.",
+      "says": "Name, as a short tag, a clickable element (a link or a form) the page laid over itself as a screen, whether see-through or painted to look like part of the page, that catches a press aimed at something else.",
       "budget": "Inline tag within a comma-joined list, ~2-3 words",
-      "notes": "Appears comma-joined with other kind_* tags in one detail line, e.g. 'Invisible click catcher, Pop-up window.' - keep it terse and noun-phrase shaped like its siblings."
+      "notes": "Appears comma-joined with other kind_* tags in one detail line, next to tags such as the pop-up window one; keep it terse and noun-phrase shaped like its siblings. Name it as a link sitting over the page, never as something invisible, since a drawn one is plainly visible. Keep it apart from ext.kind.overlay, which is any see-through element over the page and not itself a link."
+    },
+    {
+      "id": "ext.method.click_catcher",
+      "surface": "extension",
+      "file": "Extension/Resources/popup/popup.js",
+      "role": "label",
+      "screen": "Popup, the subtitle under a stopped trap's row naming how the trick was built, for the same trap as ext.kind.click_catcher",
+      "moment": "The person sees a row for a trap Undirect stopped on the page itself; under its title a short subtitle names the method: one link stretched across the whole screen on top of the page, so a press anywhere lands on it.",
+      "says": "Name, in a few words, the method: a single link spread across the whole screen over the page, see-through or drawn to look like the page.",
+      "budget": "Row subtitle, ~2-4 words",
+      "notes": "Sibling of the overlay trap's subtitle, a full-screen see-through layer that is not a link: this one must say it is a link. Never call it invisible."
     },
     {
       "id": "ext.kind.overlay",

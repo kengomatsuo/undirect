@@ -27,6 +27,7 @@ tests/popup.js
 tests/site.js
 .ads/
 tests/navigation.js
+tests/cover.js
 
 # App Store Connect keys and fastlane output (the key lives outside this repo)
 *.p8

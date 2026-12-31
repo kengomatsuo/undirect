@@ -26,6 +26,11 @@
       "back": "Open Extension Settings",
       "why": "Fits the width budget; Safari is dropped since both screens are already about Safari."
     },
+    "app.setup.open_safari_button": {
+      "s": "Buka Safari",
+      "back": "Open Safari",
+      "why": "Same verb form as the button that opens Safari's extension settings."
+    },
     "app.welcome.heading": {
       "s": "Selamat Datang di Undirect",
       "back": "Welcome to Undirect",
@@ -225,6 +230,11 @@
       "s": "Catatan di Halaman",
       "back": "Note on the page",
       "why": "Names the on-page banner, separate from the popup's own record."
+    },
+    "app.settings.effects_toggle": {
+      "s": "Efek di halaman",
+      "back": "Effects on the page",
+      "why": "Reads alongside the page note toggle above it, naming what is drawn on the page."
     },
     "app.settings.policy_heading": {
       "s": "Kebijakan untuk Tujuan Baru",
@@ -437,9 +447,14 @@
       "why": "Names it as a limitation of this one page, not a bug or a setting to fix."
     },
     "ext.kind.click_catcher": {
-      "s": "Penangkap Klik Tersembunyi",
-      "back": "Hidden click catcher",
-      "why": "Short noun-phrase tag for the invisible clickable element trick."
+      "s": "Tautan di Atas Halaman",
+      "back": "Link on Top of the Page",
+      "why": "Title Case like the other tags; says a link sits on the page, not that it hides."
+    },
+    "ext.method.click_catcher": {
+      "s": "Tautan Layar Penuh",
+      "back": "Full-Screen Link",
+      "why": "Pairs with Hamparan Layar Penuh and names a tautan."
     },
     "ext.kind.overlay": {
       "s": "Lapisan Transparan",

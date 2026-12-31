@@ -21,6 +21,10 @@
       "s": "Safari എക്സ്റ്റൻഷനുകൾ തുറക്കുക",
       "back": "Open Safari extensions"
     },
+    "app.setup.open_safari_button": {
+      "s": "Safari തുറക്കുക",
+      "back": "Open Safari"
+    },
     "app.welcome.heading": {
       "s": "അൺഡയറക്ടിലേക്ക് സ്വാഗതം",
       "back": "Welcome to Undirect"
@@ -180,6 +184,10 @@
     "app.settings.banner_toggle": {
       "s": "പേജിൽ അറിയിപ്പ്",
       "back": "Notice on the page"
+    },
+    "app.settings.effects_toggle": {
+      "s": "പേജിലെ ഇഫക്റ്റുകൾ",
+      "back": "Effects on the page"
     },
     "app.settings.policy_heading": {
       "s": "നിയമമില്ലാത്ത ലക്ഷ്യസ്ഥാനങ്ങൾ",
@@ -350,8 +358,12 @@
       "back": "This page's own security settings block part of the script so protection is only partial"
     },
     "ext.kind.click_catcher": {
-      "s": "അദൃശ്യ ക്ലിക്ക് കെണി",
-      "back": "Invisible click trap"
+      "s": "പേജിന് മുകളിൽ വെച്ച ലിങ്ക്",
+      "back": "Link placed on top of the page"
+    },
+    "ext.method.click_catcher": {
+      "s": "പൂർണ്ണസ്ക്രീൻ ലിങ്ക്",
+      "back": "Full-screen link"
     },
     "ext.kind.overlay": {
       "s": "സുതാര്യ പാളി",

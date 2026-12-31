@@ -26,6 +26,11 @@
       "back": "Open Safari extensions",
       "why": "Names the real destination (Extensions pane) and works verbatim on both screens."
     },
+    "app.setup.open_safari_button": {
+      "s": "Ouvrir Safari",
+      "back": "Open Safari",
+      "why": "Same verb form as the button that opens Safari's extension settings."
+    },
     "app.welcome.heading": {
       "s": "Bienvenue dans Undirect",
       "back": "Welcome to Undirect",
@@ -225,6 +230,11 @@
       "s": "Note sur la page",
       "back": "Note on the page",
       "why": "Matches the vocabulary's \"note in the page\" concept, feminine for state agreement."
+    },
+    "app.settings.effects_toggle": {
+      "s": "Effets sur la page",
+      "back": "Effects on the page",
+      "why": "Reads alongside the page note toggle above it, naming what is drawn on the page."
     },
     "app.settings.policy_heading": {
       "s": "Politique par défaut",
@@ -437,9 +447,14 @@
       "why": "Names it as a limitation of this one page, not a bug."
     },
     "ext.kind.click_catcher": {
-      "s": "Capteur invisible",
-      "back": "Invisible catcher",
-      "why": "Short tag for the comma-joined list, names a clickable invisible element."
+      "s": "Lien posé sur la page",
+      "back": "Link placed on the page",
+      "why": "Posé sur says it sits over the page; nothing claims it is invisible."
+    },
+    "ext.method.click_catcher": {
+      "s": "Lien plein écran",
+      "back": "Full-screen link",
+      "why": "Echoes Calque plein écran from the overlay subtitle, with lien instead of calque."
     },
     "ext.kind.overlay": {
       "s": "Couche transparente",

@@ -26,6 +26,11 @@
       "back": "Open settings of-extensions",
       "why": "Short imperative button label, standard Polish Apple button convention."
     },
+    "app.setup.open_safari_button": {
+      "s": "Otwórz Safari",
+      "back": "Open Safari",
+      "why": "Same verb form as the button that opens Safari's extension settings."
+    },
     "app.welcome.heading": {
       "s": "Witaj w Undirect",
       "back": "Welcome in Undirect",
@@ -225,6 +230,11 @@
       "s": "Komunikat na stronie",
       "back": "Message on the page",
       "why": "Names the optional on-page note, separate from the popup's own record."
+    },
+    "app.settings.effects_toggle": {
+      "s": "Efekty na stronie",
+      "back": "Effects on the page",
+      "why": "Reads alongside the page note toggle above it, naming what is drawn on the page."
     },
     "app.settings.policy_heading": {
       "s": "Domyślnie dla celów bez reguły",
@@ -437,9 +447,14 @@
       "why": "Names it as this page's own limitation, not a bug — matches the brief's framing."
     },
     "ext.kind.click_catcher": {
-      "s": "Niewidoczna pułapka na kliknięcie",
-      "back": "Invisible click trap",
-      "why": "Short tag for an invisible clickable element placed over the page."
+      "s": "Link nałożony na stronę",
+      "back": "Link laid onto the page",
+      "why": "Nałożony na says laid over; nothing claims it is invisible, since some are drawn."
+    },
+    "ext.method.click_catcher": {
+      "s": "Link na cały ekran",
+      "back": "Link over the whole screen",
+      "why": "Same na cały ekran as Nakładka na cały ekran."
     },
     "ext.kind.overlay": {
       "s": "Przezroczysta warstwa",

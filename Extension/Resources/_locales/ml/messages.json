@@ -172,8 +172,8 @@
     "description": "Shown when the page CSP stopped the page-world script."
   },
   "kind_click_catcher": {
-    "message": "അദൃശ്യ ക്ലിക്ക് കെണി",
-    "description": "A transparent form or link laid over the page."
+    "message": "പേജിന് മുകളിൽ വെച്ച ലിങ്ക്",
+    "description": "A link or form laid over the page as a screen, see-through or drawn to look like the page."
   },
   "kind_overlay": {
     "message": "സുതാര്യ പാളി",
@@ -292,7 +292,7 @@
     "description": "Tooltip of popup_stop."
   },
   "method_click_catcher": {
-    "message": "അദൃശ്യ ലിങ്ക് പാളി",
+    "message": "പൂർണ്ണസ്ക്രീൻ ലിങ്ക്",
     "description": "Row subtitle: the method, two to four words, for kind_click_catcher."
   },
   "method_overlay": {

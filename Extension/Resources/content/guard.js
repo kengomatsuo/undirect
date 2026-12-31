@@ -8,8 +8,8 @@
   if (!api?.runtime) return;
 
   const Site = globalThis.UndirectSite;
+  const Cover = globalThis.UndirectCover;
 
-  const COVERAGE = 0.55;      // share of the viewport that makes a node a screen
   const HOVER_MS = 40;        // gap between hover hit-tests
   const FORWARD_MS = 350;     // wait for the browser's own click before forwarding
   const BACK_MS = 700;        // popstate to navigation, for the back hijack
@@ -21,7 +21,7 @@
     enabled: true, sweep: true, veto: true, recipes: true, banner: true, effects: true,
     policy: "block", mode: "watched",
   };
-  const site = location.hostname;
+  const site = Cover.siteOf(window);
   const siteBase = Site.baseDomain(site);
 
   let table = { policy: "block", everywhere: {}, here: {} };
@@ -55,14 +55,7 @@
     return t === "_blank" || t === "blank";
   };
 
-  function coverage(rect) {
-    const area = innerWidth * innerHeight;
-    if (area <= 0) return 0; // a hidden tab measures zero, and 0/0 is not "huge"
-    const w = Math.min(rect.right, innerWidth) - Math.max(rect.left, 0);
-    const h = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
-    if (w <= 0 || h <= 0) return 0;
-    return (w * h) / area;
-  }
+  const huge = (el) => Cover.coverage(el.getBoundingClientRect()) >= Cover.COVERAGE;
 
   function paintsNothing(el) {
     const s = getComputedStyle(el);
@@ -96,16 +89,18 @@
 
   // The _blank form or anchor this node sits in, if any.
   function blankAncestor(el) {
-    let node = el;
-    for (let depth = 0; node?.nodeType === 1 && depth < 4; depth++) {
-      const tag = node.tagName;
-      if ((tag === "FORM" || tag === "A") && blankTarget(node)) return node;
-      if (tag === "INPUT" && node.type === "submit" && blankTarget(node.form)) {
-        return node.form;
-      }
-      node = node.parentElement;
-    }
+    const node = el?.closest?.("a, form");
+    if (node && blankTarget(node)) return node;
+    if (el?.tagName === "INPUT" && el.type === "submit" && blankTarget(el.form)) return el.form;
     return null;
+  }
+
+  // A link round a poster shows the poster though it paints nothing itself, and taking it away loses the page's own click; F judges that one.
+  function showsNothing(node) {
+    if (parseFloat(getComputedStyle(node).opacity) < 0.05) return true;
+    if (node.textContent.trim() !== "") return false;
+    if (node.querySelector("img, picture, video, canvas, iframe, embed, object, svg")) return false;
+    return [node, ...node.querySelectorAll("*")].every(paintsNothing);
   }
 
   // ---------------------------------------------------------------- the record
@@ -424,6 +419,8 @@
         sized: !!sized,
         because: because || undefined,
         site: siteBase,
+        // The background sends the note to the top page for a stop in a frame.
+        inFrame: window.top !== window,
       });
     } catch (e) {
       // the background page is gone; the veto already happened
@@ -437,9 +434,7 @@
   // navigation, so the two have to be put side by side there: a press aimed at
   // this site followed by a trip to another one is the press being taken.
   function pressed(target) {
-    const link = target?.closest?.("a[href], area[href]");
-    const form = target?.closest?.("form[action]");
-    const where = link?.href || form?.action || "";
+    const where = Cover.aim(target);
     try {
       api.runtime.sendMessage({
         type: "undirect:tap",
@@ -491,11 +486,11 @@
       const blank = blankAncestor(hit);
       const node = blank ?? hit;
       if (node === document.body || node === document.documentElement) break;
-      if (coverage(node.getBoundingClientRect()) < COVERAGE) {
+      if (!huge(node)) {
         cleared.add(hit);
         break;
       }
-      if (!paintsNothing(node)) {
+      if (blank ? !showsNothing(node) : !paintsNothing(node)) {
         cleared.add(hit);
         break;
       }
@@ -682,7 +677,7 @@
       if (!active || !settings.veto) return;
       const form = e.target;
       if (!blankTarget(form)) return;
-      if (coverage(form.getBoundingClientRect()) < COVERAGE) return;
+      if (!huge(form)) return;
       if (!paintsNothing(form)) return;
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -691,6 +686,28 @@
         kind: "click-catcher",
         host: hostOf(form.action),
         url: form.action,
+        blocked: true,
+        learn: true,
+      });
+    },
+    true
+  );
+
+  // F. A link laid over the page as a screen (lib/cover.js): what the person
+  // aimed at is what it draws, so it is not followed. Only the link's own
+  // default is refused: primesrc.me's handler on that link starts the film.
+  addEventListener(
+    "click",
+    (e) => {
+      if (!active || !settings.veto || !e.isTrusted) return;
+      const link = Cover.cover(e.target);
+      if (!link) return;
+      e.preventDefault();
+      fx("shatter", { rect: link.getBoundingClientRect(), ...lastPress });
+      seen({
+        kind: "click-catcher",
+        host: hostOf(link.href),
+        url: link.href,
         blocked: true,
         learn: true,
       });
@@ -817,20 +834,22 @@
 
   // ---------------------------------------------------------------- start-up
 
-  // site.js goes in first and its load event says so, which beats relying on
-  // the order two dynamically inserted scripts happen to run in.
+  // Each file goes in once the one before it says it has loaded, which beats
+  // relying on the order dynamically inserted scripts happen to run in.
   function injectBridge() {
-    const lib = document.createElement("script");
-    lib.src = api.runtime.getURL("lib/site.js");
-    lib.addEventListener("load", () => {
-      lib.remove();
+    const chain = (paths, last) => {
       const el = document.createElement("script");
-      el.src = api.runtime.getURL("content/bridge.js");
-      el.dataset.table = JSON.stringify(table);
-      el.addEventListener("load", () => el.remove());
+      el.src = api.runtime.getURL(paths[0]);
+      if (paths.length === 1) last(el);
+      el.addEventListener("load", () => {
+        el.remove();
+        if (paths.length > 1) chain(paths.slice(1), last);
+      });
       (document.head ?? document.documentElement).appendChild(el);
+    };
+    chain(["lib/site.js", "lib/cover.js", "content/bridge.js"], (el) => {
+      el.dataset.table = JSON.stringify(table);
     });
-    (document.head ?? document.documentElement).appendChild(lib);
   }
 
   function applyRecipes() {
@@ -864,13 +883,14 @@
 
   // A carried note is drawn even on a site the guard is not on, since the
   // stop happened on the page before and the person's own link brought them here.
-  async function stoppedElsewhere({ kind, base, carried, count, offer }) {
+  async function stoppedElsewhere({ kind, base, carried, count, offer, drawn }) {
     await ready;
     if (window.top !== window || settings.enabled === false) return;
     if (!active && !carried) return;
     if (!document.body) await new Promise((done) => document.addEventListener("DOMContentLoaded", done, { once: true }));
     if (carried) return showNote(kind, base, { count, offer });
     showNote(kind, base);
+    if (drawn) return; // the frame it happened in drew it
     if (kind === "pop-tab") fx("burst", lastPress);
     else fx("field");
   }
@@ -954,7 +974,9 @@
     started();
     if (!active) return;
     applyRecipes();
-    injectBridge();
+    // An about:blank frame's window is its maker's to script, and the maker's
+    // page-world half already guards it (bridge.js guardWindow).
+    if (location.protocol !== "about:") injectBridge();
   }
 
   start();

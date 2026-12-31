@@ -21,6 +21,10 @@
       "s": "Buka sambungan Safari",
       "back": "Open Safari extensions"
     },
+    "app.setup.open_safari_button": {
+      "s": "Buka Safari",
+      "back": "Open Safari"
+    },
     "app.welcome.heading": {
       "s": "Selamat datang ke Undirect",
       "back": "Welcome to Undirect"
@@ -180,6 +184,10 @@
     "app.settings.banner_toggle": {
       "s": "Notis pada halaman",
       "back": "Notice on the page"
+    },
+    "app.settings.effects_toggle": {
+      "s": "Kesan pada halaman",
+      "back": "Effects on the page"
     },
     "app.settings.policy_heading": {
       "s": "Destinasi tanpa peraturan",
@@ -350,8 +358,12 @@
       "back": "This page's security settings block part of the script, so protection here is only partial."
     },
     "ext.kind.click_catcher": {
-      "s": "Perangkap klik tidak kelihatan",
-      "back": "Invisible click trap"
+      "s": "Pautan di atas halaman",
+      "back": "Link on top of the page"
+    },
+    "ext.method.click_catcher": {
+      "s": "Pautan skrin penuh",
+      "back": "Full-screen link"
     },
     "ext.kind.overlay": {
       "s": "Lapisan lutsinar",

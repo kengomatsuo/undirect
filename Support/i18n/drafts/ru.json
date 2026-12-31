@@ -26,6 +26,11 @@
       "back": "Open extensions settings",
       "why": "Apple's own term for the pane ('Расширения'); works verbatim on both the setup screen and the welcome sheet"
     },
+    "app.setup.open_safari_button": {
+      "s": "Открыть Safari",
+      "back": "Open Safari",
+      "why": "Same verb form as the button that opens Safari's extension settings."
+    },
     "app.welcome.heading": {
       "s": "Добро пожаловать в Андирект",
       "back": "Welcome to Undirect",
@@ -225,6 +230,11 @@
       "s": "Заметка на странице",
       "back": "Note on the page",
       "why": "vocabulary term for the on-page banner, separate from the popup's own record"
+    },
+    "app.settings.effects_toggle": {
+      "s": "Эффекты на странице",
+      "back": "Effects on the page",
+      "why": "Reads alongside the page note toggle above it, naming what is drawn on the page."
     },
     "app.settings.policy_heading": {
       "s": "Политика по умолчанию",
@@ -437,9 +447,14 @@
       "why": "names this as a limitation of the one page, not a bug or a setting to fix"
     },
     "ext.kind.click_catcher": {
-      "s": "Невидимая ловушка",
-      "back": "Invisible trap",
-      "why": "terse noun-phrase tag, reads naturally in a comma-joined list of kind tags"
+      "s": "Ссылка поверх страницы",
+      "back": "Link on top of the page",
+      "why": "Поверх says it sits on the page; some are drawn, so not невидимая."
+    },
+    "ext.method.click_catcher": {
+      "s": "Ссылка на весь экран",
+      "back": "Link over the whole screen",
+      "why": "Same на весь экран as the overlay subtitle."
     },
     "ext.kind.overlay": {
       "s": "Прозрачный слой",

@@ -26,6 +26,11 @@
       "back": "Open Extensions of Safari",
       "why": "Nombra el panel del sistema tal cual Apple lo llama; imperativo sin pronombre, funciona en las dos pantallas."
     },
+    "app.setup.open_safari_button": {
+      "s": "Abrir Safari",
+      "back": "Open Safari",
+      "why": "Same verb form as the button that opens Safari's extension settings."
+    },
     "app.welcome.heading": {
       "s": "Bienvenido a Undirect",
       "back": "Welcome to Undirect",
@@ -225,6 +230,11 @@
       "s": "Aviso en la página",
       "back": "Notice on the page",
       "why": "Nombra el aviso visible en la propia web, distinto del registro del popup."
+    },
+    "app.settings.effects_toggle": {
+      "s": "Efectos en la página",
+      "back": "Effects on the page",
+      "why": "Reads alongside the page note toggle above it, naming what is drawn on the page."
     },
     "app.settings.policy_heading": {
       "s": "Qué hacer sin una regla",
@@ -437,9 +447,14 @@
       "why": "Explica la limitación de esta página concreta, no un fallo de la extensión."
     },
     "ext.kind.click_catcher": {
-      "s": "Trampa invisible",
-      "back": "Invisible trap",
-      "why": "Etiqueta corta para un elemento clicable invisible superpuesto a la página."
+      "s": "Enlace sobre la página",
+      "back": "Link over the page",
+      "why": "Names a link on top of the page; some are drawn, so nothing about being invisible."
+    },
+    "ext.method.click_catcher": {
+      "s": "Enlace a pantalla completa",
+      "back": "Full-screen link",
+      "why": "Same a pantalla completa as the overlay subtitle, with enlace to set it apart."
     },
     "ext.kind.overlay": {
       "s": "Capa transparente",

@@ -21,6 +21,10 @@
       "s": "Safari ಎಕ್ಸ್‌ಟೆನ್ಶನ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ",
       "back": "Open Safari extensions"
     },
+    "app.setup.open_safari_button": {
+      "s": "Safari ತೆರೆಯಿರಿ",
+      "back": "Open Safari"
+    },
     "app.welcome.heading": {
       "s": "ಅನ್‌ಡೈರೆಕ್ಟ್‌ಗೆ ಸ್ವಾಗತ",
       "back": "Welcome to Undirect"
@@ -180,6 +184,10 @@
     "app.settings.banner_toggle": {
       "s": "ಪುಟದಲ್ಲಿ ಸೂಚನೆ",
       "back": "Notice on the page"
+    },
+    "app.settings.effects_toggle": {
+      "s": "ಪುಟದಲ್ಲಿ ಎಫೆಕ್ಟ್‌ಗಳು",
+      "back": "Effects on the page"
     },
     "app.settings.policy_heading": {
       "s": "ನಿಯಮವಿಲ್ಲದ ಗಮ್ಯಸ್ಥಾನಗಳು",
@@ -350,8 +358,12 @@
       "back": "This page's own security settings block part of the script so protection is partial"
     },
     "ext.kind.click_catcher": {
-      "s": "ಅದೃಶ್ಯ ಕ್ಲಿಕ್ ಬಲೆ",
-      "back": "Invisible click trap"
+      "s": "ಪುಟದ ಮೇಲೆ ಇಟ್ಟ ಲಿಂಕ್",
+      "back": "Link put over the page"
+    },
+    "ext.method.click_catcher": {
+      "s": "ಪೂರ್ಣಪರದೆ ಲಿಂಕ್",
+      "back": "Full-screen link"
     },
     "ext.kind.overlay": {
       "s": "ಪಾರದರ್ಶಕ ಪದರ",

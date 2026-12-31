@@ -21,6 +21,10 @@
       "s": "Odpri razširitve za Safari",
       "back": "Open extensions for Safari"
     },
+    "app.setup.open_safari_button": {
+      "s": "Odpri Safari",
+      "back": "Open Safari"
+    },
     "app.welcome.heading": {
       "s": "Dobrodošli v Undirectu",
       "back": "Welcome to Undirect"
@@ -180,6 +184,10 @@
     "app.settings.banner_toggle": {
       "s": "Obvestilo na strani",
       "back": "Notice on the page"
+    },
+    "app.settings.effects_toggle": {
+      "s": "Učinki na strani",
+      "back": "Effects on the page"
     },
     "app.settings.policy_heading": {
       "s": "Cilji brez pravila",
@@ -350,8 +358,12 @@
       "back": "This page's security settings block part of the script so protection is only partial"
     },
     "ext.kind.click_catcher": {
-      "s": "Nevidna past za klike",
-      "back": "Invisible click trap"
+      "s": "Povezava čez stran",
+      "back": "Link across the page"
+    },
+    "ext.method.click_catcher": {
+      "s": "Povezava čez cel zaslon",
+      "back": "Link across the whole screen"
     },
     "ext.kind.overlay": {
       "s": "Prosojna plast",

@@ -26,6 +26,11 @@
       "back": "Open Safari's Extensions",
       "why": "verb+object button, generic enough to sit on both the setup screen and the welcome sheet verbatim"
     },
+    "app.setup.open_safari_button": {
+      "s": "Safariを開く",
+      "back": "Open Safari",
+      "why": "Same verb form as the button that opens Safari's extension settings."
+    },
     "app.welcome.heading": {
       "s": "アンダイレクトへようこそ",
       "back": "Welcome to Undirect",
@@ -225,6 +230,11 @@
       "s": "ページ内に通知",
       "back": "Notice on the page",
       "why": "names the in-page banner feature briefly, matches the note-in-the-page vocabulary term"
+    },
+    "app.settings.effects_toggle": {
+      "s": "ページ上の演出",
+      "back": "Effects (staging) on the page",
+      "why": "Reads alongside the page note toggle above it, naming what is drawn on the page."
     },
     "app.settings.policy_heading": {
       "s": "ルールのない移動先の扱い",
@@ -437,9 +447,14 @@
       "why": "two sentences, names it as the page's own limitation rather than a bug or a setting to fix, per the brief"
     },
     "ext.kind.click_catcher": {
-      "s": "見えないクリック罠",
-      "back": "Invisible click trap",
-      "why": "terse tag reusing the 見えない罠 term family from the welcome screen"
+      "s": "ページに重ねたリンク",
+      "back": "Link laid over the page",
+      "why": "重ねた matches the 重なり used for layers elsewhere and drops 見えない."
+    },
+    "ext.method.click_catcher": {
+      "s": "全画面リンク",
+      "back": "Full-screen link",
+      "why": "Pairs with 全画面オーバーレイ, naming a link."
     },
     "ext.kind.overlay": {
       "s": "透明な層",

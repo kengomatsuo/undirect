@@ -484,6 +484,9 @@ async function note(tabId, msg) {
 
   paintBadge(tabId);
   if (msg.blocked && STOPPED_HERE.has(msg.kind)) tell(tabId, msg.kind, base);
+  // A frame draws its own effect but no note, which only the top page shows:
+  // primesrc.me's player stopped its link and the page said nothing.
+  else if (msg.blocked && msg.inFrame) send(tabId, { type: "undirect:stopped", kind: msg.kind, base, drawn: true });
 
   await api.storage.local.set({ lifetime: state.lifetime + (msg.blocked ? 1 : 0) });
   pushSnapshot();
@@ -516,14 +519,14 @@ api.runtime.onMessage.addListener((msg, sender) => {
   }
 
   if (msg?.type === "undirect:seen") {
-    note(tabId, msg);
+    note(tabId, { ...msg, site: tabSite(sender, msg) });
     return undefined;
   }
 
   // The user pressed something. What matters is the moment and whether the
   // thing under their finger leads off this site.
   if (msg?.type === "undirect:tap") {
-    tap(tabId, msg);
+    tap(tabId, { ...msg, site: tabSite(sender, msg) });
     return undefined;
   }
 
@@ -594,12 +597,10 @@ api.runtime.onMessage.addListener((msg, sender) => {
     return applyWatch(msg).then((state) => ({ watched: state.watched }));
   }
 
-  // A subframe cannot read its own top-level site (cross-origin), so it asks
-  // here instead. `sender.tab.url` is the tab's top-level address in MV3
-  // regardless of which frame sent the message.
+  // A subframe cannot read its own top-level site (cross-origin), so it asks.
   if (msg?.type === "undirect:active") {
     return readState().then((state) => {
-      const site = Nav.destination(sender?.tab?.url ?? "");
+      const site = tabSite(sender, {});
       const { everywhere, here } = tableFor(state, site, sender?.tab?.id);
       return { active: guarding(state, site, sender?.tab?.id), everywhere, here };
     });
@@ -690,6 +691,13 @@ async function hello(tabId, site, doc = "") {
   presses.delete(tabId);
   paintBadge(tabId);
   saveSession();
+}
+
+// A report or a press belongs to the tab's site, never a frame's own: a stop
+// inside primesrc.me's player on 67movies.site was dropped as unwatched.
+// `sender.tab.url` is the top-level address whichever frame sent it.
+function tabSite(sender, msg) {
+  return Nav.destination(sender?.tab?.url ?? "") || msg.site || "";
 }
 
 // The press is written down the instant it arrives, with nothing awaited

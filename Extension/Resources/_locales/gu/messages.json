@@ -172,8 +172,8 @@
     "description": "Shown when the page CSP stopped the page-world script."
   },
   "kind_click_catcher": {
-    "message": "અદૃશ્ય ક્લિક-જાળ",
-    "description": "A transparent form or link laid over the page."
+    "message": "પાના પર મૂકેલી લિંક",
+    "description": "A link or form laid over the page as a screen, see-through or drawn to look like the page."
   },
   "kind_overlay": {
     "message": "પારદર્શક સ્તર",
@@ -292,7 +292,7 @@
     "description": "Tooltip of popup_stop."
   },
   "method_click_catcher": {
-    "message": "અદૃશ્ય લિંક સ્તર",
+    "message": "પૂર્ણ-સ્ક્રીન લિંક",
     "description": "Row subtitle: the method, two to four words, for kind_click_catcher."
   },
   "method_overlay": {

@@ -21,6 +21,10 @@
       "s": "Safari ఎక్స్‌టెన్షన్‌లను తెరవండి",
       "back": "Open Safari extensions"
     },
+    "app.setup.open_safari_button": {
+      "s": "Safari తెరవండి",
+      "back": "Open Safari"
+    },
     "app.welcome.heading": {
       "s": "అన్‌డైరెక్ట్‌కు స్వాగతం",
       "back": "Welcome to Undirect"
@@ -180,6 +184,10 @@
     "app.settings.banner_toggle": {
       "s": "పేజీలో సూచన",
       "back": "Notice on the page"
+    },
+    "app.settings.effects_toggle": {
+      "s": "పేజీపై ఎఫెక్ట్‌లు",
+      "back": "Effects on the page"
     },
     "app.settings.policy_heading": {
       "s": "నియమం లేని గమ్యాలు",
@@ -350,8 +358,12 @@
       "back": "This page's own security settings block part of the script so protection is partial"
     },
     "ext.kind.click_catcher": {
-      "s": "కనిపించని క్లిక్ ఉచ్చు",
-      "back": "Invisible click trap"
+      "s": "పేజీపై పెట్టిన లింక్",
+      "back": "Link put on the page"
+    },
+    "ext.method.click_catcher": {
+      "s": "పూర్తి స్క్రీన్ లింక్",
+      "back": "Full-screen link"
     },
     "ext.kind.overlay": {
       "s": "పారదర్శక పొర",

@@ -26,6 +26,11 @@
       "back": "Open Safari's extension settings",
       "why": "Neutral action wording that fits both the setup screen and the welcome sheet."
     },
+    "app.setup.open_safari_button": {
+      "s": "เปิด Safari",
+      "back": "Open Safari",
+      "why": "Same verb form as the button that opens Safari's extension settings."
+    },
     "app.welcome.heading": {
       "s": "ยินดีต้อนรับสู่ อันไดเรกต์",
       "back": "Welcome to Undirect",
@@ -225,6 +230,11 @@
       "s": "ข้อความแจ้งในหน้า",
       "back": "Note in the page",
       "why": "Matches the 'note in the page' vocabulary concept, distinct from the popup's own record."
+    },
+    "app.settings.effects_toggle": {
+      "s": "เอฟเฟกต์บนหน้าเว็บ",
+      "back": "Effects on the web page",
+      "why": "Reads alongside the page note toggle above it, naming what is drawn on the page."
     },
     "app.settings.policy_heading": {
       "s": "ค่าเริ่มต้นสำหรับปลายทางที่ไม่มีกฎ",
@@ -437,9 +447,14 @@
       "why": "Attributes the limitation to this one page's own policy, not a bug."
     },
     "ext.kind.click_catcher": {
-      "s": "กับดักคลิกล่องหน",
-      "back": "Invisible click trap",
-      "why": "Short noun-phrase tag for the specific clickable-element trick."
+      "s": "ลิงก์ที่วางทับหน้า",
+      "back": "Link laid over the page",
+      "why": "วางทับ says laid over; drawn ones are visible, so not ล่องหน."
+    },
+    "ext.method.click_catcher": {
+      "s": "ลิงก์เต็มหน้าจอ",
+      "back": "Full-screen link",
+      "why": "Pairs with เลเยอร์เต็มหน้าจอ."
     },
     "ext.kind.overlay": {
       "s": "เลเยอร์โปร่งใส",

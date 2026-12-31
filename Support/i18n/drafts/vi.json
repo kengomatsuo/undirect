@@ -26,6 +26,11 @@
       "back": "Open Safari Extensions Settings",
       "why": "Names the one action; works on both the setup screen and the welcome sheet."
     },
+    "app.setup.open_safari_button": {
+      "s": "Mở Safari",
+      "back": "Open Safari",
+      "why": "Same verb form as the button that opens Safari's extension settings."
+    },
     "app.welcome.heading": {
       "s": "Chào mừng đến với Undirect",
       "back": "Welcome to Undirect",
@@ -225,6 +230,11 @@
       "s": "Ghi chú trên trang",
       "back": "Note on the page",
       "why": "Labels the on-page banner toggle, distinct from the popup's own record."
+    },
+    "app.settings.effects_toggle": {
+      "s": "Hiệu ứng trên trang",
+      "back": "Effects on the page",
+      "why": "Reads alongside the page note toggle above it, naming what is drawn on the page."
     },
     "app.settings.policy_heading": {
       "s": "Xử lý đích đến chưa có quy tắc",
@@ -437,9 +447,14 @@
       "why": "Frames it as a limitation of this one page, not a bug."
     },
     "ext.kind.click_catcher": {
-      "s": "Bẫy nhấn vô hình",
-      "back": "Invisible click trap",
-      "why": "Names the invisible clickable-element trick as a terse noun phrase."
+      "s": "Liên kết phủ lên trang",
+      "back": "Link laid over the page",
+      "why": "Phủ lên echoes lớp phủ while naming a link; drawn ones are visible, so no vô hình."
+    },
+    "ext.method.click_catcher": {
+      "s": "Liên kết toàn màn hình",
+      "back": "Full-screen link",
+      "why": "Pairs with Lớp phủ toàn màn hình."
     },
     "ext.kind.overlay": {
       "s": "Lớp phủ trong suốt",

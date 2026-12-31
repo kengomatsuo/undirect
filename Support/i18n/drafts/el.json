@@ -21,6 +21,10 @@
       "s": "Άνοιγμα επεκτάσεων Safari",
       "back": "Open Safari extensions"
     },
+    "app.setup.open_safari_button": {
+      "s": "Άνοιγμα Safari",
+      "back": "Opening Safari"
+    },
     "app.welcome.heading": {
       "s": "Καλώς ήρθατε στο Undirect",
       "back": "Welcome to Undirect"
@@ -180,6 +184,10 @@
     "app.settings.banner_toggle": {
       "s": "Ειδοποίηση στη σελίδα",
       "back": "Notice on the page"
+    },
+    "app.settings.effects_toggle": {
+      "s": "Εφέ στη σελίδα",
+      "back": "Effects on the page"
     },
     "app.settings.policy_heading": {
       "s": "Προορισμοί χωρίς κανόνα",
@@ -350,8 +358,12 @@
       "back": "This page's security settings block part of the script, so protection here is partial."
     },
     "ext.kind.click_catcher": {
-      "s": "Αόρατη παγίδα κλικ",
-      "back": "Invisible click trap"
+      "s": "Σύνδεσμος πάνω από τη σελίδα",
+      "back": "Link above the page"
+    },
+    "ext.method.click_catcher": {
+      "s": "Σύνδεσμος πλήρους οθόνης",
+      "back": "Full-screen link"
     },
     "ext.kind.overlay": {
       "s": "Διάφανο επίπεδο",

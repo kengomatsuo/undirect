@@ -21,6 +21,10 @@
       "s": "Safari-bővítmények megnyitása",
       "back": "Open Safari extensions"
     },
+    "app.setup.open_safari_button": {
+      "s": "Safari megnyitása",
+      "back": "Opening Safari"
+    },
     "app.welcome.heading": {
       "s": "Üdvözli az Undirect",
       "back": "Undirect welcomes you"
@@ -180,6 +184,10 @@
     "app.settings.banner_toggle": {
       "s": "Értesítés az oldalon",
       "back": "Notice on the page"
+    },
+    "app.settings.effects_toggle": {
+      "s": "Effektek az oldalon",
+      "back": "Effects on the page"
     },
     "app.settings.policy_heading": {
       "s": "Szabály nélküli célok",
@@ -350,8 +358,12 @@
       "back": "The page's own security settings block part of the script so protection is partial"
     },
     "ext.kind.click_catcher": {
-      "s": "Láthatatlan kattintáscsapda",
-      "back": "Invisible click trap"
+      "s": "Az oldalra helyezett link",
+      "back": "The link placed on the page"
+    },
+    "ext.method.click_catcher": {
+      "s": "Teljes képernyős link",
+      "back": "Full-screen link"
     },
     "ext.kind.overlay": {
       "s": "Átlátszó réteg",

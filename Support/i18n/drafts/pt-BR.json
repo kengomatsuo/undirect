@@ -26,6 +26,11 @@
       "back": "Open Safari extensions",
       "why": "Names the one action (opens Safari's Extensions pane) without tying it to either screen's framing, so it works on both."
     },
+    "app.setup.open_safari_button": {
+      "s": "Abrir o Safari",
+      "back": "Open the Safari",
+      "why": "Same verb form as the button that opens Safari's extension settings."
+    },
     "app.welcome.heading": {
       "s": "Bem-vindo ao Undirect",
       "back": "Welcome to Undirect",
@@ -225,6 +230,11 @@
       "s": "Aviso na página",
       "back": "Notice on the page",
       "why": "Names the on-page banner, distinct from the popup's own record of an attempt."
+    },
+    "app.settings.effects_toggle": {
+      "s": "Efeitos na página",
+      "back": "Effects on the page",
+      "why": "Reads alongside the page note toggle above it, naming what is drawn on the page."
     },
     "app.settings.policy_heading": {
       "s": "Política padrão para destinos sem regra",
@@ -437,9 +447,14 @@
       "why": "Frames it as a limitation of this one page, not a bug or a setting to fix, as the brief asks."
     },
     "ext.kind.click_catcher": {
-      "s": "Captador invisível",
-      "back": "Invisible catcher",
-      "why": "Terse noun phrase naming an invisible clickable element placed over the page."
+      "s": "Link sobre a página",
+      "back": "Link over the page",
+      "why": "Names the link on top of the page; drawn ones are visible, so no invisível."
+    },
+    "ext.method.click_catcher": {
+      "s": "Link em tela cheia",
+      "back": "Full-screen link",
+      "why": "Pairs with Sobreposição em tela cheia."
     },
     "ext.kind.overlay": {
       "s": "Camada transparente",

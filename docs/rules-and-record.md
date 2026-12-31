@@ -76,10 +76,11 @@ Three sources, in this order:
 `UndirectSite.ruleFor()` in `lib/site.js` holds the order of the first two, and
 both halves of the guard call it so they cannot disagree.
 
-Deception is not a destination and does not consult the rules. An invisible
-click catcher, a transparent layer, and a link rewritten between the press and
-the release are undone whatever the rules say, because none of them is the page
-telling you where it wants to take you.
+Deception is not a destination and does not consult the rules. A click
+catcher (a link or form laid over the page as a screen, see-through or drawn as
+the page's own poster and play button), a transparent layer, and a link
+rewritten between the press and the release are undone whatever the rules say,
+because none of them is the page telling you where it wants to take you.
 
 ## The toolbar button
 

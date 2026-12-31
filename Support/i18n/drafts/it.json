@@ -26,6 +26,11 @@
       "back": "Open Safari's extensions",
       "why": "Imperative-style Apple button verb + object, works verbatim on both the setup screen and the welcome sheet."
     },
+    "app.setup.open_safari_button": {
+      "s": "Apri Safari",
+      "back": "Open Safari",
+      "why": "Same verb form as the button that opens Safari's extension settings."
+    },
     "app.welcome.heading": {
       "s": "Benvenuto in Undirect",
       "back": "Welcome to Undirect",
@@ -225,6 +230,11 @@
       "s": "Nota nella pagina",
       "back": "Note in the page",
       "why": "Matches the vocabulary term for the on-page banner, kept consistent with the extension's own setting."
+    },
+    "app.settings.effects_toggle": {
+      "s": "Effetti sulla pagina",
+      "back": "Effects on the page",
+      "why": "Reads alongside the page note toggle above it, naming what is drawn on the page."
     },
     "app.settings.policy_heading": {
       "s": "Criterio per le destinazioni senza regola",
@@ -437,9 +447,14 @@
       "why": "Names the page's own CSP as the limitation, not a bug or a setting to fix."
     },
     "ext.kind.click_catcher": {
-      "s": "Trappola invisibile",
-      "back": "Invisible trap",
-      "why": "Terse tag distinguishing the clickable catcher from the broader overlay case below."
+      "s": "Link sopra la pagina",
+      "back": "Link above the page",
+      "why": "Says where the link sits; drawn ones are visible, so no invisibile."
+    },
+    "ext.method.click_catcher": {
+      "s": "Link a schermo intero",
+      "back": "Full-screen link",
+      "why": "Same a schermo intero as the overlay subtitle."
     },
     "ext.kind.overlay": {
       "s": "Livello trasparente",

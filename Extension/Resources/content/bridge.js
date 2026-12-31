@@ -114,9 +114,7 @@
     const now = performance.now();
     if (now - press.at > TAP_MS) press.expected = new Set();
     press.at = now;
-    const link = target?.closest?.("a[href], area[href]");
-    const form = target?.closest?.("form[action]");
-    const host = hostOf(link?.href || form?.action || "");
+    const host = hostOf(globalThis.UndirectCover.aim(target));
     if (host) press.expected.add(Site.baseDomain(host));
   }
   addEventListener("pointerdown", (e) => {

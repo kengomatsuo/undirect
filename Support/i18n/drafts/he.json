@@ -21,6 +21,10 @@
       "s": "פתיחת הרחבות Safari",
       "back": "Open Safari extensions"
     },
+    "app.setup.open_safari_button": {
+      "s": "פתיחת Safari",
+      "back": "Opening Safari"
+    },
     "app.welcome.heading": {
       "s": "ברוכים הבאים לאנדיירקט",
       "back": "Welcome to Undirect"
@@ -180,6 +184,10 @@
     "app.settings.banner_toggle": {
       "s": "הודעה בדף",
       "back": "Notice in the page"
+    },
+    "app.settings.effects_toggle": {
+      "s": "אפקטים בדף",
+      "back": "Effects on the page"
     },
     "app.settings.policy_heading": {
       "s": "יעדים ללא כלל",
@@ -350,8 +358,12 @@
       "back": "This page's security settings block part of the script so protection is partial"
     },
     "ext.kind.click_catcher": {
-      "s": "מלכודת לחיצה בלתי נראית",
-      "back": "Invisible click trap"
+      "s": "קישור מעל הדף",
+      "back": "Link above the page"
+    },
+    "ext.method.click_catcher": {
+      "s": "קישור על כל המסך",
+      "back": "Link over the whole screen"
     },
     "ext.kind.overlay": {
       "s": "שכבה שקופה",

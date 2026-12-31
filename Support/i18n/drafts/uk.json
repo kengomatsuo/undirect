@@ -21,6 +21,10 @@
       "s": "Відкрити розширення Safari",
       "back": "Open Safari extensions"
     },
+    "app.setup.open_safari_button": {
+      "s": "Відкрити Safari",
+      "back": "Open Safari"
+    },
     "app.welcome.heading": {
       "s": "Вітаємо в Андиректі",
       "back": "Welcome to Undirect (locative)"
@@ -180,6 +184,10 @@
     "app.settings.banner_toggle": {
       "s": "Сповіщення на сторінці",
       "back": "Notice on the page"
+    },
+    "app.settings.effects_toggle": {
+      "s": "Ефекти на сторінці",
+      "back": "Effects on the page"
     },
     "app.settings.policy_heading": {
       "s": "Адреси без правила",
@@ -350,8 +358,12 @@
       "back": "This page's security settings block part of the script so protection is only partial"
     },
     "ext.kind.click_catcher": {
-      "s": "Невидима пастка для кліків",
-      "back": "Invisible click trap"
+      "s": "Посилання поверх сторінки",
+      "back": "Link on top of the page"
+    },
+    "ext.method.click_catcher": {
+      "s": "Посилання на весь екран",
+      "back": "Link over the whole screen"
     },
     "ext.kind.overlay": {
       "s": "Прозорий шар",

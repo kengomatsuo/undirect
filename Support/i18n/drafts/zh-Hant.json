@@ -26,6 +26,11 @@
       "back": "open extension settings",
       "why": "Names the single action only, so it works unchanged on both the setup screen and the welcome sheet."
     },
+    "app.setup.open_safari_button": {
+      "s": "打開 Safari",
+      "back": "Open Safari",
+      "why": "Same verb form as the button that opens Safari's extension settings."
+    },
     "app.welcome.heading": {
       "s": "歡迎使用 Undirect",
       "back": "welcome use Undirect",
@@ -225,6 +230,11 @@
       "s": "頁面提示",
       "back": "page note",
       "why": "Matches the vocabulary concept 'note in the page', kept identical to the extension's own toggle."
+    },
+    "app.settings.effects_toggle": {
+      "s": "頁面上的效果",
+      "back": "Effects on the page",
+      "why": "Reads alongside the page note toggle above it, naming what is drawn on the page."
     },
     "app.settings.policy_heading": {
       "s": "沒有規則時的預設動作",
@@ -437,9 +447,14 @@
       "why": "Frames it as a limitation of this one page, not a bug to fix."
     },
     "ext.kind.click_catcher": {
-      "s": "隱形點擊層",
-      "back": "invisible click layer",
-      "why": "Short tag for an invisible clickable link or form placed over the page."
+      "s": "蓋在頁面上的連結",
+      "back": "Link covering the page",
+      "why": "蓋住 is the welcome screen's word; drops 隱形, since some are drawn."
+    },
+    "ext.method.click_catcher": {
+      "s": "全螢幕連結",
+      "back": "Full-screen link",
+      "why": "Pairs with 全螢幕覆蓋層, naming a link."
     },
     "ext.kind.overlay": {
       "s": "透明覆蓋層",

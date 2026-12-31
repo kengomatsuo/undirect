@@ -26,6 +26,11 @@
       "back": "Open Extensions settings in Safari",
       "why": "Names the exact action generically enough to work verbatim on both the setup screen and the welcome sheet."
     },
+    "app.setup.open_safari_button": {
+      "s": "افتح Safari",
+      "back": "Open Safari",
+      "why": "Same verb form as the button that opens Safari's extension settings."
+    },
     "app.welcome.heading": {
       "s": "مرحبًا بك في أندايركت",
       "back": "Welcome to Undirect",
@@ -225,6 +230,11 @@
       "s": "ملاحظة على الصفحة",
       "back": "A note on the page",
       "why": "Names exactly what the toggle draws (an on-page note), matching the “page note” vocabulary concept."
+    },
+    "app.settings.effects_toggle": {
+      "s": "تأثيرات على الصفحة",
+      "back": "Effects on the page",
+      "why": "Reads alongside the page note toggle above it, naming what is drawn on the page."
     },
     "app.settings.policy_heading": {
       "s": "السياسة الافتراضية للوجهات الجديدة",
@@ -437,9 +447,14 @@
       "why": "Frames the limitation as belonging to this one page's own settings, not a bug or a setting to fix, per the brief."
     },
     "ext.kind.click_catcher": {
-      "s": "مِصيدة ضغط خفية",
-      "back": "Hidden press trap",
-      "why": "Names the invisible clickable element concretely; terse noun phrase for the comma-joined tag list."
+      "s": "رابط فوق الصفحة",
+      "back": "Link over the page",
+      "why": "Names the thing as a link over the page, not as hidden, since some are drawn."
+    },
+    "ext.method.click_catcher": {
+      "s": "رابط بملء الشاشة",
+      "back": "Link filling the screen",
+      "why": "Matches the overlay subtitle's بملء الشاشة while saying it is a link."
     },
     "ext.kind.overlay": {
       "s": "طبقة شفافة",

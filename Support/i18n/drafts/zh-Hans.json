@@ -26,6 +26,11 @@
       "back": "Open Safari extension settings",
       "why": "Verb plus object naming the exact destination; 扩展 is Apple's own term, works on both screens it appears on."
     },
+    "app.setup.open_safari_button": {
+      "s": "打开 Safari",
+      "back": "Open Safari",
+      "why": "Same verb form as the button that opens Safari's extension settings."
+    },
     "app.welcome.heading": {
       "s": "欢迎使用 Undirect",
       "back": "Welcome to use Undirect",
@@ -225,6 +230,11 @@
       "s": "页面提示",
       "back": "Page note",
       "why": "Names the optional on-page banner feature, matches the 'note in the page' vocabulary entry."
+    },
+    "app.settings.effects_toggle": {
+      "s": "页面上的效果",
+      "back": "Effects on the page",
+      "why": "Reads alongside the page note toggle above it, naming what is drawn on the page."
     },
     "app.settings.policy_heading": {
       "s": "无规则时的默认处理",
@@ -437,9 +447,14 @@
       "why": "Names the limitation as belonging to this one page, plain and non-alarming, no error code or CSP jargon."
     },
     "ext.kind.click_catcher": {
-      "s": "隐形点击陷阱",
-      "back": "Invisible click trap",
-      "why": "Concrete tag for an invisible clickable element, short enough to sit in a comma-joined tag list."
+      "s": "盖在页面上的链接",
+      "back": "Link covering the page",
+      "why": "盖在 matches the welcome screen's 盖着 and drops 隐形, since some are drawn."
+    },
+    "ext.method.click_catcher": {
+      "s": "全屏链接",
+      "back": "Full-screen link",
+      "why": "Pairs with 全屏遮罩, naming a link."
     },
     "ext.kind.overlay": {
       "s": "透明遮罩",

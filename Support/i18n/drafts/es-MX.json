@@ -21,6 +21,10 @@
       "s": "Abrir extensiones de Safari",
       "back": "Open Safari extensions"
     },
+    "app.setup.open_safari_button": {
+      "s": "Abrir Safari",
+      "back": "Open Safari"
+    },
     "app.welcome.heading": {
       "s": "Te damos la bienvenida a Undirect",
       "back": "Welcome to Undirect"
@@ -180,6 +184,10 @@
     "app.settings.banner_toggle": {
       "s": "Aviso en la página",
       "back": "Notice in the page"
+    },
+    "app.settings.effects_toggle": {
+      "s": "Efectos en la página",
+      "back": "Effects on the page"
     },
     "app.settings.policy_heading": {
       "s": "Destinos sin regla",
@@ -350,8 +358,12 @@
       "back": "This page's security policy blocks part of the script; protection is partial here"
     },
     "ext.kind.click_catcher": {
-      "s": "Trampa de clics invisible",
-      "back": "Invisible click trap"
+      "s": "Enlace sobre la página",
+      "back": "Link over the page"
+    },
+    "ext.method.click_catcher": {
+      "s": "Enlace a pantalla completa",
+      "back": "Full-screen link"
     },
     "ext.kind.overlay": {
       "s": "Capa transparente",

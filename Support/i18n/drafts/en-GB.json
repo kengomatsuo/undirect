@@ -21,6 +21,10 @@
       "s": "Open Safari Extensions",
       "back": "Open Safari Extensions"
     },
+    "app.setup.open_safari_button": {
+      "s": "Open Safari",
+      "back": "Open Safari"
+    },
     "app.welcome.heading": {
       "s": "Welcome to Undirect",
       "back": "Welcome to Undirect"
@@ -180,6 +184,10 @@
     "app.settings.banner_toggle": {
       "s": "Note in the page",
       "back": "Note in the page"
+    },
+    "app.settings.effects_toggle": {
+      "s": "Effects on the page",
+      "back": "Effects on the page"
     },
     "app.settings.policy_heading": {
       "s": "A destination with no rule",
@@ -350,8 +358,12 @@
       "back": "This page blocks extension scripts. Only part of the guard is running."
     },
     "ext.kind.click_catcher": {
-      "s": "Invisible click catcher",
-      "back": "Invisible click catcher"
+      "s": "Link laid over the page",
+      "back": "Link laid over the page"
+    },
+    "ext.method.click_catcher": {
+      "s": "Full-screen link",
+      "back": "Full-screen link"
     },
     "ext.kind.overlay": {
       "s": "Transparent layer over the page",

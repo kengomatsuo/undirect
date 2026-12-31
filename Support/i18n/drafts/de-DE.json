@@ -26,6 +26,11 @@
       "back": "Open Safari extensions",
       "why": "Noun-plus-infinitive button style like System Settings; uses Apple's own term 'Erweiterungen'."
     },
+    "app.setup.open_safari_button": {
+      "s": "Safari öffnen",
+      "back": "Open Safari",
+      "why": "Same verb form as the button that opens Safari's extension settings."
+    },
     "app.welcome.heading": {
       "s": "Willkommen bei Undirect",
       "back": "Welcome to Undirect",
@@ -225,6 +230,11 @@
       "s": "Hinweis auf Seiten",
       "back": "Note on pages",
       "why": "Compact toggle label naming the page-note concept, within the 3-word budget."
+    },
+    "app.settings.effects_toggle": {
+      "s": "Effekte auf der Seite",
+      "back": "Effects on the page",
+      "why": "Reads alongside the page note toggle above it, naming what is drawn on the page."
     },
     "app.settings.policy_heading": {
       "s": "Standardregel für unbekannte Ziele",
@@ -437,9 +447,14 @@
       "why": "Names the page's own responsibility without CSP jargon, reassures it is not a bug, within budget."
     },
     "ext.kind.click_catcher": {
-      "s": "Unsichtbarer Klickfänger",
-      "back": "Invisible click catcher",
-      "why": "Compact compound noun matching the terse comma-joined tag list."
+      "s": "Link über der Seite",
+      "back": "Link above the page",
+      "why": "Says what it is, a link on top of the page, without claiming it is invisible."
+    },
+    "ext.method.click_catcher": {
+      "s": "Vollbild-Link",
+      "back": "Full-screen link",
+      "why": "Pairs with Vollbild-Overlay, the overlay's subtitle, and says link."
     },
     "ext.kind.overlay": {
       "s": "Transparente Ebene",

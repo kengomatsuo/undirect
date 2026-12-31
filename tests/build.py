@@ -11,7 +11,7 @@ bridge = (src / "content" / "bridge.js").read_text()
 bridge = bridge.replace("if (!e.isTrusted) return;", "if (!(e.isTrusted || e.__fake)) return;")
 (here / "bridge.js").write_text(bridge)
 
-for name in ("content/fx.js", "sites/recipes.js", "lib/site.js", "lib/navigation.js"):
+for name in ("content/fx.js", "sites/recipes.js", "lib/site.js", "lib/navigation.js", "lib/cover.js"):
     (here / pathlib.Path(name).name).write_text((src / name).read_text())
 
 guard = (src / "content" / "guard.js").read_text()

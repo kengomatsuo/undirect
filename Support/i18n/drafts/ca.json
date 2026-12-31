@@ -21,6 +21,10 @@
       "s": "Obre les extensions de Safari",
       "back": "Open Safari extensions"
     },
+    "app.setup.open_safari_button": {
+      "s": "Obre el Safari",
+      "back": "Open the Safari"
+    },
     "app.welcome.heading": {
       "s": "Benvinguda a l'Undirect",
       "back": "Welcome to Undirect"
@@ -180,6 +184,10 @@
     "app.settings.banner_toggle": {
       "s": "Avís a la pàgina",
       "back": "Notice on the page"
+    },
+    "app.settings.effects_toggle": {
+      "s": "Efectes a la pàgina",
+      "back": "Effects on the page"
     },
     "app.settings.policy_heading": {
       "s": "Destins sense regla",
@@ -350,8 +358,12 @@
       "back": "This page's security policy blocks part of the script; protection partial"
     },
     "ext.kind.click_catcher": {
-      "s": "Parany de tocs invisible",
-      "back": "Invisible tap trap"
+      "s": "Enllaç sobre la pàgina",
+      "back": "Link over the page"
+    },
+    "ext.method.click_catcher": {
+      "s": "Enllaç a pantalla completa",
+      "back": "Full-screen link"
     },
     "ext.kind.overlay": {
       "s": "Capa transparent",

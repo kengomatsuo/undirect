@@ -26,6 +26,11 @@
       "back": "Safari Extension Settings-its Open",
       "why": "Names the exact destination the button opens; imperative verb, matches Apple's own button convention."
     },
+    "app.setup.open_safari_button": {
+      "s": "Safari'yi Aç",
+      "back": "Open Safari",
+      "why": "Same verb form as the button that opens Safari's extension settings."
+    },
     "app.welcome.heading": {
       "s": "Undirect'e Hoş Geldiniz",
       "back": "To-Undirect Welcome Came-you(plural/formal)",
@@ -225,6 +230,11 @@
       "s": "Sayfada Not",
       "back": "On-page Note",
       "why": "Uses the fixed vocabulary term 'not' for the page-note feature."
+    },
+    "app.settings.effects_toggle": {
+      "s": "Sayfada efektler",
+      "back": "Effects on the page",
+      "why": "Reads alongside the page note toggle above it, naming what is drawn on the page."
     },
     "app.settings.policy_heading": {
       "s": "Kuralsız Hedefler İçin Varsayılan",
@@ -437,9 +447,14 @@
       "why": "Attributes the block to the page's own settings, names the result as partial protection, not a bug."
     },
     "ext.kind.click_catcher": {
-      "s": "Görünmez Tuzak",
-      "back": "Invisible Trap",
-      "why": "Short noun-phrase tag matching its siblings' shape."
+      "s": "Sayfanın Üstüne Konan Bağlantı",
+      "back": "Link Put on Top of the Page",
+      "why": "Title Case like the sibling tags; says where the link sits instead of calling it invisible."
+    },
+    "ext.method.click_catcher": {
+      "s": "Tam Ekran Bağlantı",
+      "back": "Full-Screen Link",
+      "why": "Pairs with Tam Ekran Katman."
     },
     "ext.kind.overlay": {
       "s": "Saydam Katman",

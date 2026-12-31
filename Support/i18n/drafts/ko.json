@@ -26,6 +26,11 @@
       "back": "extension settings open",
       "why": "Verb-plus-object button label; '확장 프로그램' is Apple's own term for Safari's Extensions pane, works verbatim on both screens."
     },
+    "app.setup.open_safari_button": {
+      "s": "Safari 열기",
+      "back": "Open Safari",
+      "why": "Same verb form as the button that opens Safari's extension settings."
+    },
     "app.welcome.heading": {
       "s": "언다이렉트에 오신 것을 환영합니다!",
       "back": "Undirect-to came-you welcome!",
@@ -225,6 +230,11 @@
       "s": "페이지에 알림 표시",
       "back": "page-on notice display",
       "why": "Names the on-page banner toggle, separate from the popup's own record of what happened."
+    },
+    "app.settings.effects_toggle": {
+      "s": "페이지 효과",
+      "back": "Page effects",
+      "why": "Reads alongside the page note toggle above it, naming what is drawn on the page."
     },
     "app.settings.policy_heading": {
       "s": "규칙이 없는 대상의 기본 처리",
@@ -437,9 +447,14 @@
       "why": "때문에 carries the causation as a single grammatical link, not a discourse connector; names the limitation as belonging to this page, not the extension."
     },
     "ext.kind.click_catcher": {
-      "s": "숨은 클릭 함정",
-      "back": "hidden click trap",
-      "why": "함정 (trap) is the native word, avoiding an extra loanword; sits naturally in a comma-joined list of kind tags."
+      "s": "페이지 위에 덮은 링크",
+      "back": "Link covering over the page",
+      "why": "덮은 echoes 덮개 for the overlay tag while saying it is a link."
+    },
+    "ext.method.click_catcher": {
+      "s": "전체 화면 링크",
+      "back": "Full-screen link",
+      "why": "Pairs with 전체 화면 덮개."
     },
     "ext.kind.overlay": {
       "s": "투명 덮개",

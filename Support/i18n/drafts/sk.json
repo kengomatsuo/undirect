@@ -21,6 +21,10 @@
       "s": "Otvoriť rozšírenia Safari",
       "back": "Open Safari extensions"
     },
+    "app.setup.open_safari_button": {
+      "s": "Otvoriť Safari",
+      "back": "Open Safari"
+    },
     "app.welcome.heading": {
       "s": "Vitajte v Undirecte",
       "back": "Welcome to Undirect"
@@ -180,6 +184,10 @@
     "app.settings.banner_toggle": {
       "s": "Oznam na stránke",
       "back": "Notice on the page"
+    },
+    "app.settings.effects_toggle": {
+      "s": "Efekty na stránke",
+      "back": "Effects on the page"
     },
     "app.settings.policy_heading": {
       "s": "Ciele bez pravidla",
@@ -350,8 +358,12 @@
       "back": "This page's security blocks part of the script so protection is only partial"
     },
     "ext.kind.click_catcher": {
-      "s": "Neviditeľná pasca na ťuknutie",
-      "back": "Invisible tap trap"
+      "s": "Odkaz cez stránku",
+      "back": "Link across the page"
+    },
+    "ext.method.click_catcher": {
+      "s": "Odkaz cez celú obrazovku",
+      "back": "Link across the whole screen"
     },
     "ext.kind.overlay": {
       "s": "Priehľadná vrstva",

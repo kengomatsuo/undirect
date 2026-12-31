@@ -26,6 +26,11 @@
       "back": "Extension settings open",
       "why": "One verb, works verbatim on both the setup screen and the welcome sheet."
     },
+    "app.setup.open_safari_button": {
+      "s": "Safari खोलें",
+      "back": "Open Safari",
+      "why": "Same verb form as the button that opens Safari's extension settings."
+    },
     "app.welcome.heading": {
       "s": "अनडायरेक्ट में आपका स्वागत है",
       "back": "Undirect in your welcome is",
@@ -225,6 +230,11 @@
       "s": "पेज पर नोट दिखाएं",
       "back": "Page on note show",
       "why": "Names the on-page banner, separate from the popup's own record."
+    },
+    "app.settings.effects_toggle": {
+      "s": "पेज पर इफ़ेक्ट",
+      "back": "Effects on the page",
+      "why": "Reads alongside the page note toggle above it, naming what is drawn on the page."
     },
     "app.settings.policy_heading": {
       "s": "बिना नियम वाले गंतव्यों की डिफ़ॉल्ट नीति",
@@ -437,9 +447,14 @@
       "why": "Names the page's own policy as the cause, not a bug or a setting the person needs to fix."
     },
     "ext.kind.click_catcher": {
-      "s": "अदृश्य क्लिक-जाल",
-      "back": "Invisible click-trap",
-      "why": "Short tag naming the specific trick: an invisible clickable trap."
+      "s": "पेज के ऊपर रखा लिंक",
+      "back": "Link placed above the page",
+      "why": "Uses पेज and लिंक as the sibling tags do, and drops अदृश्य since some are drawn."
+    },
+    "ext.method.click_catcher": {
+      "s": "फ़ुल-स्क्रीन लिंक",
+      "back": "Full-screen link",
+      "why": "Same फ़ुल-स्क्रीन as the overlay subtitle, naming a link."
     },
     "ext.kind.overlay": {
       "s": "पारदर्शी परत",
