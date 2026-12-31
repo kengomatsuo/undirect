@@ -59,7 +59,7 @@ Each: the rule, why, the source. Quotes are the owner's, a few words at most.
 22. **Respect platform safe areas without forcing everything into them.** First: "It doesn't even take in the safe area"; then: "You keep on forcing everything into the safe area ... They do realize there's a safe area, but they do not put everything in it." Words and presses stay clear of the overlays; the picture may run full-bleed. (7850f202 2026-11-21 00:46, 01:43)
 23. **Don't make the whole screen jar; move one thing at a time**: "The screen's too much, jarring the whole screen", "not make everything just shift it all together"; camera moves gave "motion sickness". (7850f202 2026-11-21 00:46; b390bd2c 2026-11-08 12:12)
 24. **Remake ugly films from research, not from the old template.** "You still using the old background ... take inspiration from RTX [off/on]". The RTX off / RTX on comparison was accepted as the frame for Undirect off vs on. (7850f202 2026-11-20 16:12, 2026-11-21 00:46)
-25. **End on the price.** "Do they even show off the prices at the end?" (7850f202 2026-11-20 16:12)
+25. **A film's end card is icon, name, platforms and App Store badge, with no price or payment words** ("Paid once" and "No subscription" included); only a time-bound sale post carries a price. (memory end-cards-no-payment-line.md, 2026-11-25)
 26. **The film must show how to actually turn the app on**; an explainer that never showed activation was "false advert". YouTube films need a 5-second end screen. (b390bd2c 2026-11-08 04:52)
 27. **Use the real logo, the real current theme, one appearance mode, real recordings with care.** He asked "why not the real logo", "this isn't the most current undirect" (red/black theme), "why mix of light mode and dark mode?", and rejected pasted-in recordings as "low level effort". Cut jittery cursor takes; script browser recording. (b390bd2c 2026-11-08 11:19-16:24)
 28. **Hybrid is the house film shape**: real recordings with overlays, animated explanation, cards and visualisations. (b390bd2c 2026-11-08 04:07; product-video skill)
@@ -157,9 +157,9 @@ docs/research/short-video-platforms.md (SV); both read 2026-11-20 in Chrome.
 
 - Business Suite cross-posts each Reel to the Page (rows in social-posts.md). All Facebook videos are Reels now; Pages API reels are 3-90 s; Facebook tests a two-link-posts-a-month cap for non-Verified Pages, so links go in a comment (GUESS). (SV)
 
-### Posting times (three slots a day, from his "morning, afternoon, evening")
+### Posting times
 
-- Slots 02:20, 05:50 and 21:20 WIB (14:20, 17:50, 09:20 US Eastern), from Buffer 2026 (X 8-11 a.m., Instagram 9 a.m. and 6 p.m., TikTok 6-11 p.m.) and Sprout Social 2026 (X Tue-Thu 12-6 p.m., Instagram Tue 1-7 p.m., TikTok Tue-Fri 2-6 p.m.); the two disagree on X, so the slots cover both. Launch posts keep 07:13 WIB (00:13 UTC, just after a directory's day opens). (docs/plans/app-store-growth/social/pains-calendar.md "Times"; asg-directories-3 state)
+- Each post goes out at its own time: odd minutes, hours that change day to day, uneven gaps, never a fixed grid, within its market's good hours (posting-times-countries.md). Launch posts go out just after a directory's day opens (00:00 UTC). (memory post-times-not-round.md, 2026-11-22; asg-directories-3 state)
 
 ### Vertical safe box (all platforms)
 
@@ -190,7 +190,7 @@ docs/research/short-video-platforms.md (SV); both read 2026-11-20 in Chrome.
 - Never the same text twice; vary each reply. (asg-social state; X engagement section)
 - Copy that is true before and after a release names the version ("from version 1.0.5"); posts about an unreleased feature wait until `asc_state.py` reads READY_FOR_SALE. (d543c67f peer note; social-posts.md U105)
 - A withdrawn design is never posted: the Cutling fill-ins clip was withdrawn when the owner sent the keyboard back for redesign; check a feature's live flag (`web/_generator/live.py LIVE_FEATURES`) before a post about it. (7850f202 peer 2026-11-20 23:13)
-- Price: "paid once, one purchase covers iPhone, iPad and Mac" answers the top two objections in both niches; "$1.99 once, no subscription" is a claim no rival can copy. (cutling-voice-of-customer.md "What this means"; promo-video-research.md Undirect rule 10)
+- Price, in posts and never in a film (rule 25): "paid once, one purchase covers iPhone, iPad and Mac" answers the top two objections in both niches. (cutling-voice-of-customer.md "What this means")
 - Names and subtitles carry the searched words, even at some cost to accuracy: "Undirect - Tab & Popup Blocker", "Stop Safari redirects, ad tabs". (c4ca2fdd 2026-11-20 15:05)
 - Bios: one idea, one sentence, under 60 characters, same line on every platform, no platform list, no "for other companies", no place. Monholt: "Apps that do exactly what they say." Personal maker bios are written from how makers word theirs on that same site. (docs/research/studio-bios.md; memory public-copy-no-country-general-bio.md; 5163fcd1 2026-11-20 14:25, 14:33 "re-think near my area")
 - Prose runs through the `human-prose` skill and is researched, not recalled (d384d51a 2026-11-18 08:46).
@@ -274,7 +274,6 @@ The `product-video` skill (~/.claude/skills/product-video/SKILL.md) holds the pi
 ### App Store previews vs social films
 
 - Apple previews: at most 30 s, 30 fps, app content only, no hands, no prices. The owner insisted on a hybrid preview (real recordings with the explainer's overlays and touches) and the session built it. **CONTRADICTS** Apple's App Previews page ("must show only content within the app itself. Don't film people interacting with a device"; promo-video-research.md C18). Not tested against App Review yet. (b390bd2c 2026-11-08 03:46-04:07)
-- Price at the end: the owner asked for it on social films; no rival shows a price except Total Adblock's trial, Apple bars it in previews. Social films end "$1.99 once. No subscription." with a small badge. (7850f202 2026-11-20 16:12; promo-video-research.md Undirect 6, Cutling C20; storyboard-v2.md)
 - **CONTRADICTS** within film guidance: the product-video skill stages takes on a moving 3D iPhone/MacBook (and the owner asked for "real camera/3d model motion", b390bd2c 2026-11-08 11:29), while Apple's marketing guidelines bar animated, angled or 3D-rendered Apple devices in marketing (promo-video-research.md C19) and storyboard-v2.md chose full-bleed screens with no device for the pain films. Social research also favours a real hand on a real phone (promo-video-research.md Cutling rule 10, Undirect rule 6), which no session has filmed.
 
 ### Where to render
@@ -418,7 +417,6 @@ Each is the owner's call or waits on an outside event; none blocks writing the s
 4. **Reddit**: dropped by him on 2026-11-21 ("never mind"); backlinks.md and undirect-105-launch.md still list Reddit replies as his to post. Board card ASG95 was opened then dropped.
 5. **Real hand-on-phone footage** for social films (research favours it; nobody has filmed it). Needs the owner or a recorded device. (storyboard-v2.md "Takes")
 6. **3D device staging vs Apple's marketing rules** and **the hybrid App Store preview vs Apple's preview rules**: built his way; untested with App Review. (section 5)
-7. **Price on the film's last frame**: kept as one small line on social cuts; research says it is unusual. (section 5)
 8. **X account warm-up**: "Unlock more on X" asks for time on the timeline; and X Premium (paid; Buffer: ~600 vs <100 median impressions). Both his call. (81603bc6; social-formats-2026.md)
 9. **Instagram saves of @mctsuokengo**: unread; needs him to switch Chrome's Instagram to that account. (7850f202 2026-11-21 01:49)
 10. **Profiles**: monholt.com still says "built for other companies"; the Facebook Page shows a +62 phone number, which names the country. (5163fcd1 report 2026-11-20 14:55)

@@ -1,3 +1,5 @@
+Record of 2026-11-22: names as they were then.
+
 # Professional film references (ASG136)
 
 Read and measured 2026-11-21. Step 1 of the owner's ask to make Monholt's social films and

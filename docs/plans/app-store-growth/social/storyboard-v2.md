@@ -1,6 +1,6 @@
 # Pain films v2: storyboard (ASG81)
 
-Use: four social films, 1080 x 1920, 30 fps, for TikTok, Instagram Reels and X, plus a 7 s one-joke cut of each Undirect film. Not App Store previews (those ban prices and hands; these may show the price).
+Use: four social films, 1080 x 1920, 30 fps, for TikTok, Instagram Reels and X, plus a 7 s one-joke cut of each Undirect film. Not App Store previews (those ban hands). No film shows a price or payment words.
 
 Replaces storyboard.md (v1), which the owner rejected: flat gradient background, small centred phone, small captions, plain icon end card. Every rule below cites docs/research/promo-video-research.md (U = Undirect section, C = Cutling section, G = general) and a still in docs/research/promo-video-refs/.
 
@@ -15,7 +15,7 @@ Replaces storyboard.md (v1), which the owner rejected: flat gradient background,
 | Small heading | Big full-width words at the top in the buyer's own phrase, one line per beat, 5-10 words a second | U rule 5 (Pinchify BEFORE/AFTER, Total Adblock block caption), C rule 4 |
 | Product wording ("Play opens another site") | The viewer's sites and words: streaming, manga, "every tap", "your bank number, again" | U rule 7, voice-of-customer files |
 | Promise at 5-9 s | OFF and ON both shown by 5 s | U rule 4 (Pinchify BEFORE 2.3 s, AFTER 4.0 s), TikTok's first-3-s guidance |
-| Icon end card with price | No end card: the ON result keeps playing and the last 2 s add one line "$1.99 once. No subscription." and the App Store badge, small | U rule 10, C rule 8 (no rival ends on a price; only Total Adblock shows "$1.99", which is their trial) |
+| Icon end card with price | No end card: the ON result keeps playing and the last 2 s add the end line: app icon, name, platforms and the App Store badge, small | U rule 10, C rule 8 |
 | One 13 s cut | 13 s main cut, plus a 7 s one-joke cut for Undirect | U rule 9 (blob.h 8 s 4.3M, Opera GX 9 s 2.4M, Brave 5 s 552K) |
 | Mixkit "Talent in the Air" with the drop on the press | A 110-130 BPM track with an instant groove, the drop on the wipe; owner picks from the sample reel | G40-G43; Mixkit licence covers all four platforms (G1) |
 
@@ -37,13 +37,13 @@ Sample reel: ~/Downloads/film-music-A-371-then-B-473.mp3 (12 s around each drop)
 | 2.6-3.9 | Again: "FREE SPINS", counter "3" | "Block Pop-ups is on." | OFF |
 | 3.9-5.0 | The page menu, the Undirect row pressed (real take) | One press for this site | wipe lands at 4.4 |
 | 5.0-10.5 | Same tap: Night Harbor plays; the Undirect list shows prize-hub.example Blocked | Now play just plays | ON |
-| 10.5-13.0 | Result held | $1.99 once. No subscription. + App Store badge | ON |
+| 10.5-13.0 | Result held | End line: icon, Undirect, Safari on iPhone, iPad and Mac, App Store badge | ON |
 
 ### U2 "Tap anything. Sent somewhere else." (Undirect, 13 s; the download-button complaint)
-Same grammar: OFF cuts through three trips away (FREE SPINS, JACKPOT, a fake download host), switch at 4.4, ON: the tab comes straight back and the list shows the address it tried. Words: "Tap Download. Land on a casino." / "One press for this site" / "Now you stay put" / price line.
+Same grammar: OFF cuts through three trips away (FREE SPINS, JACKPOT, a fake download host), switch at 4.4, ON: the tab comes straight back and the list shows the address it tried. Words: "Tap Download. Land on a casino." / "One press for this site" / "Now you stay put" / end line.
 
 ### U1-7s and U2-7s (one-joke cuts)
-OFF 0-3 s (two slams), wipe on the drop at 3.0, ON 3.3-6 s, price line 6-7 s. No middle beat.
+OFF 0-3 s (two slams), wipe on the drop at 3.0, ON 3.3-6 s, end line 6-7 s. No middle beat.
 
 ### C1 "Your bank number, again" (Cutling, 13 s)
 | Time | Picture, full-bleed | Words (top) | Badge |
@@ -52,10 +52,10 @@ OFF 0-3 s (two slams), wipe on the drop at 3.0, ON 3.3-6 s, price line 6-7 s. No
 | 1.2-5.0 | The slow way at real speed, sped 2x: Notes, scroll, copy, back, paste (NEW TAKE needed) | Open Notes. Scroll. Copy. Paste. | OFF |
 | 5.0-5.6 | Lime wipe on the drop | | ON |
 | 5.6-9.5 | Same chat: hold the globe key, Cutling, tap Bank Account, the IBAN lands, Send | One tap | ON |
-| 9.5-13.0 | Reply sent, "thanks!" arrives | $4.99 once. iPhone, iPad and Mac. + badge | ON |
+| 9.5-13.0 | Reply sent, "thanks!" arrives | End line: icon, Cutling, iPhone, iPad and Mac, App Store badge | ON |
 
 ### C2 "Your address, every checkout" (Cutling, 13 s)
-OFF: k1-pain take (thumb-typing Street, flat, postcode letter by letter), the "localhost" chip covered. Wipe on the drop. ON: k2-tap take, one tap fills it. Words: "Typing your address. Again." / "One tap" / price line.
+OFF: k1-pain take (thumb-typing Street, flat, postcode letter by letter), the "localhost" chip covered. Wipe on the drop. ON: k2-tap take, one tap fills it. Words: "Typing your address. Again." / "One tap" / end line.
 
 ## Takes
 

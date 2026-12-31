@@ -1,3 +1,5 @@
+Record of 2026-11-21: names as they were then.
+
 # Pain posts, Sun Nov 22 to Sun Dec 20 2026, three a day (cards ASG73, ASG98)
 
 @monholtco posts three times a day on X, Instagram and TikTok (@monholt), for two apps: Undirect (Safari pop-up and redirect blocker for iPhone, iPad and Mac, $1.99 once) and Cutling (clipboard and saved-text keyboard for iPhone and iPad, with full clipboard history on Mac, $4.99 once). 87 slots over 29 days. Nothing goes out without the owner's go, given by row number to the session that posts (asg-social-2).

@@ -1,4 +1,4 @@
-// The posting grid from docs/research/posting-times-countries.md section 5 ("New slots"), the
+// The posting grid from docs/research/posting-times-countries.md section 5, the
 // matched-pair tests from its section 4, and the English posts that now help a stranger with no
 // pitch (social-media skill: at least 3 posts in 10). Days are WIB days; X times sit on the
 // quarter hour because X's scheduler takes nothing else.

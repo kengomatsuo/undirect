@@ -281,7 +281,7 @@ GUESS throughout: this is a proposal built from the numbers above, not something
 | 6 | 8.9 to 10.7 | Type card | "Not what you tapped." On at the cut, words apart, closed up in 0.27 s; a second phrase may join two beats later; the full line holds at least 1 s. |
 | 7 | 10.7 to 12.4 | Breakdown bar: one held shot, a silent eighth, three blank frames | The press: Undirect switched on, real recording, its move starting on beat 1 of the bar, then held still. The last eighth of the bar silent, with 3 blank frames (6 at 60 fps). |
 | 8 to 9 | 12.4 to 16.0 | The drop: a still every two beats | The result: four stills or frozen frames (pages that stayed put, the popup's stopped rows), one on beats 1 and 3 of each bar, each cut 33 to 67 ms ahead of its beat, a few blank frames before each, nothing moving inside them. |
-| 10 | 16.0 to 17.8 | Static card, 4 beats | "$1.99 once" (the sale price from 27 to 30 November). On at the cut, no animation, 4 beats. |
+| 10 | 16.0 to 17.8 | Static card, 4 beats | The name, the platforms and the App Store badge, no price or payment words. On at the cut, no animation, 4 beats. |
 | 11 | 17.8 to 19.6 | Logo straddles the final hit | The app icon lands about 2.3 times its size and settles in 0.23 s so that it comes to rest on the last hit. The hit rings out; no cut to silence. |
 
 What this asks of the track: an intro, one breakdown bar with a gap, a drop at about 60 % (12.4 s of 20), and a

@@ -142,7 +142,9 @@ Metric per platform, in order of what predicts a sale: App Store link taps via `
 
 Realistic size: about 20 platform-language tracks x 2-4 posts a week = enough for 6-8 pairs per time test in two weeks on the busy tracks (X EN, TikTok EN, TikTok ID), and only 4-6 pairs on the small ones (JA Threads, AR X), which should run four weeks before any call.
 
-## 5. New slots
+## 5. Good hours per market
+
+Each time below marks a good hour, never a slot to repeat: every post goes out at its own odd minute around it, at an hour that changes from day to day, with uneven gaps.
 
 Valid Nov 22-Dec 20 2026 (US on Eastern Standard Time: WIB = ET + 12 h; JST = WIB + 2 h; Riyadh = WIB - 4 h). Days are the **WIB** day; the audience's local day and time are beside each. Letters are the T1 slot arms; a track's arms rotate the same content types across weeks 1-2, then the loser is replaced. Source keys: **Bu** Buffer 2026, **Sp** Sprout 2026 (Sp-tech = Sprout software and technology pages), **Me** Metricool 2026, **Ho** Hootsuite 2025, **MIC** Japan ministry 2024 survey, **Jk** Jakpat 2024 via IDN Research, **Own** our YouTube numbers, **AR** the @APPS_RH post.
 
@@ -196,11 +198,10 @@ Valid Nov 22-Dec 20 2026 (US on Eastern Standard Time: WIB = ET + 12 h; JST = WI
 |---|---|---|---|
 | Sun 20:15 | Sun 16:15 | A | AR: the 132-download post went out 16:16 Riyadh |
 | Thu 02:00 | Wed 22:00 | B | GUESS: evening, no study found |
-| Fri 27 Nov to Mon 30 Nov, 20:15 daily | 16:15 | sale | the $0.99 sale; same hour as the post that worked |
 
 ### Weekly load and what changes from today
 
-About 52 posts a week (EN 25, ID 9, JA 16, AR 2), against today's 21 posts each copied to six platforms at the same three WIB minutes (126 deliveries). The English posts already written (P1-P87) move onto the English slots above; the Indonesian and Japanese tracks reuse the films that already exist in those languages and need captions written per `blind-translation`. One account per platform carries every language (YouTube already does); whether to split Japanese into its own X account later is the owner's call and blocks nothing now.
+About 52 posts a week (EN 25, ID 9, JA 16, AR 2), against today's 21 posts each copied to six platforms at the same three WIB minutes (126 deliveries). The English posts already written (P1-P87) move into the English hours above; the Indonesian and Japanese tracks reuse the films that already exist in those languages and need captions written per `blind-translation`. One account per platform carries every language (YouTube already does); whether to split Japanese into its own X account later is the owner's call and blocks nothing now.
 
 Recheck after two weeks: T1 results per track; ASC Sales by territory once the API key has the Sales role and the vendor number is known; YouTube Studio Geography; TikTok Studio most-active times; Instagram follower count for trial reels.
 

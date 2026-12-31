@@ -325,13 +325,12 @@ https://www.tiktok.com/@brave/video/7603074501433167118 647k, https://www.tiktok
   - Ending inside the last scene, with the phone still in hand, is what most of the high-view references do (`sheets/all-last-frames-gridded.jpg`).
 - **Icon:** 300-380 px, centred at x 540, with its top at y 480-520. Klip is 312 px at y 514-825 (`grid/set1.jpg`). This is larger than our 240-256 px (`grid/ours3.jpg`). The 532 px icon in address-v3 is too big beside a 248 px badge.
 - **Name:** 150-180 px wordmark at y 880-1080 (Klip: y 896-1080).
-- **Line under the name** (benefit or price): two lines at y 1120-1290, about 70 px type, with the key word in the brand colour (Klip's "one tap away.", `grid/set1.jpg`).
-  - Price: "$1.99 once" or "$4.99 once" sits here at 70-80 px.
+- **Line under the name** (Klip's benefit line; ours has no price or payment words): two lines at y 1120-1290, about 70 px type, with the key word in the brand colour (Klip's "one tap away.", `grid/set1.jpg`).
   - Total Adblock shows its price as a 70 px caption at y 1091-1242 (`grid/set2.jpg`). Ours is 48 px (`grid/ours3.jpg`).
 - **App Store badge:** about 430 x 134 px, centred, y 1370-1510 (Klip: 432 x 134 at y 1378-1512, `grid/set1.jpg`).
 - **Platform line:** "iPhone · iPad · Mac" at 32-36 px, y 1570-1590 (Klip, `grid/set1.jpg`).
 - **What may run under the overlays:**
-  - **Bottom reserve** (TikTok y > 1260; Reels about y > 1248): the badge, the platform line and background. A secondary caption may also go here, as in DuckDuckGo (y 1469-1534, `grid/set2.jpg`) and TextExpander (URL bar y 1620-1770, `sheets/all-last-frames-gridded.jpg`). Never the name or the price.
+  - **Bottom reserve** (TikTok y > 1260; Reels about y > 1248): the badge, the platform line and background. A secondary caption may also go here, as in DuckDuckGo (y 1469-1534, `grid/set2.jpg`) and TextExpander (URL bar y 1620-1770, `sheets/all-last-frames-gridded.jpg`). Never the name.
   - **Right rail** (x 900-1080, y 840-1920): background and decorative edges only. Grammarly runs icons under it (`grid/set1.jpg`).
   - **Top 240 px:** a caption may sit at y 40-140, as Klip's does (`sheets/yt-klip-address-timeline.jpg`). Keep the logo sticker below y 250 (Total Adblock 259-410, `grid/set2.jpg`).
 - **Length of hold:** 2.5-3.0 s.
@@ -350,7 +349,7 @@ https://www.tiktok.com/@brave/video/7603074501433167118 647k, https://www.tiktok
    - **Camera:** pushes from a medium shot to a macro on the keyboard as the thumb taps the "Home address" chip.
    - **Speed ramp:** the address lands with a 0.3 s ramp and a soft tick sound.
    - **Transitions:** whip-spin from Messages to Safari checkout to Mail, as in Lina's whip-spin and Total Adblock's whip-blur (`sheets/yt-lina-hashtags-timeline.jpg`, `sheets/switch-on-klip-vs-totaladblock-10fps.jpg`).
-   - **Ending:** stay in the scene, with a logo sticker at the top and "$4.99 once" at y 1100-1240 (`grid/set2.jpg`).
+   - **Ending:** stay in the scene, with a logo sticker at the top (`grid/set2.jpg`).
 3. **"Every. Single. Form.", a rhythm montage with a physical joke.**
    - **Cold open:** overhead hands write an address on an envelope with a marker, as in Grammarly's 225k envelope post (`sheets/tt-grammarly-card-timeline.jpg`). Then cut to a phone asking for the same address.
    - **Montage:** six forms (delivery, visa, gym sign-up, landlord email, bank, school), each filled with one tap, cut on the beat every 0.4-0.5 s. Opal cuts every 0.3 s (`sheets/tt-opal-propaganda-timeline.jpg`); Klip at 0.5 s (`sheets/yt-klip-address-timeline.jpg`).
@@ -368,4 +367,4 @@ https://www.tiktok.com/@brave/video/7603074501433167118 647k, https://www.tiktok
 - **Repeated attempts:** Total Adblock's "This one? No, fake link!", one attempt every 0.5-1.0 s (`sheets/tt-totaladblock-links-timeline.jpg`). For Undirect: the thumb tries the real button three times and gets thrown elsewhere each time.
 - **Personify the offender:** Total Adblock's creator plays the ad (`sheets/tt-totaladblock-drowning-timeline.jpg`); Apple's trackers wear silver suits (`sheets/yt-apple-safari-privacy-timeline.jpg`).
 - **Without versus with, same shot:** Adblock Plus repeats one shot and swaps the labels (`sheets/yt-abp-2026-timeline.jpg`).
-- **Payoff after the switch:** the same tap now stays on the page. Hold 1.0 s on the page staying put, then end in the scene with the logo sticker and "$1.99 once".
+- **Payoff after the switch:** the same tap now stays on the page. Hold 1.0 s on the page staying put, then end in the scene with the logo sticker.

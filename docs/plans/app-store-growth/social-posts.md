@@ -86,7 +86,7 @@ P41 (Dec 5), P45 (Dec 6), P52 (Dec 9), P70 (Dec 15) and P82 (Dec 19) also descri
 
 ### Pain posts P1-P87 (from pains-content, ASG73 and ASG98)
 
-The text, platform and media for each row are in [social/pains-calendar.md](social/pains-calendar.md). Three slots a day from Sun Nov 22 to Sun Dec 20, at 02:20, 05:50 and 21:20 WIB (14:20, 17:50 and 09:20 Eastern), and each goes out only after the owner says go to its number. P9 (Product Hunt, draft 7), P17 (Black Friday, drafts 10-11), P26 (draft 12) and P50 (MacPip, draft 14) are the KEPT rows and keep their own times. The films come from ~/Downloads/pain-films-v3/.
+The text, platform and media for each row are in [social/pains-calendar.md](social/pains-calendar.md). They run from Sun Nov 22 to Sun Dec 20, and each goes out only after the owner says go to its number. P9 (Product Hunt, draft 7), P17 (Black Friday, drafts 10-11), P26 (draft 12) and P50 (MacPip, draft 14) are the KEPT rows and keep their own times. The films come from ~/Downloads/pain-films-v3/.
 
 ### More drafts (owner 2026-11-20 15:30: more replies, every listing now)
 

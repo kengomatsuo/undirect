@@ -1,3 +1,5 @@
+Record of 2026-11-20: names as they were then.
+
 # Pain cuts, week 1: storyboard (ASG73)
 
 Use: social films for X, Instagram Reels and TikTok, 1080 x 1920, 30 fps, English. Not App Store previews. Posted on the dates in `pains-calendar.md` (P2, P3, P5, P6).
