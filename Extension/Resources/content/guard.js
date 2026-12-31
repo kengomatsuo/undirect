@@ -708,8 +708,8 @@
   // Back, only by the page itself or a link on it (HTML, "navigate": user
   // involvement is not "browser UI" and the initiator is same-origin), and a
   // cross-document push or replace can be cancelled before any request is
-  // made. Safari has it from 26.2, the iOS deployment target; an older Mac
-  // Safari has no `navigation` and keeps the background's judgement alone.
+  // made. Safari has it from 26.2; an older Safari, on iOS or the Mac, has no
+  // `navigation` and keeps the background's judgement alone.
   //
   // A link or form the user activated, or any press in the last few seconds,
   // goes to the background as before: a button that sends the page to a

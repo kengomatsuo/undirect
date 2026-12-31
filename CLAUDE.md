@@ -12,4 +12,4 @@ A Safari web extension for macOS and iOS that stops pages from taking a click to
 
 ## Tests
 
-`python3 tests/build.py && python3 tests/serve.py`, then open `http://127.0.0.1:8766/run.html` with the extension switched off in that browser, or the guard vetoes the harness's own clicks. `bun tests/background.test.mjs` tests the background page. The harness forces `mode: "everywhere"`, since the shipping default guards no site until a toolbar press.
+`python3 tests/build.py && python3 tests/serve.py`, then open `http://127.0.0.1:8766/run.html` with the extension switched off in that browser, or the guard vetoes the harness's own clicks. `bun tests/background.test.mjs` tests the background page and `bun tests/fx.test.mjs` the calculations in `content/fx.js`. The harness forces `mode: "everywhere"`, since the shipping default guards no site until a toolbar press.
