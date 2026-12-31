@@ -9,5 +9,5 @@
   // One object per test run, named by the run's random id.
   "durable_objects": { "bindings": [{ "name": "RUN", "class_name": "Run" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Run"] }],
-  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": true } }
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": true }, "traces": { "enabled": true, "head_sampling_rate": 0.01 } }
 }

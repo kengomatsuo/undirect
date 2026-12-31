@@ -11,6 +11,7 @@ REPO_ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$REPO_ROOT"
 # Every archive, export and DerivedData goes here, in the temp folder, never in the repo.
 BUILD_DIR="$("$REPO_ROOT/build-dir.sh")"
+. "$HOME/.claude/scripts/at-commit.sh"
 
 # The App Store Connect API key lives outside this repo. Default is Cutling's
 # (same team, PM3K35YS39); override with UNDIRECT_ASC_KEY_FILE.
@@ -19,6 +20,9 @@ export UNDIRECT_ASC_KEY_FILE="${UNDIRECT_ASC_KEY_FILE:-/Users/hafang/Repositorie
 usage() {
   cat <<EOF
 Usage: ./deploy.sh [command]
+
+Release binaries come from Xcode Cloud: python3 Support/AppStore/cloud_build.py.
+'build', 'mas' and 'release' archive on this Mac, only when Xcode Cloud cannot.
 
 Commands:
   bump [part]       Raise MARKETING_VERSION and CURRENT_PROJECT_VERSION in
@@ -57,7 +61,7 @@ Commands:
   status            Print versions and builds per platform from App Store Connect
   help              Show this help
 
-A release, all of it:
+A release, all of it, when Xcode Cloud cannot build:
   ./deploy.sh release
 EOF
 }
@@ -137,11 +141,12 @@ case "${1:-help}" in
   metadata)         not_in_review IOS && gen_metadata && $FASTLANE ios upload_metadata ;;
   metadata_mac)     not_in_review MAC_OS && gen_metadata && $FASTLANE mac upload_metadata_mac ;;
   upload)           not_in_review IOS && not_in_review MAC_OS && gen_metadata && $FASTLANE ios upload_metadata && $FASTLANE mac upload_metadata_mac ;;
-  build)            check_closures && xcodegen generate && $FASTLANE ios build ;;
+  build)            at_commit && check_closures && xcodegen generate && $FASTLANE ios build ;;
   binary)           $FASTLANE ios upload_binary && rm -rf "$BUILD_DIR/ios" ;;
-  mas)              check_closures && mas ;;
+  mas)              at_commit && check_closures && mas ;;
   release)
     # One command per line: set -e skips a failure inside an && chain.
+    at_commit
     check_closures
     not_in_review IOS
     not_in_review MAC_OS

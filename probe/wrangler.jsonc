@@ -17,5 +17,5 @@
   "triggers": { "crons": ["23 2 * * *", "53 2 * * *"] },
   // Playwright's protocol work across 21 sites takes far more than the default 30 s of CPU (error 1102 on Free).
   "limits": { "cpu_ms": 300000 },
-  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": true } }
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": true }, "traces": { "enabled": true, "head_sampling_rate": 0.01 } }
 }
