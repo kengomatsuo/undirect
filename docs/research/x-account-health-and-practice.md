@@ -440,8 +440,8 @@ are the first credibility edges (`user-cred-v2`). Source: section 5.
   link in our own reply under it (Buffer 2025; Bier 2026 says links are fine, but for a free account
   a link post's median was 0). Spread at least 3 hours apart in the US slots already in
   `posting-times-countries.md`. Why: only originals and quotes get the new-author lift, for 2 hours
-  and under 200 impressions, picked on like rate (`author_cold_start.rs`). At least one post in
-  three helps a stranger with no app in it (social-media skill).
+  and under 200 impressions, picked on like rate (`author_cold_start.rs`). At least 3 posts
+  in 10 help a stranger with no app in them (social-media skill).
 - 5-10 replies to the accounts in step 3, on their posts from the last hour or two, each adding a
   fact, a fix or a question that only someone who builds these tools would know, with no link and
   no app name unless asked. Why: a reply is a 5.0-weight action for them, it puts our name in front

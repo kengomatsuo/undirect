@@ -89,6 +89,12 @@ PY
   xcodegen generate
 }
 
+# No archive starts while a callback Apple calls off the main thread is a plain closure.
+check_closures() {
+  bun "$HOME/.claude/scripts/swift-thread-closures.ts" "$REPO_ROOT" \
+    || { echo "not built: a callback Apple calls off the main thread is a plain closure (swift.md)"; exit 1; }
+}
+
 gen_metadata() { python3 fastlane/generate_metadata.py && ./fastlane/verify_metadata.sh; }
 
 # fastlane edits the newest version, even one in review: it renamed Mac 1.0.1 to
@@ -131,11 +137,12 @@ case "${1:-help}" in
   metadata)         not_in_review IOS && gen_metadata && $FASTLANE ios upload_metadata ;;
   metadata_mac)     not_in_review MAC_OS && gen_metadata && $FASTLANE mac upload_metadata_mac ;;
   upload)           not_in_review IOS && not_in_review MAC_OS && gen_metadata && $FASTLANE ios upload_metadata && $FASTLANE mac upload_metadata_mac ;;
-  build)            xcodegen generate && $FASTLANE ios build ;;
+  build)            check_closures && xcodegen generate && $FASTLANE ios build ;;
   binary)           $FASTLANE ios upload_binary && rm -rf "$BUILD_DIR/ios" ;;
-  mas)              mas ;;
+  mas)              check_closures && mas ;;
   release)
     # One command per line: set -e skips a failure inside an && chain.
+    check_closures
     not_in_review IOS
     not_in_review MAC_OS
     bump "${2:-patch}"
