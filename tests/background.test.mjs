@@ -580,10 +580,36 @@ const main = (tabId, url) => ({ frameId: 0, tabId, url });
   const plain = await w.send({ type: "undirect:active" }, 7).find(Boolean);
   ok("an ordinary tab is told it is not", plain?.active === false, JSON.stringify(plain));
 
+  // A destination stopped there, or ruled on everywhere, is named nowhere the
+  // app reads, and in no rule Safari keeps after the window.
+  w.send({ type: "undirect:seen", base: "pop.example", site: "secret.com", blocked: true, learn: true }, 9);
+  await Promise.all(w.send({ type: "undirect:rule", base: "cdn.example", verdict: "block",
+                             scope: "everywhere", site: "secret.com", tabId: 9 }));
+  await w.settle();
+  const kept = JSON.stringify([w.local, w.calls.native, [...w.dynamicRules.values()]]);
+  ok("a private window's everywhere blocks stay out of the app's reach",
+     !/pop\.example|cdn\.example/.test(kept), kept);
+  ok("and hold in the private window",
+     w.session.privateEverywhere?.["pop.example"] === "block" && w.session.privateEverywhere?.["cdn.example"] === "block",
+     JSON.stringify(w.session.privateEverywhere));
+
+  // An allow there puts an ordinary block's network rule aside, and only
+  // until the window closes.
+  const rule = (base, verdict, scope, tabId) =>
+    Promise.all(w.send({ type: "undirect:rule", base, verdict, scope, site: "secret.com", tabId }));
+  for (const [base, scope] of [["net-a.example", "everywhere"], ["net-b.example", "here"]]) {
+    await rule(base, "block", "everywhere", 7);
+    await rule(base, "allow", scope, 9);
+  }
+  ok("a private allow puts the network rule aside", w.dynamicRules.size === 0, JSON.stringify([...w.dynamicRules.values()]));
+
   w.close(9);
   await w.settle();
+  ok("the ordinary block's network rule is back once the window closes", w.dynamicRules.size === 2,
+     JSON.stringify([...w.dynamicRules.values()]));
   ok("the last private tab closing forgets the site",
-     !("secret.com" in (w.session.privateWatched ?? {})), JSON.stringify(w.session.privateWatched));
+     !/secret\.com|example/.test(JSON.stringify(w.session.privateWatched) + JSON.stringify(w.session.privateEverywhere)),
+     JSON.stringify(w.session));
 }
 
 {

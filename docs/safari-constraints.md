@@ -103,11 +103,12 @@ the App Store copy came back with no guarded sites and no rules, so save
 Safari runs one copy of the extension across private and ordinary windows
 (MDN compatibility data: "When allowed, operates in spanning mode"), so a site
 switched on in a private window landed in `watched` and the app listed it.
-`tab.incognito` tells the two apart. A site switched on, or a one-site rule
-set, from a private tab goes to `privateWatched` or `privatePerSite` in
-`storage.session`. The snapshot never carries either, they apply only in
-private tabs, and they are cleared when the last private tab closes. Off clears
-both lists, wherever it was pressed.
+`tab.incognito` tells the two apart. A site switched on, a one-site rule, or an
+everywhere rule (set by hand or learned from a stop) from a private tab goes to
+`privateWatched`, `privatePerSite` or `privateEverywhere` in `storage.session`.
+The snapshot never carries them, they apply only in private tabs with no network
+rule, and they are cleared when the last private tab closes. Off clears both
+lists, wherever it was pressed, and so does clearing an everywhere rule.
 
 Content scripts cannot read `storage.session`, so a page's own guard that read
 only `storage.local` stayed off on a site switched on in a private window: the

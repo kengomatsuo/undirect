@@ -942,6 +942,7 @@
       try {
         const answer = await api.runtime.sendMessage({ type: "undirect:active" });
         active = !!answer?.active;
+        if (answer?.everywhere) table.everywhere = answer.everywhere;
         if (answer?.here) table.here = answer.here;
       } catch (e) {
         active = false;

@@ -112,7 +112,7 @@ async function loadState() {
     stored.settings = { ...(stored.settings ?? {}), banner: true };
     await api.storage.local.set({ settings: stored.settings, noteDefaultOn: true });
   }
-  const session = await sessionGet(["privateWatched", "privatePerSite"]);
+  const session = await sessionGet(["privateWatched", "privateEverywhere", "privatePerSite"]);
   cached = {
     settings: { ...DEFAULT_SETTINGS, ...(stored.settings ?? {}) },
     everywhere: stored.everywhere ?? {},   // base -> "allow" | "block"
@@ -122,9 +122,10 @@ async function loadState() {
     ruleIds: stored.ruleIds ?? {},         // base -> dynamic rule id
     nextRuleId: stored.nextRuleId ?? FIRST_DYNAMIC_RULE_ID,
     lifetime: stored.lifetime ?? 0,
-    // The same two, set from a private window. Kept in storage.session so
+    // The same three, set from a private window. Kept in storage.session so
     // they never reach the app's snapshot or outlive the browser session.
     privateWatched: session.privateWatched ?? {},
+    privateEverywhere: session.privateEverywhere ?? {},
     privatePerSite: session.privatePerSite ?? {},
   };
   return cached;
@@ -174,10 +175,11 @@ async function isPrivate(tabId) {
 // The rules as they apply on one site, in the shape lib/site.js expects.
 function tableFor(state, site, tabId) {
   const here = state.perSite[site] ?? {};
+  const priv = privateTabs.has(tabId);
   return {
     policy: state.settings.policy ?? "block",
-    everywhere: state.everywhere,
-    here: privateTabs.has(tabId) ? { ...here, ...(state.privatePerSite[site] ?? {}) } : here,
+    everywhere: priv ? { ...state.everywhere, ...state.privateEverywhere } : state.everywhere,
+    here: priv ? { ...here, ...(state.privatePerSite[site] ?? {}) } : here,
   };
 }
 
@@ -229,8 +231,6 @@ async function syncRule(base, verdict) {
     const ruleIds = { ...state.ruleIds };
     delete ruleIds[base];
     await api.storage.local.set({ ruleIds });
-  } else {
-    return;
   }
   await reconcileRules();
 }
@@ -238,8 +238,9 @@ async function syncRule(base, verdict) {
 // Safari keeps dynamic rules across launches and applies them whatever the
 // popup says, so Guard off has to take them out of the network layer or a
 // destination stopped once still fails with Safari's content-blocker page.
-// The rules Safari holds are made to equal `ruleIds` while the guard is on and
-// nothing while it is off; `ruleIds` itself is kept, so Guard on restores them.
+// The rules Safari holds are made to equal `ruleIds`, less those stepped aside,
+// while the guard is on and nothing while it is off; `ruleIds` itself is kept,
+// so Guard on, or the end of the allow, restores them.
 let reconciling = Promise.resolve();
 
 function reconcileRules() {
@@ -252,7 +253,12 @@ async function reconcileNow() {
   if (!dnr?.updateDynamicRules) return;
   const state = await loadState();
   const want = state.settings.enabled === false ? {} : state.ruleIds;
-  const wantIds = new Map(Object.entries(want).map(([base, id]) => [id, base]));
+  // A network rule cannot except one site or one window, so while either allows
+  // the destination the rule steps aside and the page decides in JavaScript.
+  const narrower = [state.privateEverywhere, ...Object.values(state.perSite), ...Object.values(state.privatePerSite)];
+  const wantIds = new Map(Object.entries(want)
+    .filter(([base]) => !narrower.some((rules) => rules[base] === "allow"))
+    .map(([base, id]) => [id, base]));
 
   let held;
   try {
@@ -435,6 +441,7 @@ async function note(tabId, msg) {
   const base = msg.base || msg.host || "";
   if (!base) return;
 
+  const priv = isPrivate(tabId); // asked now, while the tab still exists
   await restored; // an entry made before the restore would shut it out
   const state = await readState();
   // A stop at the network layer happens whether or not the site is watched,
@@ -484,12 +491,8 @@ async function note(tabId, msg) {
   // A destination the guard had to stop, and no rule yet: block it everywhere
   // so the retry dies at the request. Recorded in `learned` too, separately
   // from a block the user set by hand, so a future cleanup can tell them apart.
-  if (msg.blocked && msg.learn && !msg.local && !state.everywhere[base] && !tableFor(state, msg.site, tabId).here[base]) {
-    await api.storage.local.set({
-      everywhere: { ...state.everywhere, [base]: "block" },
-      learned: { ...state.learned, [base]: true },
-    });
-    await syncRule(base, "block");
+  if (msg.blocked && msg.learn && !msg.local && !Site.ruleFor(tableFor(state, msg.site, tabId), base)) {
+    await setEverywhere(base, "block", await priv, true);
   }
 }
 
@@ -544,6 +547,7 @@ api.runtime.onMessage.addListener((msg, sender) => {
       // The URL is only a fallback for a popup opened before hello() has run,
       // e.g. right after Safari woke the background page.
       const site = entry.site || Nav.destination(msg.url ?? "");
+      const table = tableFor(state, entry.site, msg.tabId);
       return {
         settings: state.settings,
         // What this tab has seen, and nothing wider: a session or lifetime
@@ -555,10 +559,10 @@ api.runtime.onMessage.addListener((msg, sender) => {
         recipe: entry.recipe,
         rows: [...entry.rows.values()].map((row) => ({
           ...row,
-          here: tableFor(state, entry.site, msg.tabId).here[row.base] ?? null,
-          everywhere: state.everywhere[row.base] ?? null,
+          here: table.here[row.base] ?? null,
+          everywhere: table.everywhere[row.base] ?? null,
         })),
-        everywhere: state.everywhere,
+        everywhere: table.everywhere,
         perSite: state.perSite,
         watched: state.watched,
       };
@@ -596,10 +600,8 @@ api.runtime.onMessage.addListener((msg, sender) => {
   if (msg?.type === "undirect:active") {
     return readState().then((state) => {
       const site = Nav.destination(sender?.tab?.url ?? "");
-      return {
-        active: guarding(state, site, sender?.tab?.id),
-        here: tableFor(state, site, sender?.tab?.id).here,
-      };
+      const { everywhere, here } = tableFor(state, site, sender?.tab?.id);
+      return { active: guarding(state, site, sender?.tab?.id), everywhere, here };
     });
   }
 
@@ -1006,20 +1008,39 @@ api.tabs?.onUpdated?.addListener?.((tabId, changeInfo, tab) => {
 
 // ------------------------------------------------------------------ writes
 
+// The only writer of a rule that holds on every site. A private window's rule
+// stays in storage.session and gets no network rule, which would outlive the
+// window. Clearing goes through both tables, wherever it was pressed.
+async function setEverywhere(base, verdict, priv, learned = false) {
+  const state = await loadState();
+  const privateEverywhere = { ...state.privateEverywhere };
+  delete privateEverywhere[base];
+  if (priv && verdict) {
+    await api.storage.session.set({ privateEverywhere: { ...privateEverywhere, [base]: verdict } });
+    await loadState(); // refresh `cached` before the next navigation is judged
+    await reconcileRules();
+    return;
+  }
+  if (base in state.privateEverywhere) await api.storage.session.set({ privateEverywhere });
+
+  const everywhere = { ...state.everywhere };
+  if (verdict) everywhere[base] = verdict;
+  else delete everywhere[base];
+  await api.storage.local.set({ everywhere, ...(learned && { learned: { ...state.learned, [base]: true } }) });
+  await syncRule(base, verdict);
+}
+
 // { base, verdict: "allow" | "block" | null, scope: "here" | "everywhere", site, tabId }
-// A rule for one site set from a private window stays in storage.session,
-// so the app never learns the site was visited.
+// A rule set from a private window stays in storage.session, so the app never
+// learns of the site or the destination.
 async function applyRule(change) {
   const state = await loadState();
+  const priv = await isPrivate(change.tabId);
 
   if (change.scope === "everywhere") {
-    const everywhere = { ...state.everywhere };
-    if (change.verdict) everywhere[change.base] = change.verdict;
-    else delete everywhere[change.base];
-    await api.storage.local.set({ everywhere });
-    await syncRule(change.base, change.verdict);
+    await setEverywhere(change.base, change.verdict, priv);
   } else {
-    const key = (await isPrivate(change.tabId)) ? "privatePerSite" : "perSite";
+    const key = priv ? "privatePerSite" : "perSite";
     const table = state[key];
     const forSite = { ...(table[change.site] ?? {}) };
     if (change.verdict) forSite[change.base] = change.verdict;
@@ -1028,11 +1049,8 @@ async function applyRule(change) {
     if (!Object.keys(forSite).length) delete next[change.site];
     if (key === "perSite") await api.storage.local.set({ perSite: next });
     else await api.storage.session.set({ privatePerSite: next });
-    // A rule for one site cannot live in the network layer, so a block set
-    // everywhere has to step aside and let the page decide in JavaScript.
-    if (change.verdict === "allow" && state.everywhere[change.base] === "block") {
-      await syncRule(change.base, null);
-    }
+    // This rule may put the everywhere block aside, or bring it back.
+    await syncRule(change.base, state.everywhere[change.base]);
   }
 
   await loadState();
@@ -1100,8 +1118,9 @@ async function forgetPrivateIfLast() {
     const tabs = await api.tabs.query({});
     tabs.forEach(noteTab);
     if (tabs.some((tab) => tab.incognito)) return;
-    await api.storage.session?.set({ privateWatched: {}, privatePerSite: {} });
+    await api.storage.session?.set({ privateWatched: {}, privateEverywhere: {}, privatePerSite: {} });
     await loadState();
+    await reconcileRules();
   } catch (e) {
     // no tab list, so nothing to compare against
   }

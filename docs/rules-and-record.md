@@ -31,8 +31,9 @@ stays the master switch above both, and it is the one switch that reaches the
 network layer: Safari keeps dynamic rules and applies them whatever the popup
 says, so `reconcileRules()` makes the rules Safari holds equal `ruleIds` while
 the Guard is on and empty while it is off, keeping `ruleIds` so Guard on puts
-them back. It runs on every rule change, on the switch, and on every wake. The
-whole of it, in `background.js`:
+them back. A block that one site or a private window allows is left out too, and
+returns when that allow ends. It runs on every rule change, on
+the switch, on every wake, and when the last private tab closes. The whole of it, in `background.js`:
 
 ```js
 function guarding(state, site) {
@@ -54,7 +55,7 @@ No block list ships with the extension (removed 2026-09-17, owner's call): every
 network block is one the guard learned or the user set.
 
 Learned blocks still promote straight to `everywhere` plus a network rule, same
-as always. That is only defensible because learning now only ever happens on a
+as always, except from a private window ([safari-constraints.md](safari-constraints.md)). That is only defensible because learning now only ever happens on a
 site the user pointed the guard at themselves.
 
 Already-learned blocks from before this shipped are not migrated - there was
