@@ -177,11 +177,12 @@ def stop_new_tabs(price, badge):
         "title": "Stop Safari opening new tabs on iPhone and Mac",
         "description": "Find out why Safari opens new tabs by itself or when you tap a link. Change the right setting on iPhone, iPad and Mac, and stop unwanted tabs.",
         "h1": "How to stop Safari opening new tabs by itself",
-        "sub": "On iPhone, iPad and Mac. The fix depends on what is opening the tabs, and when they appear tells you that.",
+        "sub": "Close the unwanted tab and turn on Safari’s pop-up blocker. If new tabs keep opening when you tap a link, check whether the website is taking that tap. If tabs open across unrelated sites, check your extensions.",
         "body": f"""<section><h2>What is opening the tabs</h2>
 <ul>
 <li>A tab that appears right after you tap something on a page, often behind the page you are reading, was opened by the page. When it hides behind, it is called a pop-under.</li>
-<li>Tabs that open with no tap at all, or on every site you visit, point to an extension or, on a Mac, to unwanted software.</li>
+<li>Tabs that open without a tap on one website can come from that page’s scripts. Turn on pop-up blocking, or check that the website is set to Block on Mac.</li>
+<li>Tabs that keep opening across unrelated websites may come from an extension or, on a Mac, from unwanted software. Check the extensions and apps you installed.</li>
 <li>Old tabs that come back when Safari starts are Safari restoring your last session.</li>
 </ul></section>
 <section><h2>On iPhone and iPad</h2>
@@ -191,7 +192,7 @@ def stop_new_tabs(price, badge):
 <section><h2>On a Mac</h2>
 <p>In Safari, choose Safari, then Settings, then Websites, and click Pop-up Windows at the bottom of the list on the left. Set "When visiting other websites" to Block, or to Block and Notify if you would like to see what was stopped and open it yourself. A site listed under Configured Websites keeps its own setting.</p>
 <p>The Tabs pane has two settings that change where a new tab shows up without stopping it. "Open pages in tabs instead of windows" chooses between a tab and a window. "When a new tab or window opens, make it active" brings the new one to the front; with it off, the new tab stays behind the page you are reading.</p>
-<p>If tabs open on their own with no tap, check the Extensions pane in Safari's settings and the Applications folder for anything you did not install, and update macOS, which removes known malware when it restarts. To open Safari without last session's tabs, quit it and hold Shift while you open it again. Sources: {ext(MAC_POPUPS, "Allow or block pop-ups")}, {ext(MAC_TABS, "Change Tabs settings")} and {ext(SAFARI_ARTICLE, "Block pop-up ads and windows in Safari")}, Apple, read {READ}.</p></section>
+<p>If new tabs keep opening across unrelated sites after you turn on pop-up blocking, check the Extensions pane in Safari's settings and the Applications folder for anything you did not install, and update macOS, which removes known malware when it restarts. To open Safari without last session's tabs, quit it and hold Shift while you open it again. Sources: {ext(MAC_POPUPS, "Allow or block pop-ups")}, {ext(MAC_TABS, "Change Tabs settings")} and {ext(SAFARI_ARTICLE, "Block pop-up ads and windows in Safari")}, Apple, read {READ}.</p></section>
 <section><h2>Tabs a page opens when you tap</h2>
 <p>No setting above stops this one. Browsers allow a window opened in direct response to your tap ({ext(MDN_OPEN, "MDN, Window.open()")}), since a link that opens in a new tab works the same way. A page that waits for your tap can open its ad tab, and Block Pop-ups lets it through.</p>
 <p>It takes a Safari extension that knows where your tap was aimed.</p>
@@ -313,7 +314,7 @@ PAGES = {
     "safari-popups-still-open/": dict(label="Pop-ups still opening", published="2026-11-20", modified="2026-12-24",
                                       note="how to close Safari pop-up ads safely, why they keep opening, and which fixes to try on iPhone, iPad and Mac",
                                       build=popups_still_open),
-    "stop-safari-new-tabs/": dict(label="Stop new tabs", published="2026-11-20", modified="2026-12-24",
+    "stop-safari-new-tabs/": dict(label="Stop new tabs", published="2026-11-20", modified="2027-01-01",
                                   note="how to stop Safari opening new tabs by itself on iPhone, iPad and Mac, by what is opening them",
                                   build=stop_new_tabs),
     "safari-popup-blockers/": dict(label="Pop-up blockers compared", published="2026-11-20", modified="2026-12-24",
